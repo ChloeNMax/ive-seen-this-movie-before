@@ -1,122 +1,242 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import "./App.css";
+import Profile from "./profile";
+import GameSetup from "./GameSetup";
+import {
+  createRoom,
+  joinRoom,
+  restoreRoomSession,
+} from "./roomService";
+import Lobby from "./Lobby";
+import GameSymbols from "./GameSymbols";
+import DisplaySetup from "./DisplaySetup";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [showRules, setShowRules] = useState(false);
+  const [screen, setScreen] = useState("home");
+  const [mode, setMode] = useState("create");
+  const [profile, setProfile] = useState(null);
+  const [session, setSession] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+  const [isRestoring, setIsRestoring] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const restoreSession = async () => {
+      try {
+        const saved = localStorage.getItem("movieGameSession");
+
+        if (!saved) return;
+
+        const restored = await restoreRoomSession(
+          JSON.parse(saved)
+        );
+
+        if (cancelled) return;
+
+        if (restored) {
+          setSession(restored);
+          setScreen("lobby");
+        } else {
+          localStorage.removeItem("movieGameSession");
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        if (!cancelled) {
+          setIsRestoring(false);
+        }
+      }
+    };
+
+    restoreSession();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const openProfile = (selectedMode) => {
+    setMode(selectedMode);
+    setScreen("profile");
+  };
+
+  const handleProfile = (playerProfile) => {
+    setProfile(playerProfile);
+    setScreen("setup");
+  };
+
+  const handleGameSetup = async (settings) => {
+    if (isLoading) return;
+
+    try {
+      setIsLoading(true);
+
+      let result;
+
+      if (mode === "create") {
+        result = await createRoom(
+          profile,
+          settings.rounds,
+          settings.difficulty
+        );
+      } else {
+        result = await joinRoom(
+          profile,
+          settings.roomCode
+        );
+      }
+      localStorage.setItem(
+        "movieGameSession",
+        JSON.stringify(result)
+      );
+      setSession(result);
+      setScreen("lobby");
+
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  const handleReturnHome = () => {
+    localStorage.removeItem("movieGameSession");
+
+    setSession(null);
+    setProfile(null);
+    setMode(null);
+    setScreen("menu");
+  };
+  if (isRestoring) {
+    return (
+      <main className="profile-page">
+        <div className="game-container">
+          <GameSymbols />
+          <p className="secret-message">
+            CONNECTING...
           </p>
         </div>
+      </main>
+    );
+  }
+  if (screen === "setup") {
+    return (
+      <GameSetup
+        mode={mode}
+        profile={profile}
+        onBack={() => setScreen("profile")}
+        onSubmit={handleGameSetup}
+        isLoading={isLoading}
+      />
+    );
+  }
+  if (screen === "display") {
+    return (
+      <DisplaySetup
+        onReturnHome={handleReturnHome}
+      />
+    );
+  }
+
+  if (screen === "lobby" && session) {
+    return (
+      <Lobby
+        session={session}
+        onReturnHome={handleReturnHome}
+      />
+    );
+  }
+
+  if (screen === "profile") {
+    return (
+      <Profile
+        mode={mode}
+        onBack={() => setScreen("home")}
+        onContinue={handleProfile}
+      />
+    );
+  }
+
+  return (
+    <main className="home">
+      <GameSymbols />
+
+      <h1 className="game-title">
+        I'VE SEEN THIS
+        <span className="movie-title">MOVIE</span>
+        BEFORE!!
+      </h1>
+
+      <p className="tagline">WATCH. LIE. SURVIVE.</p>
+
+      <div className="menu-buttons">
         <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          className="create-button"
+          onClick={() => openProfile("create")}
         >
-          Count is {count}
+          CREATE GAME
         </button>
-      </section>
 
-      <div className="ticks"></div>
+        <button
+          className="join-button"
+          onClick={() => openProfile("join")}
+        >
+          JOIN GAME
+        </button>
+        <button
+          className="main-display-button"
+          onClick={() => setScreen("display")}
+        >
+          MAIN DISPLAY
+        </button>
+        <button
+          className="rules-button"
+          onClick={() => setShowRules(!showRules)}
+        >
+          {showRules ? "CLOSE RULES" : "HOW TO PLAY"}
+        </button>
+        <footer className="tmdb-credits">
+          <span className="credits-label">CREDITS</span>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <a
+            href="https://www.themoviedb.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}tmdb-logo.svg`}
+              alt="The Movie Database"
+            />
+          </a>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          <p>
+            This product uses the TMDB API but is not
+            endorsed or certified by TMDB.
+          </p>
+        </footer>
+      </div>
+
+      {showRules && (
+        <section className="rules-panel">
+          <h2>HOW TO PLAY</h2>
+          <ol>
+            <li>Every player starts with 20 coins.</li>
+            <li>A movie is revealed each round.</li>
+            <li>Pretend you have seen the movie.</li>
+            <li>Give coins to suspicious players.</li>
+            <li>The truth is revealed after each round.</li>
+            <li>The player with the most coins loses!</li>
+          </ol>
+        </section>
+      )}
+
+      <footer>
+        A multiplayer movie bluffing party game
+      </footer>
+    </main>
+  );
 }
 
-export default App
+export default App;

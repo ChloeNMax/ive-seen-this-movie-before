@@ -1,0 +1,1352 @@
+[
+  {
+    "id": 1,
+    "title": "Titanic",
+    "year": 1997,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 2,
+    "title": "Avatar",
+    "year": 2009,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 3,
+    "title": "Home Alone",
+    "year": 1990,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 4,
+    "title": "Frozen",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 5,
+    "title": "Shrek",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 6,
+    "title": "Toy Story",
+    "year": 1995,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 7,
+    "title": "The Lion King",
+    "year": 1994,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 8,
+    "title": "Jurassic Park",
+    "year": 1993,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 9,
+    "title": "Finding Nemo",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 10,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 11,
+    "title": "Avengers: Endgame",
+    "year": 2019,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 12,
+    "title": "Spider-Man",
+    "year": 2002,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 13,
+    "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 14,
+    "title": "Kung Fu Panda",
+    "year": 2008,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 15,
+    "title": "Despicable Me",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 16,
+    "title": "The Avengers",
+    "year": 2012,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 17,
+    "title": "Iron Man",
+    "year": 2008,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 18,
+    "title": "The Incredibles",
+    "year": 2004,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 19,
+    "title": "Monsters, Inc.",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 20,
+    "title": "Ratatouille",
+    "year": 2007,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 21,
+    "title": "Up",
+    "year": 2009,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 22,
+    "title": "Inside Out",
+    "year": 2015,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 23,
+    "title": "Zootopia",
+    "year": 2016,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 24,
+    "title": "Coco",
+    "year": 2017,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 25,
+    "title": "Moana",
+    "year": 2016,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 26,
+    "title": "Aladdin",
+    "year": 1992,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 27,
+    "title": "Beauty and the Beast",
+    "year": 1991,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 28,
+    "title": "Mulan",
+    "year": 1998,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 29,
+    "title": "The Super Mario Bros. Movie",
+    "year": 2023,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 30,
+    "title": "Barbie",
+    "year": 2023,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 31,
+    "title": "The Fast and the Furious",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 32,
+    "title": "Transformers",
+    "year": 2007,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 33,
+    "title": "Men in Black",
+    "year": 1997,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 34,
+    "title": "Mission: Impossible",
+    "year": 1996,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 35,
+    "title": "Jumanji",
+    "year": 1995,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 36,
+    "title": "Charlie and the Chocolate Factory",
+    "year": 2005,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 37,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 38,
+    "title": "Ice Age",
+    "year": 2002,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 39,
+    "title": "Madagascar",
+    "year": 2005,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 40,
+    "title": "How to Train Your Dragon",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 41,
+    "title": "The Grinch",
+    "year": 2018,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 42,
+    "title": "The Polar Express",
+    "year": 2004,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 43,
+    "title": "Home Alone 2: Lost in New York",
+    "year": 1992,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 44,
+    "title": "Elf",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 45,
+    "title": "The Amazing Spider-Man",
+    "year": 2012,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 46,
+    "title": "The Mummy",
+    "year": 1999,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 47,
+    "title": "Night at the Museum",
+    "year": 2006,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 48,
+    "title": "Twilight",
+    "year": 2008,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 49,
+    "title": "The Karate Kid",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 50,
+    "title": "Deadpool",
+    "year": 2016,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "easy",
+    "poster": null
+  },
+  {
+    "id": 51,
+    "title": "Interstellar",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 52,
+    "title": "Inception",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 53,
+    "title": "Fight Club",
+    "year": 1999,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 54,
+    "title": "The Truman Show",
+    "year": 1998,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 55,
+    "title": "Forrest Gump",
+    "year": 1994,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 56,
+    "title": "The Matrix",
+    "year": 1999,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 57,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 58,
+    "title": "La La Land",
+    "year": 2016,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 59,
+    "title": "The Hunger Games",
+    "year": 2012,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 60,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 61,
+    "title": "Gladiator",
+    "year": 2000,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 62,
+    "title": "Parasite",
+    "year": 2019,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 63,
+    "title": "Oppenheimer",
+    "year": 2023,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 64,
+    "title": "The Devil Wears Prada",
+    "year": 2006,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 65,
+    "title": "The Notebook",
+    "year": 2004,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 66,
+    "title": "The Wolf of Wall Street",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 67,
+    "title": "Catch Me If You Can",
+    "year": 2002,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 68,
+    "title": "The Pursuit of Happyness",
+    "year": 2006,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 69,
+    "title": "The Martian",
+    "year": 2015,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 70,
+    "title": "Gravity",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 71,
+    "title": "The Social Network",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 72,
+    "title": "Joker",
+    "year": 2019,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 73,
+    "title": "Dune",
+    "year": 2021,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 74,
+    "title": "John Wick",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 75,
+    "title": "The Revenant",
+    "year": 2015,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 76,
+    "title": "The Green Mile",
+    "year": 1999,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 77,
+    "title": "Saving Private Ryan",
+    "year": 1998,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 78,
+    "title": "Cast Away",
+    "year": 2000,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 79,
+    "title": "The Terminal",
+    "year": 2004,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 80,
+    "title": "The Curious Case of Benjamin Button",
+    "year": 2008,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 81,
+    "title": "Mean Girls",
+    "year": 2004,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 82,
+    "title": "Legally Blonde",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 83,
+    "title": "10 Things I Hate About You",
+    "year": 1999,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 84,
+    "title": "Notting Hill",
+    "year": 1999,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 85,
+    "title": "Love Actually",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 86,
+    "title": "The Holiday",
+    "year": 2006,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 87,
+    "title": "The Hangover",
+    "year": 2009,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 88,
+    "title": "Ted",
+    "year": 2012,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 89,
+    "title": "Bruce Almighty",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 90,
+    "title": "I Am Legend",
+    "year": 2007,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 91,
+    "title": "World War Z",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 92,
+    "title": "Train to Busan",
+    "year": 2016,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 93,
+    "title": "The Maze Runner",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 94,
+    "title": "Ready Player One",
+    "year": 2018,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 95,
+    "title": "Pacific Rim",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 96,
+    "title": "Top Gun: Maverick",
+    "year": 2022,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 97,
+    "title": "Spirited Away",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 98,
+    "title": "WALL-E",
+    "year": 2008,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 99,
+    "title": "Your Name.",
+    "year": 2016,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 100,
+    "title": "The Secret Life of Walter Mitty",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "normal",
+    "poster": null
+  },
+  {
+    "id": 101,
+    "title": "Whiplash",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 102,
+    "title": "Memento",
+    "year": 2000,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 103,
+    "title": "The Prestige",
+    "year": 2006,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 104,
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 105,
+    "title": "No Country for Old Men",
+    "year": 2007,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 106,
+    "title": "The Pianist",
+    "year": 2002,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 107,
+    "title": "Eternal Sunshine of the Spotless Mind",
+    "year": 2004,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 108,
+    "title": "Black Swan",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 109,
+    "title": "The Departed",
+    "year": 2006,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 110,
+    "title": "The Imitation Game",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 111,
+    "title": "The King's Speech",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 112,
+    "title": "Shutter Island",
+    "year": 2010,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 113,
+    "title": "12 Years a Slave",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 114,
+    "title": "The Shape of Water",
+    "year": 2017,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 115,
+    "title": "Everything Everywhere All at Once",
+    "year": 2022,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 116,
+    "title": "Gone Girl",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 117,
+    "title": "Prisoners",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 118,
+    "title": "Nightcrawler",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 119,
+    "title": "Arrival",
+    "year": 2016,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 120,
+    "title": "Ex Machina",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 121,
+    "title": "Her",
+    "year": 2013,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 122,
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 123,
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 124,
+    "title": "Inglourious Basterds",
+    "year": 2009,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 125,
+    "title": "Django Unchained",
+    "year": 2012,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 126,
+    "title": "Kill Bill: Vol. 1",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 127,
+    "title": "Se7en",
+    "year": 1995,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 128,
+    "title": "Zodiac",
+    "year": 2007,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 129,
+    "title": "Good Will Hunting",
+    "year": 1997,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 130,
+    "title": "A Beautiful Mind",
+    "year": 2001,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 131,
+    "title": "The Theory of Everything",
+    "year": 2014,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 132,
+    "title": "The Big Short",
+    "year": 2015,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 133,
+    "title": "Moneyball",
+    "year": 2011,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 134,
+    "title": "Spotlight",
+    "year": 2015,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 135,
+    "title": "Ford v Ferrari",
+    "year": 2019,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 136,
+    "title": "The Help",
+    "year": 2011,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 137,
+    "title": "Green Book",
+    "year": 2018,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 138,
+    "title": "Slumdog Millionaire",
+    "year": 2008,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 139,
+    "title": "Life of Pi",
+    "year": 2012,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 140,
+    "title": "The Life of David Gale",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 141,
+    "title": "The Artist",
+    "year": 2011,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 142,
+    "title": "The Banshees of Inisherin",
+    "year": 2022,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 143,
+    "title": "The Menu",
+    "year": 2022,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 144,
+    "title": "Poor Things",
+    "year": 2023,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 145,
+    "title": "The Lighthouse",
+    "year": 2019,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 146,
+    "title": "The Favourite",
+    "year": 2018,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 147,
+    "title": "The Intouchables",
+    "year": 2011,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 148,
+    "title": "Oldboy",
+    "year": 2003,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 149,
+    "title": "Princess Mononoke",
+    "year": 1997,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  },
+  {
+    "id": 150,
+    "title": "Howl's Moving Castle",
+    "year": 2004,
+    "imdbId": null,
+    "genre": [],
+    "difficulty": "hard",
+    "poster": null
+  }
+]

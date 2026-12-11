@@ -1,0 +1,474 @@
+/* PUBLIC MAIN DISPLAY */
+
+.display-code-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px 10px;
+  background: #101014;
+  border: 2px solid #f43d85;
+  border-radius: 8px;
+  color: white;
+  text-align: center;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 12px;
+}
+
+.main-display {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 24px 4vw;
+  display: flex;
+  flex-direction: column;
+  background: #101014;
+  color: white;
+  text-align: center;
+}
+
+.display-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #45454d;
+}
+
+.display-header .game-symbols {
+  margin: 0;
+}
+
+.display-round {
+  color: #f43d85;
+  font-size: clamp(16px, 2vw, 28px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.display-room {
+  color: #aaaaaa;
+  font-size: clamp(14px, 1.5vw, 22px);
+  font-weight: 900;
+}
+
+.display-lobby {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.display-lobby h1 {
+  color: #f43d85;
+  font-size: clamp(28px, 4vw, 68px);
+  font-weight: 900;
+  margin: 16px 0;
+}
+
+.display-lobby p {
+  color: #aaaaaa;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.display-room-code {
+  color: #f43d85;
+  font-size: clamp(70px, 12vw, 180px);
+  font-weight: 900;
+  letter-spacing: 12px;
+  line-height: 1.2;
+}
+
+.display-game {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: center;
+  gap: 4vw;
+  padding: 24px 0;
+}
+
+.display-movie {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.display-movie img {
+  width: 100%;
+  max-width: 340px;
+  max-height: 50vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.display-stage h1 {
+  font-size: clamp(28px, 4vw, 64px);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.display-stage h2 {
+  color: #f43d85;
+  font-size: clamp(20px, 2.8vw, 42px);
+  font-weight: 900;
+  margin: 18px 0;
+}
+
+.display-stage p {
+  color: #aaaaaa;
+  font-size: clamp(12px, 1.5vw, 24px);
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.display-year {
+  margin-bottom: 24px;
+}
+
+.display-ready-count,
+.display-timer {
+  font-size: clamp(50px, 9vw, 140px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.display-ready-count {
+  color: #64cdbb;
+}
+
+.display-speaker-avatar {
+  font-size: clamp(48px, 6vw, 100px);
+}
+
+.display-stage .display-speaker-name {
+  color: #64cdbb;
+}
+
+.display-players {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 12px;
+}
+
+.display-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 10px;
+  background: #24242c;
+  border: 2px solid #35353d;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.display-player.active-speaker {
+  background: #20332f;
+  border-color: #369f91;
+}
+
+.display-player-avatar {
+  font-size: clamp(30px, 3.5vw, 55px);
+}
+
+.display-player strong {
+  font-size: clamp(14px, 1.7vw, 24px);
+  overflow-wrap: anywhere;
+}
+
+.display-player-coins {
+  color: #e5ba54;
+  font-size: clamp(18px, 2vw, 30px);
+  font-weight: 900;
+}
+
+.display-ready {
+  color: #64cdbb;
+  font-weight: 900;
+}
+
+.display-waiting {
+  color: #888888;
+  font-weight: 900;
+}
+
+.display-host-tag {
+  color: #f43d85;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.display-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 20px;
+}
+
+.display-footer button {
+  padding: 10px 16px;
+  background: transparent;
+  color: #aaaaaa;
+  border: 1px solid #45454d;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.display-footer button:hover {
+  color: white;
+  border-color: #f43d85;
+}
+
+@media (max-width: 600px)
+  and (orientation: portrait) {
+
+  .display-header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .display-game {
+    grid-template-columns: 1fr;
+  }
+
+  .display-movie img {
+    max-width: 180px;
+  }
+
+  .display-players {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* PUBLIC TRUTH REVEAL */
+
+.display-truth {
+  flex: 1;
+  padding: 24px 0;
+}
+
+.display-truth > h1 {
+  color: #f43d85;
+  font-size: clamp(36px, 5vw, 80px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin: 10px 0;
+}
+
+.display-truth-subtitle {
+  color: #aaaaaa;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.display-truth-movie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 24px 0;
+  text-align: left;
+}
+
+.display-truth-movie img {
+  width: clamp(65px, 7vw, 120px);
+  border: 1px solid #f43d85;
+  border-radius: 6px;
+}
+
+.display-truth-movie h2 {
+  font-size: clamp(20px, 3vw, 42px);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.display-truth-movie p {
+  color: #aaaaaa;
+}
+
+.display-truth-groups {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.display-truth-group {
+  padding: 20px;
+  border: 2px solid;
+  border-radius: 12px;
+}
+
+.display-truth-group.watched {
+  background: #20332f;
+  border-color: #369f91;
+}
+
+.display-truth-group.not-watched {
+  background: #39202e;
+  border-color: #f43d85;
+}
+
+.display-truth-group.unknown {
+  background: #24242c;
+  border-color: #888888;
+}
+
+.display-truth-group > h2 {
+  font-size: clamp(20px, 2.5vw, 36px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0 0 20px;
+}
+
+.display-truth-group.watched > h2 {
+  color: #64cdbb;
+}
+
+.display-truth-group.not-watched > h2 {
+  color: #f43d85;
+}
+
+.display-truth-player-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 12px;
+}
+
+.display-truth-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.display-truth-avatar {
+  font-size: clamp(42px, 5vw, 80px);
+}
+
+.display-truth-player strong {
+  font-size: clamp(18px, 2vw, 28px);
+  overflow-wrap: anywhere;
+}
+
+.display-truth-player .round-coin-change {
+  font-size: clamp(12px, 1.3vw, 20px);
+}
+
+.display-truth-waiting {
+  color: #888888;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-top: 32px;
+}
+
+/* PUBLIC FINAL RESULTS */
+
+.display-final-results {
+  flex: 1;
+  width: 100%;
+  padding: 20px 0;
+}
+
+.display-final-results .final-results {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  column-gap: 4vw;
+  align-items: start;
+  margin: 0;
+}
+
+.display-final-results .final-title {
+  grid-column: 1 / -1;
+  font-size: clamp(42px, 5vw, 90px);
+  margin: 10px 0;
+}
+
+.display-final-results .truth-subtitle {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}
+
+.display-final-results .loser-panel {
+  grid-column: 1;
+  grid-row: 3 / span 4;
+  margin: 0;
+  padding: 30px 20px;
+}
+
+.display-final-results .loser-avatar {
+  font-size: clamp(80px, 10vw, 160px);
+}
+
+.display-final-results .loser-panel h2 {
+  font-size: clamp(28px, 3vw, 56px);
+}
+
+.display-final-results .loser-coins {
+  font-size: clamp(36px, 4vw, 70px);
+}
+
+.display-final-results .truth-results-label {
+  grid-column: 2;
+  font-size: clamp(15px, 1.5vw, 24px);
+  margin: 16px 0;
+}
+
+.display-final-results .final-ranking,
+.display-final-results .award-list {
+  grid-column: 2;
+}
+
+.display-final-results .ranking-player {
+  padding: 14px 18px;
+}
+
+.display-final-results .ranking-details strong {
+  font-size: clamp(16px, 1.6vw, 26px);
+}
+
+.display-final-results .ranking-stats {
+  font-size: clamp(11px, 1vw, 16px);
+}
+
+.display-final-results .truth-coins {
+  font-size: clamp(20px, 2vw, 34px);
+}
+
+.display-final-results .award-card {
+  padding: 12px 18px;
+}
+
+.display-final-results .award-details h3 {
+  font-size: clamp(13px, 1.3vw, 22px);
+}
+
+.display-final-results .secret-message {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .display-final-results .final-results {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
