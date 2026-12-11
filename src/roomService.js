@@ -220,8 +220,8 @@ export async function submitWatchAnswer(
 
 // GAME PHASE SETTINGS
 
-const OPENING_DURATION = 3000;
-const DISCUSSION_DURATION = 3000;
+const OPENING_DURATION = 15000;
+const DISCUSSION_DURATION = 200000;
 
 // Subscribe to Firebase server time offset
 export function subscribeToServerTime(callback) {

@@ -576,3 +576,257 @@
     overflow-y: auto;
   }
 }
+
+/* TV ALL STAGES OPTIMIZATION */
+
+@media (orientation: landscape) {
+
+  /* Overall display */
+
+  .main-display {
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 2vh 3vw;
+    overflow: hidden;
+  }
+
+  /* Lobby */
+
+  .display-lobby {
+    min-height: 0;
+    padding: 1vh 0;
+  }
+
+  .display-lobby h1 {
+    font-size: 5vh;
+    margin: 1vh 0;
+  }
+
+  .display-lobby h2 {
+    font-size: 3vh;
+    margin: 1vh 0;
+  }
+
+  .display-lobby p {
+    font-size: 2vh;
+    margin: 1vh 0;
+  }
+
+  .display-room-code {
+    font-size: 16vh;
+    line-height: 1.1;
+  }
+
+  /* Opening statement */
+
+  .display-speaker-avatar {
+    font-size: 7vh;
+  }
+
+  .display-stage .display-speaker-name {
+    font-size: 3.5vh;
+    margin: 1vh 0;
+  }
+
+  /* Truth reveal */
+
+  .display-truth {
+    flex: 1;
+    min-height: 0;
+    padding: 1vh 0;
+    overflow-y: auto;
+  }
+
+  .display-truth > h1 {
+    font-size: 5.5vh;
+    margin: 1vh 0;
+  }
+
+  .display-truth-subtitle {
+    font-size: 1.8vh;
+    margin: 1vh 0;
+  }
+
+  .display-truth-movie {
+    gap: 1.5vw;
+    margin: 1.5vh 0;
+  }
+
+  .display-truth-movie img {
+    width: auto;
+    height: 12vh;
+  }
+
+  .display-truth-movie h2 {
+    font-size: 3.5vh;
+  }
+
+  .display-truth-movie p {
+    font-size: 2vh;
+    margin: 1vh 0;
+  }
+
+  .display-truth-groups {
+    gap: 1.5vw;
+  }
+
+  .display-truth-group {
+    padding: 1.5vh 1vw;
+  }
+
+  .display-truth-group > h2 {
+    font-size: 3vh;
+    margin: 0 0 1.5vh;
+  }
+
+  .display-truth-player-grid {
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(100px, 100%), 1fr));
+    gap: 0.8vw;
+  }
+
+  .display-truth-player {
+    padding: 1vh 0.8vw;
+    gap: 0.6vh;
+  }
+
+  .display-truth-avatar {
+    font-size: 5vh;
+  }
+
+  .display-truth-player strong {
+    font-size: 2.5vh;
+  }
+
+  .display-truth-player .display-player-coins {
+    font-size: 3vh;
+  }
+
+  .display-truth-player .round-coin-change {
+    font-size: 1.8vh;
+  }
+
+  .display-truth-waiting {
+    font-size: 1.6vh;
+    margin: 2vh 0 0;
+  }
+
+  /* Final results */
+
+  .display-final-results {
+    min-height: 0;
+    padding: 1vh 0;
+    overflow-y: auto;
+  }
+
+  .display-final-results .final-results {
+    column-gap: 3vw;
+  }
+
+  .display-final-results .final-title {
+    font-size: 5.5vh;
+    margin: 0.5vh 0;
+  }
+
+  .display-final-results .truth-subtitle {
+    font-size: 1.6vh;
+    margin: 0.5vh 0 1.5vh;
+  }
+
+  .display-final-results .loser-panel {
+    padding: 2vh 1.5vw;
+  }
+
+  .display-final-results .loser-label {
+    font-size: 2vh;
+  }
+
+  .display-final-results .loser-avatar {
+    font-size: 12vh;
+    margin: 1vh 0;
+  }
+
+  .display-final-results .loser-panel h2 {
+    font-size: 4vh;
+    margin: 1vh 0;
+  }
+
+  .display-final-results .loser-coins {
+    font-size: 5vh;
+  }
+
+  .display-final-results .loser-message {
+    font-size: 1.8vh;
+    margin-top: 2vh;
+  }
+
+  .display-final-results .truth-results-label {
+    font-size: 1.8vh;
+    margin: 0.8vh 0;
+  }
+
+  .display-final-results .final-ranking,
+  .display-final-results .award-list {
+    gap: 0.7vh;
+  }
+
+  .display-final-results .ranking-player {
+    padding: 0.7vh 1vw;
+    gap: 0.8vw;
+  }
+
+  .display-final-results .player-avatar {
+    width: 4.5vh;
+    height: 4.5vh;
+    font-size: 2.8vh;
+    flex-shrink: 0;
+  }
+
+  .display-final-results .ranking-details strong {
+    font-size: 2vh;
+  }
+
+  .display-final-results .ranking-stats {
+    font-size: 1.3vh;
+  }
+
+  .display-final-results .ranking-position {
+    font-size: 1.8vh;
+  }
+
+  .display-final-results .truth-coins {
+    font-size: 2.5vh;
+  }
+
+  .display-final-results .award-card {
+    padding: 0.7vh 1vw;
+    gap: 1vw;
+  }
+
+  .display-final-results .award-icon {
+    font-size: 3.5vh;
+  }
+
+  .display-final-results .award-details {
+    gap: 0.3vh;
+  }
+
+  .display-final-results .award-details h3 {
+    font-size: 1.7vh;
+  }
+
+  .display-final-results .award-details p {
+    font-size: 1.3vh;
+  }
+
+  .display-final-results .award-details strong {
+    font-size: 1.8vh;
+  }
+
+  .display-final-results .secret-message {
+    font-size: 1.4vh;
+    margin-top: 1vh;
+  }
+}
