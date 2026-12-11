@@ -7,6 +7,7 @@ import DisplayTruthReveal from "./DisplayTruthReveal";
 import {
     subscribeToRoom,
     subscribeToServerTime,
+    connectMainDisplay,
 } from "./roomService";
 
 import "./MainDisplay.css";
@@ -21,20 +22,47 @@ function MainDisplay({ roomCode, onReturnHome }) {
 
     // Subscribe to public room data
     useEffect(() => {
-        return subscribeToRoom(
-            roomCode,
-            (data) => {
-                if (!data) {
-                    setRoom(null);
-                    setError("The room has been closed.");
-                    return;
-                }
+        let cancelled = false;
+        let unsubscribe;
 
-                setRoom(data);
-                setError("");
-            },
-            (error) => setError(error.message)
-        );
+        const reconnect = async () => {
+            try {
+                await connectMainDisplay(roomCode);
+
+                if (cancelled) return;
+
+                unsubscribe = subscribeToRoom(
+                    roomCode,
+                    (data) => {
+                        if (!data) {
+                            localStorage.removeItem("movieDisplayRoom");
+                            setRoom(null);
+                            setError("The room has been closed.");
+                            return;
+                        }
+
+                        setRoom(data);
+                        setError("");
+                    },
+                    (error) => setError(error.message)
+                );
+            } catch (error) {
+                if (!cancelled) {
+                    if (error.message === "Room not found.") {
+                        localStorage.removeItem("movieDisplayRoom");
+                    }
+
+                    setError(error.message);
+                }
+            }
+        };
+
+        reconnect();
+
+        return () => {
+            cancelled = true;
+            unsubscribe?.();
+        };
     }, [roomCode]);
 
     // Synchronize server time

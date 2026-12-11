@@ -4,103 +4,106 @@ import MainDisplay from "./MainDisplay";
 import { connectMainDisplay } from "./roomService";
 
 function DisplaySetup({ onReturnHome }) {
-  const [roomCode, setRoomCode] = useState("");
-  const [connectedRoom, setConnectedRoom] = useState(null);
-  const [isConnecting, setIsConnecting] = useState(false);
-  const [error, setError] = useState("");
-
-  const handleConnect = async (event) => {
-    event.preventDefault();
-
-    if (roomCode.length !== 4 || isConnecting) {
-      return;
-    }
-
-    try {
-      setIsConnecting(true);
-      setError("");
-
-      const result = await connectMainDisplay(roomCode);
-
-      setConnectedRoom(result);
-    } catch (error) {
-      setError(error.message);
-    } finally {
-      setIsConnecting(false);
-    }
-  };
-
-  if (connectedRoom) {
-    return (
-      <MainDisplay
-        roomCode={connectedRoom}
-        onReturnHome={onReturnHome}
-      />
+    const [roomCode, setRoomCode] = useState("");
+    const [connectedRoom, setConnectedRoom] = useState(
+        () => localStorage.getItem("movieDisplayRoom")
     );
-  }
+    const [isConnecting, setIsConnecting] = useState(false);
+    const [error, setError] = useState("");
 
-  return (
-    <main className="profile-page">
-      <div className="game-container">
+    const handleConnect = async (event) => {
+        event.preventDefault();
 
-        <GameSymbols />
+        if (roomCode.length !== 4 || isConnecting) {
+            return;
+        }
 
-        <h1 className="current-movie-title">
-          MAIN DISPLAY
-        </h1>
+        try {
+            setIsConnecting(true);
+            setError("");
 
-        <p className="secret-message">
-          For TV and shared screens
-        </p>
+            const result = await connectMainDisplay(roomCode);
+            
+            localStorage.setItem("movieDisplayRoom", result);
+            setConnectedRoom(result);
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setIsConnecting(false);
+        }
+    };
 
-        <form onSubmit={handleConnect}>
+    if (connectedRoom) {
+        return (
+            <MainDisplay
+                roomCode={connectedRoom}
+                onReturnHome={onReturnHome}
+            />
+        );
+    }
 
-          <p className="challenge-label">
-            ENTER ROOM CODE
-          </p>
+    return (
+        <main className="profile-page">
+            <div className="game-container">
 
-          <input
-            className="display-code-input"
-            type="text"
-            inputMode="numeric"
-            maxLength={4}
-            placeholder="0000"
-            value={roomCode}
-            onChange={(event) =>
-              setRoomCode(
-                event.target.value.replace(/\D/g, "")
-              )
-            }
-          />
+                <GameSymbols />
 
-          {error && (
-            <p className="phase-error">{error}</p>
-          )}
+                <h1 className="current-movie-title">
+                    MAIN DISPLAY
+                </h1>
 
-          <button
-            className="next-round-button"
-            type="submit"
-            disabled={
-              roomCode.length !== 4 || isConnecting
-            }
-          >
-            {isConnecting
-              ? "CONNECTING..."
-              : "CONNECT DISPLAY"}
-          </button>
+                <p className="secret-message">
+                    For TV and shared screens
+                </p>
 
-        </form>
+                <form onSubmit={handleConnect}>
 
-        <button
-          className="leave-room-button"
-          onClick={onReturnHome}
-        >
-          BACK TO MAIN MENU
-        </button>
+                    <p className="challenge-label">
+                        ENTER ROOM CODE
+                    </p>
 
-      </div>
-    </main>
-  );
+                    <input
+                        className="display-code-input"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={4}
+                        placeholder="0000"
+                        value={roomCode}
+                        onChange={(event) =>
+                            setRoomCode(
+                                event.target.value.replace(/\D/g, "")
+                            )
+                        }
+                    />
+
+                    {error && (
+                        <p className="phase-error">{error}</p>
+                    )}
+
+                    <button
+                        className="next-round-button"
+                        type="submit"
+                        disabled={
+                            roomCode.length !== 4 || isConnecting
+                        }
+                    >
+                        {isConnecting
+                            ? "CONNECTING..."
+                            : "CONNECT DISPLAY"}
+                    </button>
+
+                </form>
+
+                <button
+                    className="leave-room-button"
+                    onClick={onReturnHome}
+                >
+                    BACK TO MAIN MENU
+                </button>
+
+            </div>
+        </main>
+    );
 }
 
 export default DisplaySetup;

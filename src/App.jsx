@@ -26,6 +26,14 @@ function App() {
 
     const restoreSession = async () => {
       try {
+        const savedDisplay = localStorage.getItem(
+          "movieDisplayRoom"
+        );
+
+        if (savedDisplay) {
+          setScreen("display");
+          return;
+        }
         const saved = localStorage.getItem("movieGameSession");
 
         if (!saved) return;
@@ -103,6 +111,7 @@ function App() {
   };
   const handleReturnHome = () => {
     localStorage.removeItem("movieGameSession");
+    localStorage.removeItem("movieDisplayRoom");
 
     setSession(null);
     setProfile(null);
@@ -160,7 +169,7 @@ function App() {
   }
 
   return (
-    <main className="home">
+    <main className="home compact-menu">
       <GameSymbols />
 
       <h1 className="game-title">

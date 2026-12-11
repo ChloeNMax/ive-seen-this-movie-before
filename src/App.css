@@ -1759,3 +1759,72 @@ footer {
   line-height: 1.6;
   margin: 0;
 }
+
+/* COMPACT MAIN MENU */
+
+.compact-menu {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2vh 20px;
+}
+
+.compact-menu .game-symbols {
+  margin-top: 0;
+  margin-bottom: 2vh;
+}
+
+.compact-menu .game-symbols svg {
+  width: clamp(28px, 5vh, 48px);
+  height: clamp(28px, 5vh, 48px);
+}
+
+.compact-menu h1 {
+  margin-top: 1vh;
+  margin-bottom: 1vh;
+  line-height: 1.05;
+}
+
+.compact-menu .tagline {
+  margin: 2vh 0;
+}
+
+.compact-menu .menu-buttons {
+  gap: 1.2vh;
+  margin-top: 2vh;
+}
+
+.compact-menu .menu-buttons button {
+  padding: 1.8vh 16px;
+  margin-top: 0;
+  font-size: clamp(13px, 2vh, 18px);
+}
+
+.compact-menu .tmdb-credits {
+  margin-top: 3vh;
+  padding: 1vh 10px;
+  gap: 0.7vh;
+}
+
+.compact-menu .tmdb-credits img {
+  width: 80px;
+}
+
+.compact-menu .tmdb-credits p {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.compact-menu footer {
+  margin-bottom: 0;
+}
+
+@media (orientation: landscape) {
+  .compact-menu h1 {
+    font-size: 7vh;
+  }
+
+  .compact-menu h1 span {
+    font-size: 11vh;
+  }
+}
