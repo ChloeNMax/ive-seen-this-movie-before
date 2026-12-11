@@ -472,3 +472,107 @@
     align-items: stretch;
   }
 }
+
+/* TV LANDSCAPE OPTIMIZATION */
+
+@media (orientation: landscape) {
+  .main-display {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 2vh 3vw;
+    overflow: hidden;
+  }
+
+  .display-header {
+    flex-shrink: 0;
+    padding-bottom: 2vh;
+  }
+
+  .display-header .game-symbols svg {
+    width: 5vh;
+    height: 5vh;
+  }
+
+  .display-game {
+    flex: 1;
+    min-height: 0;
+    padding: 2vh 0;
+    gap: 3vw;
+  }
+
+  .display-movie img {
+    max-height: 44vh;
+    max-width: 100%;
+    width: auto;
+  }
+
+  .display-stage h1 {
+    font-size: 5vh;
+    margin: 0 0 1vh;
+  }
+
+  .display-stage h2 {
+    font-size: 3.5vh;
+    margin: 1.5vh 0;
+  }
+
+  .display-stage p {
+    font-size: 2vh;
+    margin: 1vh 0;
+  }
+
+  .display-ready-count,
+  .display-timer {
+    font-size: 12vh;
+  }
+
+  .display-speaker-avatar {
+    font-size: 7vh;
+  }
+
+  .display-players {
+    flex-shrink: 0;
+    gap: 1vw;
+  }
+
+  .display-player {
+    padding: 1.2vh 1vw;
+    gap: 0.6vh;
+  }
+
+  .display-player-avatar {
+    font-size: 4.5vh;
+  }
+
+  .display-player strong {
+    font-size: 2.2vh;
+  }
+
+  .display-player-coins {
+    font-size: 2.8vh;
+  }
+
+  .display-ready,
+  .display-waiting,
+  .display-host-tag {
+    font-size: 1.5vh;
+  }
+
+  .display-footer {
+    flex-shrink: 0;
+    padding-top: 1.5vh;
+  }
+
+  .display-footer button {
+    padding: 0.8vh 1vw;
+    font-size: 1.3vh;
+  }
+
+  .display-truth,
+  .display-final-results,
+  .display-lobby {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
