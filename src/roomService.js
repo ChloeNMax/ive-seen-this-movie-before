@@ -9,6 +9,7 @@ import {
   onValue,
   runTransaction,
   serverTimestamp,
+  onDisconnect,
 } from "firebase/database";
 import { auth, db } from "./firebase";
 import { selectNextMovie } from "./movieService";
@@ -855,4 +856,135 @@ export async function connectMainDisplay(roomCode) {
   }
 
   return roomCode;
+}
+
+// TUTORIAL MANAGEMENT
+
+export async function startTutorial(roomCode) {
+  const user = await getCurrentUser();
+  const roomRef = ref(db, `rooms/${roomCode}`);
+  const snapshot = await get(roomRef);
+  const room = snapshot.val();
+
+  if (!room || room.hostId !== user.uid) {
+    throw new Error("Only the host can start the tutorial.");
+  }
+
+  if (room.status !== "lobby") {
+    throw new Error("Game has already started.");
+  }
+
+  if (Object.keys(room.players || {}).length < 2) {
+    throw new Error("At least 2 players are required.");
+  }
+
+  await set(
+    ref(db, `rooms/${roomCode}/tutorial`),
+    {
+      active: true,
+      page: 0,
+    }
+  );
+}
+
+// Change tutorial page
+
+export async function changeTutorialPage(
+  roomCode,
+  expectedPage,
+  direction
+) {
+  const user = await getCurrentUser();
+  const snapshot = await get(
+    ref(db, `rooms/${roomCode}`)
+  );
+
+  const room = snapshot.val();
+
+  if (
+    !room ||
+    room.hostId !== user.uid ||
+    room.status !== "lobby"
+  ) return;
+
+  if (direction !== 1 && direction !== -1) return;
+
+  const tutorialRef = ref(
+    db,
+    `rooms/${roomCode}/tutorial`
+  );
+
+  await runTransaction(tutorialRef, (tutorial) => {
+    if (!tutorial?.active) return;
+
+    if (tutorial.page !== expectedPage) return;
+
+    return {
+      ...tutorial,
+      page: Math.max(
+        0,
+        Math.min(4, tutorial.page + direction)
+      ),
+    };
+  });
+}
+
+// MAIN DISPLAY PRESENCE
+
+export function registerMainDisplay(roomCode) {
+  let stopped = false;
+  let displayRef = null;
+  let unsubscribe = null;
+
+  const initialize = async () => {
+    const user = await getCurrentUser();
+
+    if (stopped) return;
+
+    unsubscribe = onValue(
+      ref(db, ".info/connected"),
+      async (snapshot) => {
+        if (snapshot.val() !== true || stopped) {
+          return;
+        }
+
+        const connectionRef = push(
+          ref(db, `rooms/${roomCode}/displays/${user.uid}`)
+        );
+
+        displayRef = connectionRef;
+
+        try {
+          await onDisconnect(connectionRef).remove();
+
+          if (stopped) return;
+
+          await set(connectionRef, true);
+
+          if (stopped) {
+            await remove(connectionRef);
+          }
+        } catch (error) {
+          console.error(
+            "Display registration failed:",
+            error
+          );
+        }
+      }
+    );
+  };
+
+  initialize().catch(console.error);
+
+  return () => {
+    stopped = true;
+
+    if (unsubscribe) {
+      unsubscribe();
+    }
+
+    if (displayRef) {
+      remove(displayRef).catch(console.error);
+    }
+  };
 }

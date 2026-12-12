@@ -101,6 +101,27 @@
                 "createdAt": {
                     ".validate": "newData.isNumber()"
                 },
+                "tutorial": {
+                    ".write": "auth != null && root.child('rooms').child($roomCode).child('hostId').val() == auth.uid && root.child('rooms').child($roomCode).child('status').val() == 'lobby'",
+                    ".validate": "newData.hasChildren(['active', 'page'])",
+                    "active": {
+                        ".validate": "newData.val() == true"
+                    },
+                    "page": {
+                        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 4 && newData.val() % 1 == 0"
+                    },
+                    "$other": {
+                        ".validate": false
+                    }
+                },
+                "displays": {
+                    "$uid": {
+                        "$connectionId": {
+                            ".write": "auth != null && auth.uid == $uid && (!newData.exists() || root.child('rooms').child($roomCode).exists())",
+                            ".validate": "newData.val() == true"
+                        }
+                    }
+                },
                 "coinRequests": {
                     "$requestId": {
                         ".write": "auth != null && !data.exists() && newData.exists() && newData.child('from').val() == auth.uid && root.child('rooms').child($roomCode).child('players').child(auth.uid).exists() && root.child('rooms').child($roomCode).child('status').val() == 'playing' && (root.child('rooms').child($roomCode).child('game').child('phase').val() == 'openingStatement' || root.child('rooms').child($roomCode).child('game').child('phase').val() == 'freeDiscussion')",
