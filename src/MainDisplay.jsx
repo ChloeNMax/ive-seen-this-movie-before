@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import GameSymbols from "./GameSymbols";
 import { getMovieById } from "./movieService";
 import DisplayTruthReveal from "./DisplayTruthReveal";
+import SoundSettings from "./SoundSettings";
 
 import {
     subscribeToRoom,
@@ -552,9 +553,10 @@ function MainDisplay({ roomCode, onReturnHome }) {
                 <button onClick={onReturnHome}>
                     DISCONNECT DISPLAY
                 </button>
-                <button onClick={toggleDisplaySound}>
-                    {soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF"}
-                </button>
+                <SoundSettings
+                    soundEnabled={soundEnabled}
+                    onToggle={toggleDisplaySound}
+                />
                 <button onClick={toggleFullscreen}>
                     FULLSCREEN
                 </button>

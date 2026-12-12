@@ -830,3 +830,25 @@
     margin-top: 1vh;
   }
 }
+
+/* TV SOUND SETTINGS */
+
+.display-footer .sound-settings {
+    position: relative;
+    top: auto;
+    right: auto;
+}
+
+.display-footer .sound-settings-panel {
+    top: auto;
+    bottom: 45px;
+    right: 50%;
+    transform: translateX(50%);
+}
+
+.display-footer .sound-settings-toggle {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 16px;
+}

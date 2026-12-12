@@ -234,10 +234,17 @@ function App() {
 
   if (screen === "lobby" && session) {
     return (
-      <Lobby
-        session={session}
-        onReturnHome={handleReturnHome}
-      />
+      <>
+        <SoundSettings
+          soundEnabled={soundEnabled}
+          onToggle={toggleSound}
+        />
+
+        <Lobby
+          session={session}
+          onReturnHome={handleReturnHome}
+        />
+      </>
     );
   }
 
