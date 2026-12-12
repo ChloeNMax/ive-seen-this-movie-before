@@ -3,15 +3,23 @@ import {
   subscribeToRoom,
   startGame,
   leaveRoom,
+  startTutorial,
+  changeTutorialPage,
 } from "./roomService";
 import GameSymbols from "./GameSymbols";
 import Game from "./Game";
+import Tutorial from "./Tutorial";
 
 function Lobby({ session, onReturnHome }) {
   const [room, setRoom] = useState(null);
   const [error, setError] = useState("");
   const [isStarting, setIsStarting] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
+  const [showTutorialChoice, setShowTutorialChoice] =
+    useState(false);
+
+  const [isChangingPage, setIsChangingPage] =
+    useState(false);
 
   useEffect(() => {
     const unsubscribe = subscribeToRoom(
@@ -51,6 +59,42 @@ function Lobby({ session, onReturnHome }) {
       alert(error.message);
     } finally {
       setIsStarting(false);
+    }
+  };
+
+  const handleStartTutorial = async () => {
+    if (isStarting) return;
+
+    try {
+      setIsStarting(true);
+
+      await startTutorial(session.roomCode);
+
+      setShowTutorialChoice(false);
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      setIsStarting(false);
+    }
+  };
+
+  const handleTutorialPage = async (direction) => {
+    if (isChangingPage || !room?.tutorial?.active) {
+      return;
+    }
+
+    try {
+      setIsChangingPage(true);
+
+      await changeTutorialPage(
+        session.roomCode,
+        room.tutorial.page,
+        direction
+      );
+    } catch (error) {
+      alert(error.message);
+    } finally {
+      setIsChangingPage(false);
     }
   };
 
@@ -113,6 +157,40 @@ function Lobby({ session, onReturnHome }) {
     );
 
   const isHost = room.hostId === session.playerId;
+  const hasMainDisplay = Object.values(
+    room.displays || {}
+  ).some((connections) =>
+    Object.values(connections || {}).some(
+      (connected) => connected === true
+    )
+  );
+
+  if (room.tutorial?.active) {
+    return (
+      <main className="profile-page">
+
+        <Tutorial
+          page={room.tutorial.page}
+          openingDuration={room.openingDuration}
+          discussionDuration={room.discussionDuration}
+          isHost={isHost}
+          hasMainDisplay={hasMainDisplay}
+          onNext={() => handleTutorialPage(1)}
+          onBack={() => handleTutorialPage(-1)}
+          onFinish={handleStartGame}
+        />
+
+        <button
+          className="leave-room-button"
+          disabled={isLeaving || isStarting}
+          onClick={handleLeaveRoom}
+        >
+          {isHost ? "CLOSE ROOM" : "LEAVE ROOM"}
+        </button>
+
+      </main>
+    );
+  }
 
   return (
     <main className="profile-page">
@@ -180,7 +258,7 @@ function Lobby({ session, onReturnHome }) {
           <button
             className="start-game-button"
             disabled={isStarting || isLeaving || players.length < 2}
-            onClick={handleStartGame}
+            onClick={() => setShowTutorialChoice(true)}
           >
             {isStarting ? "STARTING..." : "START GAME"}
           </button>
@@ -189,7 +267,41 @@ function Lobby({ session, onReturnHome }) {
             Waiting for the host to start the game...
           </p>
         )}
+        {isHost && showTutorialChoice && (
+          <div className="tutorial-choice">
 
+            <h2>VIEW TUTORIAL?</h2>
+
+            <p>
+              Learn how to play before starting the game.
+            </p>
+
+            <button
+              className="tutorial-yes"
+              disabled={isStarting || isLeaving}
+              onClick={handleStartTutorial}
+            >
+              YES, SHOW TUTORIAL
+            </button>
+
+            <button
+              className="tutorial-no"
+              disabled={isStarting || isLeaving}
+              onClick={handleStartGame}
+            >
+              NO, START GAME
+            </button>
+
+            <button
+              className="tutorial-cancel"
+              onClick={() => setShowTutorialChoice(false)}
+              disabled={isStarting}
+            >
+              CANCEL
+            </button>
+
+          </div>
+        )}
         <button
           className="leave-room-button"
           disabled={isLeaving || isStarting}

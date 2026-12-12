@@ -9,6 +9,7 @@ import {
     subscribeToRoom,
     subscribeToServerTime,
     connectMainDisplay,
+    registerMainDisplay,
 } from "./roomService";
 
 import "./MainDisplay.css";
@@ -22,6 +23,7 @@ import {
     playSound,
     setSoundMuted,
 } from "./soundService";
+import Tutorial from "./Tutorial";
 
 function MainDisplay({ roomCode, onReturnHome }) {
     const [room, setRoom] = useState(null);
@@ -78,7 +80,14 @@ function MainDisplay({ roomCode, onReturnHome }) {
             unsubscribe?.();
         };
     }, [roomCode]);
+    // Register main display presence
+    const roomAvailable = Boolean(room) && !error;
 
+    useEffect(() => {
+        if (!roomAvailable) return;
+
+        return registerMainDisplay(roomCode);
+    }, [roomCode, roomAvailable]);
     // Synchronize server time
     useEffect(() => {
         return subscribeToServerTime(setOffset);
@@ -374,29 +383,39 @@ function MainDisplay({ roomCode, onReturnHome }) {
 
             </header>
 
+            {room.status === "lobby" &&
+                room.tutorial?.active && (
+                    <Tutorial
+                        page={room.tutorial.page}
+                        openingDuration={room.openingDuration}
+                        discussionDuration={room.discussionDuration}
+                        isDisplay={true}
+                    />
+                )}
             {/* LOBBY */}
 
-            {room.status === "lobby" && (
-                <section className="display-lobby">
+            {room.status === "lobby" &&
+                !room.tutorial?.active && (
+                    <section className="display-lobby">
 
-                    <h1>
-                        I'VE SEEN THIS MOVIE BEFORE!!
-                    </h1>
+                        <h1>
+                            I'VE SEEN THIS MOVIE BEFORE!!
+                        </h1>
 
-                    <p>JOIN THE GAME</p>
+                        <p>JOIN THE GAME</p>
 
-                    <div className="display-room-code">
-                        {roomCode}
-                    </div>
+                        <div className="display-room-code">
+                            {roomCode}
+                        </div>
 
-                    <h2>
-                        {players.length} PLAYERS JOINED
-                    </h2>
+                        <h2>
+                            {players.length} PLAYERS JOINED
+                        </h2>
 
-                    <p>WAITING FOR HOST...</p>
+                        <p>WAITING FOR HOST...</p>
 
-                </section>
-            )}
+                    </section>
+                )}
 
             {/* GAME */}
 
@@ -498,7 +517,8 @@ function MainDisplay({ roomCode, onReturnHome }) {
                 </div>
             )}
             {/* PUBLIC PLAYER LIST */}
-            {game?.phase !== "truthReveal" &&
+            {!room.tutorial?.active &&
+                game?.phase !== "truthReveal" &&
                 game?.phase !== "finalResults" && (
                     <section className="display-players">
 
