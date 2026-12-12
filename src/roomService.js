@@ -50,7 +50,7 @@ export async function createRoom(
   rounds,
   difficulty = "mixed",
   openingTime = 15,
-  discussionTime = 200
+  discussionTime = 120
 ) {
   if (
     !Number.isInteger(openingTime) ||
@@ -241,78 +241,6 @@ export async function submitWatchAnswer(
 const OPENING_DURATION = 15000;
 const DISCUSSION_DURATION = 120000;
 
-// Host timer settings
-export async function updateGameTiming(
-  roomCode,
-  type,
-  seconds,
-  serverTimeOffset = 0
-) {
-  const user = await getCurrentUser();
-  const roomRef = ref(db, `rooms/${roomCode}`);
-
-  const snapshot = await get(roomRef);
-  const room = snapshot.val();
-
-  if (!room || room.hostId !== user.uid) {
-    throw new Error("Only the host can change timers.");
-  }
-
-  const isOpening = type === "opening";
-
-  if (!isOpening && type !== "discussion") {
-    throw new Error("Invalid timer type.");
-  }
-
-  const min = isOpening ? 5 : 30;
-  const max = isOpening ? 60 : 300;
-
-  if (
-    !Number.isInteger(seconds) ||
-    seconds < min ||
-    seconds > max
-  ) {
-    throw new Error("Invalid duration.");
-  }
-
-  const duration = seconds * 1000;
-
-  const targetPhase = isOpening
-    ? "openingStatement"
-    : "freeDiscussion";
-
-  const settingKey = isOpening
-    ? "openingDuration"
-    : "discussionDuration";
-
-  const gameRef = ref(db, `rooms/${roomCode}/game`);
-
-  await runTransaction(gameRef, (game) => {
-    if (!game || game.phase === "finalResults") return;
-
-    const nextGame = {
-      ...game,
-      [settingKey]: duration,
-    };
-
-    const now = Date.now() + serverTimeOffset;
-
-    // Update the active timer without restarting it
-    if (
-      game.phase === targetPhase &&
-      game.phaseStartedAt &&
-      now < game.phaseEndsAt
-    ) {
-      nextGame.phaseEndsAt = Math.max(
-        now,
-        game.phaseStartedAt + duration
-      );
-    }
-
-    return nextGame;
-  });
-}
-
 // Subscribe to Firebase server time offset
 export function subscribeToServerTime(callback) {
   return onValue(
@@ -385,7 +313,7 @@ export async function startOpeningStatement(
       speakerIndex: 0,
       phaseStartedAt: now,
       phaseEndsAt:
-        now + (game.openingDuration ?? OPENING_DURATION),
+        now + (room.openingDuration ?? OPENING_DURATION),
     };
   });
 }
@@ -486,7 +414,7 @@ export async function advanceGamePhase(
           speakerIndex: nextIndex,
           phaseStartedAt: now,
           phaseEndsAt:
-            now + (game.openingDuration ?? OPENING_DURATION),
+            now + (room.openingDuration ?? OPENING_DURATION),
         };
       }
 
@@ -496,7 +424,7 @@ export async function advanceGamePhase(
         phase: "freeDiscussion",
         phaseStartedAt: now,
         phaseEndsAt:
-          now + (game.discussionDuration ?? DISCUSSION_DURATION),
+          now + (room.discussionDuration ?? DISCUSSION_DURATION),
       };
     }
 
@@ -781,11 +709,6 @@ export async function proceedToNextRound(
 
       // Start the next round
       room.game = {
-        openingDuration:
-          room.game.openingDuration ?? OPENING_DURATION,
-
-        discussionDuration:
-          room.game.discussionDuration ?? DISCUSSION_DURATION,
         currentRound: expectedRound + 1,
         currentMovieId: nextMovie.id,
         phase: "movieReveal",
@@ -884,7 +807,16 @@ async function cleanupExpiredRooms() {
     const cutoff =
       serverNow - ROOM_LIFETIME - 300000;
 
-    console.log("[Cleanup] Server time OK");
+    console.log("[Cleanup] Debug:", {
+      uid: auth.currentUser?.uid,
+      localTime: Date.now(),
+      serverTimeOffset: offsetSnapshot.val(),
+      serverNow,
+      roomLifetime: ROOM_LIFETIME,
+      cutoff,
+      cutoffDate: new Date(cutoff).toISOString(),
+      ageHours: (serverNow - cutoff) / 3600000,
+    });
 
     step = "Searching expired rooms";
 

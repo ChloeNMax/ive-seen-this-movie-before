@@ -13,7 +13,7 @@ function GameSetup({
   const [roomCode, setRoomCode] = useState("");
   const [difficulty, setDifficulty] = useState("mixed");
   const [openingTime, setOpeningTime] = useState(15);
-  const [discussionTime, setDiscussionTime] = useState(200);
+  const [discussionTime, setDiscussionTime] = useState(120);
 
   const isHost = mode === "create";
   const difficulties = [

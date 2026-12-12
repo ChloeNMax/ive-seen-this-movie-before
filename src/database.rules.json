@@ -24,7 +24,7 @@
             ".indexOn": [
                 "createdAt"
             ],
-            ".read": "auth != null && query.orderByChild == 'createdAt' && query.endAt != null && query.endAt <= (now - 86400000)",
+            ".read": "auth != null && query.orderByChild == 'createdAt' && query.endAt != null",
             "$roomCode": {
                 ".read": "auth != null",
                 ".write": "auth != null && ((!data.exists() && $roomCode.matches(/^[0-9]{4}$/) && newData.child('hostId').val() == auth.uid && newData.child('players').child(auth.uid).exists()) || (data.exists() && data.child('hostId').val() == auth.uid && data.child('status').val() == 'playing' && newData.exists() && newData.child('hostId').val() == auth.uid) || (data.exists() && data.child('hostId').val() == auth.uid && (data.child('status').val() == 'lobby' || data.child('status').val() == 'playing') && !newData.exists()) || (data.exists() && !newData.exists() && data.child('createdAt').isNumber() && data.child('createdAt').val() <= now - 86400000))",
@@ -34,6 +34,12 @@
                 },
                 "rounds": {
                     ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 10 && newData.val() % 1 == 0"
+                },
+                "openingDuration": {
+                    ".validate": "newData.isNumber() && newData.val() >= 5000 && newData.val() <= 60000 && newData.val() % 1000 == 0 && (!data.exists() || newData.val() == data.val())"
+                },
+                "discussionDuration": {
+                    ".validate": "newData.isNumber() && newData.val() >= 30000 && newData.val() <= 300000 && newData.val() % 1000 == 0 && (!data.exists() || newData.val() == data.val())"
                 },
                 "status": {
                     ".write": "auth != null && auth.uid == root.child('rooms').child($roomCode).child('hostId').val() && data.val() == 'lobby' && newData.val() == 'playing'",
