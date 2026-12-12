@@ -16,20 +16,21 @@ import "./MainDisplay.css";
 import {
     playMusic,
     stopMusic,
-    setMusicMuted,
 } from "./musicService";
 import {
-    initAudio,
     playSound,
-    setSoundMuted,
 } from "./soundService";
 import Tutorial from "./Tutorial";
 
-function MainDisplay({ roomCode, onReturnHome }) {
+function MainDisplay({
+    roomCode,
+    onReturnHome,
+    soundEnabled,
+    onToggleSound,
+}) {
     const [room, setRoom] = useState(null);
     const [error, setError] = useState("");
     const [offset, setOffset] = useState(0);
-    const [soundEnabled, setSoundEnabled] = useState(false);
     const previousSoundState = useRef(null);
     const lastCountdown = useRef(null);
     const [currentTime, setCurrentTime] = useState(
@@ -212,30 +213,6 @@ function MainDisplay({ roomCode, onReturnHome }) {
 
     }, [room, game, soundEnabled]);
 
-    // Toggle display sound
-    const toggleDisplaySound = async () => {
-        const nextEnabled = !soundEnabled;
-
-        if (nextEnabled) {
-            setSoundMuted(false);
-            setMusicMuted(false);
-
-            await initAudio();
-
-            playSound("click");
-
-            if (bgmTrack) {
-                playMusic(bgmTrack);
-            }
-        } else {
-            setSoundMuted(true);
-            setMusicMuted(true);
-
-            stopMusic();
-        }
-
-        setSoundEnabled(nextEnabled);
-    };
 
     // COUNTDOWN SOUND EFFECTS
 
@@ -575,7 +552,7 @@ function MainDisplay({ roomCode, onReturnHome }) {
                 </button>
                 <SoundSettings
                     soundEnabled={soundEnabled}
-                    onToggle={toggleDisplaySound}
+                    onToggle={onToggleSound}
                 />
                 <button onClick={toggleFullscreen}>
                     FULLSCREEN

@@ -12,41 +12,55 @@ let currentTrack = null;
 let volume = 0.3;
 let muted = false;
 let fadeInterval = null;
+let playbackId = 0;
+
+// Reuse a single audio element
+function getAudio() {
+  if (!currentAudio) {
+    currentAudio = new Audio();
+    currentAudio.loop = true;
+    currentAudio.preload = "auto";
+    currentAudio.volume = volume;
+    currentAudio.muted = muted;
+  }
+
+  return currentAudio;
+}
 
 // Play background music
 export async function playMusic(name) {
   if (!tracks[name]) return;
 
-  if (currentTrack === name && currentAudio) {
-    try {
-      await currentAudio.play();
-    } catch (error) {
-      console.warn("Music playback blocked:", error);
-    }
-    return;
+  const audio = getAudio();
+  const id = ++playbackId;
+
+  clearInterval(fadeInterval);
+
+  if (currentTrack !== name) {
+    audio.pause();
+
+    audio.src =
+      `${import.meta.env.BASE_URL}audio/${tracks[name]}`;
+
+    audio.volume = 0;
+    currentTrack = name;
   }
 
-  stopMusic();
-
-  const audio = new Audio(
-    `${import.meta.env.BASE_URL}audio/${tracks[name]}`
-  );
-
-  audio.loop = true;
-  audio.volume = 0;
   audio.muted = muted;
-
-  currentAudio = audio;
-  currentTrack = name;
 
   try {
     await audio.play();
 
-    if (currentAudio === audio) {
-      fadeIn();
-    }
+    if (id !== playbackId) return;
+
+    fadeIn();
   } catch (error) {
-    console.warn("Music playback blocked:", error);
+    if (id === playbackId) {
+      console.warn(
+        "Music playback blocked:",
+        error
+      );
+    }
   }
 }
 
@@ -55,7 +69,7 @@ function fadeIn() {
   clearInterval(fadeInterval);
 
   fadeInterval = setInterval(() => {
-    if (!currentAudio) {
+    if (!currentAudio || currentAudio.paused) {
       clearInterval(fadeInterval);
       return;
     }
@@ -71,17 +85,16 @@ function fadeIn() {
   }, 50);
 }
 
-// Stop background music
+// Stop music without destroying audio element
 export function stopMusic() {
+  playbackId++;
+
   clearInterval(fadeInterval);
 
   if (currentAudio) {
     currentAudio.pause();
     currentAudio.currentTime = 0;
   }
-
-  currentAudio = null;
-  currentTrack = null;
 }
 
 // Music volume
@@ -104,5 +117,7 @@ export function setMusicMuted(value) {
 
 // Get current track
 export function getCurrentTrack() {
-  return currentTrack;
+  return currentAudio && !currentAudio.paused
+    ? currentTrack
+    : null;
 }
