@@ -10,7 +10,6 @@ import {
 import Lobby from "./Lobby";
 import GameSymbols from "./GameSymbols";
 import DisplaySetup from "./DisplaySetup";
-import SoundTest from "./SoundTest";
 import {
   playMusic,
   stopMusic,
@@ -101,8 +100,6 @@ function App() {
       const button = event.target.closest("button");
 
       if (!button || button.disabled) return;
-
-      if (button.closest(".sound-test")) return;
 
       if (button.closest(".sound-settings")) return;
 
@@ -302,7 +299,6 @@ function App() {
         >
           {showRules ? "CLOSE RULES" : "HOW TO PLAY"}
         </button>
-        <SoundTest />
         <footer className="tmdb-credits">
           <span className="credits-label">CREDITS</span>
 
