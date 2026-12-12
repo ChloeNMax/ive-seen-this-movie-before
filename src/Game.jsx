@@ -28,6 +28,7 @@ function Game({ room, session, onReturnHome }) {
     const [serverTimeOffset, setServerTimeOffset] = useState(null);
     const [currentTime, setCurrentTime] = useState(() => Date.now());
     const [phaseError, setPhaseError] = useState("");
+    const [isSkipping, setIsSkipping] = useState(false);
 
     const hasAnswered =
         game.readyPlayers?.[session.playerId] === true;
@@ -68,8 +69,11 @@ function Game({ room, session, onReturnHome }) {
         secondsLeft % 60
     ).padStart(2, "0");
 
-    const duration =
-        game.phase === "openingStatement" ? 15 : 120;
+    const duration = Math.max(
+        1,
+        ((game.phaseEndsAt || 0) -
+            (game.phaseStartedAt || 0)) / 1000
+    );
 
     const timerProgress = Math.min(
         100,
@@ -270,6 +274,41 @@ function Game({ room, session, onReturnHome }) {
         }
     };
 
+
+    // Skip free discussion
+    const handleSkipDiscussion = async () => {
+        if (
+            !isHost ||
+            isSkipping ||
+            serverTimeOffset === null ||
+            game.phase !== "freeDiscussion"
+        ) return;
+
+        if (!window.confirm(
+            "End discussion and reveal the truth?"
+        )) return;
+
+        try {
+            setIsSkipping(true);
+
+            await processCoinRequests(
+                session.roomCode,
+                serverTimeOffset
+            );
+
+            await advanceGamePhase(
+                session.roomCode,
+                game,
+                serverTimeOffset,
+                true
+            );
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            setIsSkipping(false);
+        }
+    };
+
     if (!movie) {
         return (
             <main className="profile-page">
@@ -301,7 +340,19 @@ function Game({ room, session, onReturnHome }) {
                         {phaseError}
                     </p>
                 )}
-
+                {isHost && game.phase === "freeDiscussion" && (
+                    <button
+                        className="skip-discussion-button"
+                        onClick={handleSkipDiscussion}
+                        disabled={
+                            isSkipping || serverTimeOffset === null
+                        }
+                    >
+                        {isSkipping
+                            ? "SKIPPING..."
+                            : "⏭ SKIP DISCUSSION"}
+                    </button>
+                )}
                 {/* MOVIE REVEAL */}
 
                 {game.phase === "movieReveal" && (

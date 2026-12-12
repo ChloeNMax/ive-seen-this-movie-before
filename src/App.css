@@ -12,11 +12,9 @@
   text-align: center;
 
   background:
-    radial-gradient(
-      ellipse at top,
+    radial-gradient(ellipse at top,
       #351326 0%,
-      #101014 65%
-    );
+      #101014 65%);
 }
 
 .game-symbols {
@@ -164,11 +162,9 @@ footer {
   justify-content: center;
   align-items: center;
   padding: 30px 20px;
-  background: radial-gradient(
-    ellipse at top,
-    #351326 0%,
-    #101014 65%
-  );
+  background: radial-gradient(ellipse at top,
+      #351326 0%,
+      #101014 65%);
 }
 
 .profile-container {
@@ -1097,7 +1093,9 @@ footer {
 }
 
 @keyframes timer-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
   }
 
@@ -1170,7 +1168,7 @@ footer {
   border-radius: 8px;
 }
 
-.coin-summary-card > span {
+.coin-summary-card>span {
   color: #aaaaaa;
   font-size: 11px;
   font-weight: 900;
@@ -1289,7 +1287,7 @@ footer {
     font-size: 24px;
   }
 
-  .coin-summary-card > span {
+  .coin-summary-card>span {
     font-size: 10px;
   }
 }
@@ -1827,4 +1825,148 @@ footer {
   .compact-menu h1 span {
     font-size: 11vh;
   }
+}
+
+/* SOUND TOGGLE */
+
+.compact-menu {
+  position: relative;
+}
+
+.sound-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+
+  color: #ffffff;
+  font-size: 14px;
+
+  cursor: pointer;
+  z-index: 10;
+}
+
+.sound-toggle:hover {
+  border-color: #ff4081;
+  color: #ff4081;
+}
+
+/* HOST GAME CONTROLS */
+
+.host-controls {
+  width: 100%;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.host-controls-toggle {
+  width: 100%;
+  padding: 10px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #555;
+  border-radius: 6px;
+
+  color: #aaa;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.host-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 14px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #444;
+  border-radius: 8px;
+}
+
+.host-controls-panel label {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+
+.host-controls-panel select {
+  width: 100%;
+  padding: 10px;
+
+  background: #201923;
+  border: 1px solid #666;
+  border-radius: 6px;
+
+  color: white;
+  font-size: 14px;
+}
+
+.skip-discussion-button {
+  width: 100%;
+  padding: 12px;
+
+  background: rgba(255, 64, 129, 0.08);
+  border: 1px solid #ff4081;
+  border-radius: 6px;
+
+  color: #ff4081;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.skip-discussion-button:hover {
+  background: #ff4081;
+  color: white;
+}
+
+.host-controls button:disabled,
+.host-controls select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* SKIP DISCUSSION */
+
+.skip-discussion-button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  background: rgba(255, 64, 129, 0.08);
+  border: 1px solid #ff4081;
+  border-radius: 6px;
+  color: #ff4081;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.skip-discussion-button:hover {
+  background: #ff4081;
+  color: white;
+}
+
+.skip-discussion-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

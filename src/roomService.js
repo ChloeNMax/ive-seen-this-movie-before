@@ -45,7 +45,23 @@ function createPlayer(profile) {
 }
 
 // Create a new room
-export async function createRoom(profile, rounds, difficulty = "mixed") {
+export async function createRoom(
+  profile,
+  rounds,
+  difficulty = "mixed",
+  openingTime = 15,
+  discussionTime = 200
+) {
+  if (
+    !Number.isInteger(openingTime) ||
+    openingTime < 5 ||
+    openingTime > 60 ||
+    !Number.isInteger(discussionTime) ||
+    discussionTime < 30 ||
+    discussionTime > 300
+  ) {
+    throw new Error("Invalid timer settings.");
+  }
   const user = await getCurrentUser();
   await cleanupExpiredRooms();
   for (let attempt = 0; attempt < 20; attempt++) {
@@ -63,6 +79,8 @@ export async function createRoom(profile, rounds, difficulty = "mixed") {
         hostId: user.uid,
         rounds: Number(rounds),
         difficulty: difficulty,
+        openingDuration: openingTime * 1000,
+        discussionDuration: discussionTime * 1000,
         status: "lobby",
         createdAt: serverTimestamp(),
 
@@ -223,6 +241,78 @@ export async function submitWatchAnswer(
 const OPENING_DURATION = 15000;
 const DISCUSSION_DURATION = 120000;
 
+// Host timer settings
+export async function updateGameTiming(
+  roomCode,
+  type,
+  seconds,
+  serverTimeOffset = 0
+) {
+  const user = await getCurrentUser();
+  const roomRef = ref(db, `rooms/${roomCode}`);
+
+  const snapshot = await get(roomRef);
+  const room = snapshot.val();
+
+  if (!room || room.hostId !== user.uid) {
+    throw new Error("Only the host can change timers.");
+  }
+
+  const isOpening = type === "opening";
+
+  if (!isOpening && type !== "discussion") {
+    throw new Error("Invalid timer type.");
+  }
+
+  const min = isOpening ? 5 : 30;
+  const max = isOpening ? 60 : 300;
+
+  if (
+    !Number.isInteger(seconds) ||
+    seconds < min ||
+    seconds > max
+  ) {
+    throw new Error("Invalid duration.");
+  }
+
+  const duration = seconds * 1000;
+
+  const targetPhase = isOpening
+    ? "openingStatement"
+    : "freeDiscussion";
+
+  const settingKey = isOpening
+    ? "openingDuration"
+    : "discussionDuration";
+
+  const gameRef = ref(db, `rooms/${roomCode}/game`);
+
+  await runTransaction(gameRef, (game) => {
+    if (!game || game.phase === "finalResults") return;
+
+    const nextGame = {
+      ...game,
+      [settingKey]: duration,
+    };
+
+    const now = Date.now() + serverTimeOffset;
+
+    // Update the active timer without restarting it
+    if (
+      game.phase === targetPhase &&
+      game.phaseStartedAt &&
+      now < game.phaseEndsAt
+    ) {
+      nextGame.phaseEndsAt = Math.max(
+        now,
+        game.phaseStartedAt + duration
+      );
+    }
+
+    return nextGame;
+  });
+}
+
 // Subscribe to Firebase server time offset
 export function subscribeToServerTime(callback) {
   return onValue(
@@ -294,7 +384,8 @@ export async function startOpeningStatement(
       speakingOrder,
       speakerIndex: 0,
       phaseStartedAt: now,
-      phaseEndsAt: now + OPENING_DURATION,
+      phaseEndsAt:
+        now + (game.openingDuration ?? OPENING_DURATION),
     };
   });
 }
@@ -330,7 +421,8 @@ export async function finishSpeaking(roomCode) {
 export async function advanceGamePhase(
   roomCode,
   expectedGame,
-  serverTimeOffset = 0
+  serverTimeOffset = 0,
+  forceSkip = false
 ) {
   const user = await getCurrentUser();
 
@@ -393,7 +485,8 @@ export async function advanceGamePhase(
           ...nextGame,
           speakerIndex: nextIndex,
           phaseStartedAt: now,
-          phaseEndsAt: now + OPENING_DURATION,
+          phaseEndsAt:
+            now + (game.openingDuration ?? OPENING_DURATION),
         };
       }
 
@@ -402,13 +495,14 @@ export async function advanceGamePhase(
         ...nextGame,
         phase: "freeDiscussion",
         phaseStartedAt: now,
-        phaseEndsAt: now + DISCUSSION_DURATION,
+        phaseEndsAt:
+          now + (game.discussionDuration ?? DISCUSSION_DURATION),
       };
     }
 
     if (
       game.phase === "freeDiscussion" &&
-      now >= game.phaseEndsAt
+      (now >= game.phaseEndsAt || forceSkip)
     ) {
       return {
         ...game,
@@ -687,6 +781,11 @@ export async function proceedToNextRound(
 
       // Start the next round
       room.game = {
+        openingDuration:
+          room.game.openingDuration ?? OPENING_DURATION,
+
+        discussionDuration:
+          room.game.discussionDuration ?? DISCUSSION_DURATION,
         currentRound: expectedRound + 1,
         currentMovieId: nextMovie.id,
         phase: "movieReveal",

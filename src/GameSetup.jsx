@@ -12,6 +12,8 @@ function GameSetup({
   const [rounds, setRounds] = useState(10);
   const [roomCode, setRoomCode] = useState("");
   const [difficulty, setDifficulty] = useState("mixed");
+  const [openingTime, setOpeningTime] = useState(15);
+  const [discussionTime, setDiscussionTime] = useState(200);
 
   const isHost = mode === "create";
   const difficulties = [
@@ -33,7 +35,13 @@ function GameSetup({
 
     if (!isHost && roomCode.length !== 4) return;
 
-    onSubmit({ rounds, roomCode, difficulty });
+    onSubmit({
+      rounds,
+      roomCode,
+      difficulty,
+      openingTime,
+      discussionTime,
+    });
   };
 
   return (
@@ -82,9 +90,8 @@ function GameSetup({
                   <button
                     key={item.id}
                     type="button"
-                    className={`difficulty-option ${item.id} ${
-                      difficulty === item.id ? "selected" : ""
-                    }`}
+                    className={`difficulty-option ${item.id} ${difficulty === item.id ? "selected" : ""
+                      }`}
                     onClick={() => setDifficulty(item.id)}
                   >
                     <strong>{item.label}</strong>
@@ -92,7 +99,46 @@ function GameSetup({
                   </button>
                 ))}
               </div>
+              <label className="profile-label">
+                OPENING STATEMENT TIME
+              </label>
 
+              <select
+                className="timing-select"
+                value={openingTime}
+                onChange={(e) =>
+                  setOpeningTime(Number(e.target.value))
+                }
+              >
+                {[5, 10, 15, 20, 25, 30, 40, 50, 60].map(
+                  (time) => (
+                    <option key={time} value={time}>
+                      {time} seconds
+                    </option>
+                  )
+                )}
+              </select>
+
+              <label className="profile-label">
+                FREE DISCUSSION TIME
+              </label>
+
+              <select
+                className="timing-select"
+                value={discussionTime}
+                onChange={(e) =>
+                  setDiscussionTime(Number(e.target.value))
+                }
+              >
+                {Array.from(
+                  { length: 28 },
+                  (_, i) => 30 + i * 10
+                ).map((time) => (
+                  <option key={time} value={time}>
+                    {Math.floor(time / 60)}m {time % 60}s
+                  </option>
+                ))}
+              </select>
               <div className="setup-info">
                 <span>Starting Coins</span>
                 <strong>20 🪙</strong>
@@ -130,24 +176,24 @@ function GameSetup({
             className="profile-continue"
             type="submit"
             disabled={
-                isLoading ||
-                (!isHost && roomCode.length !== 4)
+              isLoading ||
+              (!isHost && roomCode.length !== 4)
             }
-            >
+          >
             {isLoading
-                ? "CONNECTING..."
-                : isHost
+              ? "CONNECTING..."
+              : isHost
                 ? "CREATE ROOM"
                 : "JOIN ROOM"}
-            </button>
+          </button>
         </form>
 
         <button
-        className="profile-back"
-        onClick={onBack}
-        disabled={isLoading}
+          className="profile-back"
+          onClick={onBack}
+          disabled={isLoading}
         >
-        BACK
+          BACK
         </button>
       </div>
     </main>

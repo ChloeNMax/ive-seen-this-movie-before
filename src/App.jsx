@@ -10,6 +10,18 @@ import {
 import Lobby from "./Lobby";
 import GameSymbols from "./GameSymbols";
 import DisplaySetup from "./DisplaySetup";
+import SoundTest from "./SoundTest";
+import {
+  playMusic,
+  stopMusic,
+  setMusicMuted,
+} from "./musicService";
+
+import {
+  initAudio,
+  playSound,
+  setSoundMuted,
+} from "./soundService";
 
 function App() {
   const [showRules, setShowRules] = useState(false);
@@ -18,6 +30,7 @@ function App() {
   const [profile, setProfile] = useState(null);
   const [session, setSession] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
 
   const [isRestoring, setIsRestoring] = useState(true);
 
@@ -65,6 +78,19 @@ function App() {
       cancelled = true;
     };
   }, []);
+  // BGM control
+  useEffect(() => {
+    if (!soundEnabled) {
+      stopMusic();
+      return;
+    }
+
+    if (screen === "menu") {
+      playMusic("menu");
+    } else {
+      stopMusic();
+    }
+  }, [screen, soundEnabled]);
 
   const openProfile = (selectedMode) => {
     setMode(selectedMode);
@@ -88,7 +114,9 @@ function App() {
         result = await createRoom(
           profile,
           settings.rounds,
-          settings.difficulty
+          settings.difficulty,
+          settings.openingTime,
+          settings.discussionTime
         );
       } else {
         result = await joinRoom(
@@ -117,6 +145,29 @@ function App() {
     setProfile(null);
     setMode(null);
     setScreen("menu");
+  };
+  const toggleSound = async () => {
+    if (soundEnabled) {
+      setSoundEnabled(false);
+
+      setSoundMuted(true);
+      setMusicMuted(true);
+
+      stopMusic();
+    } else {
+      setSoundMuted(false);
+      setMusicMuted(false);
+
+      await initAudio();
+
+      setSoundEnabled(true);
+
+      playSound("click");
+
+      if (screen === "menu") {
+        playMusic("menu");
+      }
+    }
   };
   if (isRestoring) {
     return (
@@ -170,6 +221,16 @@ function App() {
 
   return (
     <main className="home compact-menu">
+
+      <button
+        className="sound-toggle"
+        onClick={toggleSound}
+        title={soundEnabled ? "Mute Sound" : "Enable Sound"}
+        aria-label={soundEnabled ? "Mute Sound" : "Enable Sound"}
+      >
+        {soundEnabled ? "🔊" : "🔇"}
+      </button>
+
       <GameSymbols />
 
       <h1 className="game-title">
@@ -206,6 +267,7 @@ function App() {
         >
           {showRules ? "CLOSE RULES" : "HOW TO PLAY"}
         </button>
+        <SoundTest />
         <footer className="tmdb-credits">
           <span className="credits-label">CREDITS</span>
 
