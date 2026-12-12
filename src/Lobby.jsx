@@ -9,8 +9,13 @@ import {
 import GameSymbols from "./GameSymbols";
 import Game from "./Game";
 import Tutorial from "./Tutorial";
+import useHostAudio from "./useHostAudio";
 
-function Lobby({ session, onReturnHome }) {
+function Lobby({
+  session,
+  onReturnHome,
+  soundEnabled,
+}) {
   const [room, setRoom] = useState(null);
   const [error, setError] = useState("");
   const [isStarting, setIsStarting] = useState(false);
@@ -20,7 +25,7 @@ function Lobby({ session, onReturnHome }) {
 
   const [isChangingPage, setIsChangingPage] =
     useState(false);
-
+  useHostAudio(room, session, soundEnabled);
   useEffect(() => {
     const unsubscribe = subscribeToRoom(
       session.roomCode,
@@ -167,7 +172,7 @@ function Lobby({ session, onReturnHome }) {
 
   if (room.tutorial?.active) {
     return (
-      <main className="profile-page">
+      <main className="profile-page tutorial-page">
 
         <Tutorial
           page={room.tutorial.page}

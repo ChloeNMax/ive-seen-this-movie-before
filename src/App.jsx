@@ -79,16 +79,17 @@ function App() {
   }, []);
   // BGM control
   useEffect(() => {
-    if (!soundEnabled) {
-      stopMusic();
+    if (screen === "lobby" || screen === "display") {
       return;
     }
 
-    if (screen === "menu") {
+    if (soundEnabled && screen === "menu") {
       playMusic("menu");
     } else {
       stopMusic();
     }
+
+    return () => stopMusic();
   }, [screen, soundEnabled]);
 
   // Global button click sound
@@ -239,6 +240,7 @@ function App() {
         <Lobby
           session={session}
           onReturnHome={handleReturnHome}
+          soundEnabled={soundEnabled}
         />
       </>
     );

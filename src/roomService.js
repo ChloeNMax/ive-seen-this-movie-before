@@ -187,6 +187,7 @@ export async function startGame(roomCode) {
 
   await update(roomRef, {
     status: "playing",
+    tutorial: null,
 
     game: {
       currentRound: 1,
