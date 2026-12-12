@@ -262,3 +262,28 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* TUTORIAL PAGE LAYOUT */
+
+.profile-page.tutorial-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 20px 20px;
+  box-sizing: border-box;
+}
+
+.tutorial-page .tutorial {
+  width: 100%;
+  max-width: 500px;
+  flex: none;
+}
+
+.tutorial-page > .leave-room-button {
+  width: 100%;
+  max-width: 452px;
+  flex: none;
+  margin: 0 auto;
+}
