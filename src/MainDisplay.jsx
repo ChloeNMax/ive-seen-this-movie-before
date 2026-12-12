@@ -1,5 +1,5 @@
 import FinalResults from "./FinalResults";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import GameSymbols from "./GameSymbols";
 import { getMovieById } from "./movieService";
 import DisplayTruthReveal from "./DisplayTruthReveal";
@@ -11,11 +11,24 @@ import {
 } from "./roomService";
 
 import "./MainDisplay.css";
+import {
+    playMusic,
+    stopMusic,
+    setMusicMuted,
+} from "./musicService";
+import {
+    initAudio,
+    playSound,
+    setSoundMuted,
+} from "./soundService";
 
 function MainDisplay({ roomCode, onReturnHome }) {
     const [room, setRoom] = useState(null);
     const [error, setError] = useState("");
     const [offset, setOffset] = useState(0);
+    const [soundEnabled, setSoundEnabled] = useState(false);
+    const previousSoundState = useRef(null);
+    const lastCountdown = useRef(null);
     const [currentTime, setCurrentTime] = useState(
         () => Date.now()
     );
@@ -79,6 +92,203 @@ function MainDisplay({ roomCode, onReturnHome }) {
     }, [offset]);
 
     const game = room?.game;
+
+    // Select BGM for current game phase
+    const bgmTrack = error || !room
+        ? null
+        : room.status === "lobby"
+            ? "lobby"
+            : game?.phase === "freeDiscussion"
+                ? "discussion"
+                : game?.phase === "finalResults"
+                    ? "results"
+                    : null;
+
+    // Control background music
+    useEffect(() => {
+        if (soundEnabled && bgmTrack) {
+            playMusic(bgmTrack);
+        } else {
+            stopMusic();
+        }
+
+        return () => stopMusic();
+    }, [soundEnabled, bgmTrack]);
+    // GAME EVENT SOUND EFFECTS
+
+    useEffect(() => {
+        if (!room) {
+            previousSoundState.current = null;
+            return;
+        }
+
+        const currentState = {
+            status: room.status,
+            phase: game?.phase,
+            round: game?.currentRound,
+            speakerIndex: game?.speakerIndex,
+
+            playerIds: Object.keys(room.players || {}),
+
+            transferIds: Object.keys(
+                room.coinTransfers?.[game?.currentRound] || {}
+            ),
+        };
+
+        const previous = previousSoundState.current;
+
+        previousSoundState.current = currentState;
+
+        if (!soundEnabled || !previous) return;
+
+        const phaseChanged =
+            previous.phase !== currentState.phase ||
+            previous.round !== currentState.round;
+
+        // Player joined
+        if (
+            room.status === "lobby" &&
+            currentState.playerIds.some(
+                (id) => !previous.playerIds.includes(id)
+            )
+        ) {
+            playSound("join");
+        }
+
+        // Movie reveal
+        if (
+            phaseChanged &&
+            currentState.phase === "movieReveal"
+        ) {
+            playSound("movieReveal");
+        }
+
+        // New speaker
+        if (
+            currentState.phase === "openingStatement" &&
+            (
+                phaseChanged ||
+                previous.speakerIndex !== currentState.speakerIndex
+            )
+        ) {
+            playSound("speaker");
+        }
+
+        // Coin transfer
+        if (
+            previous.round === currentState.round &&
+            currentState.transferIds.some(
+                (id) => !previous.transferIds.includes(id)
+            )
+        ) {
+            playSound("coin");
+        }
+
+        // Truth reveal
+        if (
+            phaseChanged &&
+            currentState.phase === "truthReveal"
+        ) {
+            playSound("truthReveal");
+        }
+
+        // Final results
+        if (
+            phaseChanged &&
+            currentState.phase === "finalResults"
+        ) {
+            playSound("gameOver");
+        }
+
+    }, [room, game, soundEnabled]);
+
+    // Toggle display sound
+    const toggleDisplaySound = async () => {
+        const nextEnabled = !soundEnabled;
+
+        if (nextEnabled) {
+            setSoundMuted(false);
+            setMusicMuted(false);
+
+            await initAudio();
+
+            playSound("click");
+
+            if (bgmTrack) {
+                playMusic(bgmTrack);
+            }
+        } else {
+            setSoundMuted(true);
+            setMusicMuted(true);
+
+            stopMusic();
+        }
+
+        setSoundEnabled(nextEnabled);
+    };
+
+    // COUNTDOWN SOUND EFFECTS
+
+    useEffect(() => {
+        const isTimedPhase =
+            game?.phase === "openingStatement" ||
+            game?.phase === "freeDiscussion";
+
+        if (
+            !soundEnabled ||
+            !isTimedPhase ||
+            !game?.phaseEndsAt
+        ) {
+            lastCountdown.current = null;
+            return;
+        }
+
+        const checkCountdown = () => {
+            const seconds = Math.max(
+                0,
+                Math.ceil(
+                    (game.phaseEndsAt - (Date.now() + offset)) / 1000
+                )
+            );
+
+            const key = [
+                game.currentRound,
+                game.phase,
+                game.speakerIndex,
+                game.phaseEndsAt,
+                seconds,
+            ].join("-");
+
+            if (lastCountdown.current === key) return;
+
+            lastCountdown.current = key;
+
+            if (seconds > 0 && seconds <= 5) {
+                playSound("countdown");
+            }
+
+            if (seconds === 0) {
+                playSound("timeUp");
+            }
+        };
+
+        checkCountdown();
+
+        const interval = setInterval(
+            checkCountdown,
+            100
+        );
+
+        return () => clearInterval(interval);
+
+    }, [
+        soundEnabled,
+        game?.phase,
+        game?.phaseEndsAt,
+        game?.currentRound,
+        game?.speakerIndex,
+        offset,
+    ]);
 
     const movie = game
         ? getMovieById(game.currentMovieId)
@@ -342,7 +552,9 @@ function MainDisplay({ roomCode, onReturnHome }) {
                 <button onClick={onReturnHome}>
                     DISCONNECT DISPLAY
                 </button>
-
+                <button onClick={toggleDisplaySound}>
+                    {soundEnabled ? "🔊 SOUND ON" : "🔇 SOUND OFF"}
+                </button>
                 <button onClick={toggleFullscreen}>
                     FULLSCREEN
                 </button>

@@ -9,9 +9,6 @@ import {
   onValue,
   runTransaction,
   serverTimestamp,
-  query,
-  orderByChild,
-  endAt,
 } from "firebase/database";
 import { auth, db } from "./firebase";
 import { selectNextMovie } from "./movieService";
@@ -63,7 +60,6 @@ export async function createRoom(
     throw new Error("Invalid timer settings.");
   }
   const user = await getCurrentUser();
-  await cleanupExpiredRooms();
   for (let attempt = 0; attempt < 20; attempt++) {
     const roomCode = generateRoomCode();
     const roomRef = ref(db, `rooms/${roomCode}`);
@@ -780,88 +776,6 @@ export async function restoreRoomSession(savedSession) {
   }
 
   return savedSession;
-}
-
-// EXPIRED ROOM CLEANUP
-
-const ROOM_LIFETIME = 24 * 60 * 60 * 1000;
-
-async function cleanupExpiredRooms() {
-  let step = "Reading server time";
-
-  try {
-    const offsetSnapshot = await new Promise(
-      (resolve, reject) => {
-        onValue(
-          ref(db, ".info/serverTimeOffset"),
-          resolve,
-          reject,
-          { onlyOnce: true }
-        );
-      }
-    );
-
-    const serverNow =
-      Date.now() + (offsetSnapshot.val() || 0);
-
-    const cutoff =
-      serverNow - ROOM_LIFETIME - 300000;
-
-    console.log("[Cleanup] Debug:", {
-      uid: auth.currentUser?.uid,
-      localTime: Date.now(),
-      serverTimeOffset: offsetSnapshot.val(),
-      serverNow,
-      roomLifetime: ROOM_LIFETIME,
-      cutoff,
-      cutoffDate: new Date(cutoff).toISOString(),
-      ageHours: (serverNow - cutoff) / 3600000,
-    });
-
-    step = "Searching expired rooms";
-
-    const expiredRoomsQuery = query(
-      ref(db, "rooms"),
-      orderByChild("createdAt"),
-      endAt(cutoff)
-    );
-
-    const snapshot = await get(expiredRoomsQuery);
-
-    console.log(
-      "[Cleanup] Expired rooms found:",
-      snapshot.size
-    );
-
-    if (!snapshot.exists()) return;
-
-    const updates = {};
-
-    snapshot.forEach((child) => {
-      if (typeof child.val()?.createdAt !== "number") {
-        return;
-      }
-
-      console.log("[Cleanup] Removing room:", child.key);
-
-      updates[`rooms/${child.key}`] = null;
-      updates[`privateAnswers/${child.key}`] = null;
-    });
-
-    step = "Deleting expired rooms";
-
-    if (Object.keys(updates).length > 0) {
-      await update(ref(db), updates);
-    }
-
-    console.log("[Cleanup] Successfully completed.");
-
-  } catch (error) {
-    console.error(
-      `[Cleanup] Failed at: ${step}`,
-      error
-    );
-  }
 }
 
 // LEAVE GAME SYSTEM

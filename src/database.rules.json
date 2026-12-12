@@ -24,7 +24,7 @@
             ".indexOn": [
                 "createdAt"
             ],
-            ".read": "auth != null && query.orderByChild == 'createdAt' && query.endAt != null",
+            ".read": "auth != null && query.orderByChild == 'createdAt' && query.endAt != null && query.endAt <= (now - 86400000)",
             "$roomCode": {
                 ".read": "auth != null",
                 ".write": "auth != null && ((!data.exists() && $roomCode.matches(/^[0-9]{4}$/) && newData.child('hostId').val() == auth.uid && newData.child('players').child(auth.uid).exists()) || (data.exists() && data.child('hostId').val() == auth.uid && data.child('status').val() == 'playing' && newData.exists() && newData.child('hostId').val() == auth.uid) || (data.exists() && data.child('hostId').val() == auth.uid && (data.child('status').val() == 'lobby' || data.child('status').val() == 'playing') && !newData.exists()) || (data.exists() && !newData.exists() && data.child('createdAt').isNumber() && data.child('createdAt').val() <= now - 86400000))",
