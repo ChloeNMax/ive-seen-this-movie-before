@@ -22,10 +22,11 @@ import {
   playSound,
   setSoundMuted,
 } from "./soundService";
+import SoundSettings from "./SoundSettings";
 
 function App() {
   const [showRules, setShowRules] = useState(false);
-  const [screen, setScreen] = useState("home");
+  const [screen, setScreen] = useState("menu");
   const [mode, setMode] = useState("create");
   const [profile, setProfile] = useState(null);
   const [session, setSession] = useState(null);
@@ -91,6 +92,37 @@ function App() {
       stopMusic();
     }
   }, [screen, soundEnabled]);
+
+  // Global button click sound
+  useEffect(() => {
+    if (!soundEnabled || screen === "display") return;
+
+    const handleButtonClick = (event) => {
+      const button = event.target.closest("button");
+
+      if (!button || button.disabled) return;
+
+      if (button.closest(".sound-test")) return;
+
+      if (button.closest(".sound-settings")) return;
+
+      playSound("click");
+    };
+
+    document.addEventListener(
+      "click",
+      handleButtonClick,
+      true
+    );
+
+    return () => {
+      document.removeEventListener(
+        "click",
+        handleButtonClick,
+        true
+      );
+    };
+  }, [soundEnabled, screen]);
 
   const openProfile = (selectedMode) => {
     setMode(selectedMode);
@@ -213,7 +245,7 @@ function App() {
     return (
       <Profile
         mode={mode}
-        onBack={() => setScreen("home")}
+        onBack={() => setScreen("menu")}
         onContinue={handleProfile}
       />
     );
@@ -222,14 +254,10 @@ function App() {
   return (
     <main className="home compact-menu">
 
-      <button
-        className="sound-toggle"
-        onClick={toggleSound}
-        title={soundEnabled ? "Mute Sound" : "Enable Sound"}
-        aria-label={soundEnabled ? "Mute Sound" : "Enable Sound"}
-      >
-        {soundEnabled ? "🔊" : "🔇"}
-      </button>
+      <SoundSettings
+        soundEnabled={soundEnabled}
+        onToggle={toggleSound}
+      />
 
       <GameSymbols />
 
