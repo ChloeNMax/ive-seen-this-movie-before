@@ -3,7 +3,11 @@ import GameSymbols from "./GameSymbols";
 import MainDisplay from "./MainDisplay";
 import { connectMainDisplay } from "./roomService";
 
-function DisplaySetup({ onReturnHome }) {
+function DisplaySetup({
+    onReturnHome,
+    soundEnabled,
+    onToggleSound,
+}) {
     const [roomCode, setRoomCode] = useState("");
     const [connectedRoom, setConnectedRoom] = useState(
         () => localStorage.getItem("movieDisplayRoom")
@@ -23,7 +27,7 @@ function DisplaySetup({ onReturnHome }) {
             setError("");
 
             const result = await connectMainDisplay(roomCode);
-            
+
             localStorage.setItem("movieDisplayRoom", result);
             setConnectedRoom(result);
         } catch (error) {
@@ -38,6 +42,8 @@ function DisplaySetup({ onReturnHome }) {
             <MainDisplay
                 roomCode={connectedRoom}
                 onReturnHome={onReturnHome}
+                soundEnabled={soundEnabled}
+                onToggleSound={onToggleSound}
             />
         );
     }

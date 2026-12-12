@@ -225,6 +225,8 @@ function App() {
     return (
       <DisplaySetup
         onReturnHome={handleReturnHome}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
       />
     );
   }
