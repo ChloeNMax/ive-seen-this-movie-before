@@ -97,38 +97,6 @@
   transform: translateY(-2px);
 }
 
-.rules-button {
-  background: transparent;
-  color: #aaaaaa;
-  border: none;
-}
-
-.rules-button:hover {
-  color: white;
-}
-
-.rules-panel {
-  margin-top: 24px;
-  padding: 24px;
-  max-width: 460px;
-  width: 100%;
-  background: #202027;
-  border: 1px solid #369f91;
-  border-radius: 8px;
-  text-align: left;
-}
-
-.rules-panel h2 {
-  color: #f43d85;
-  margin-top: 0;
-  text-align: center;
-}
-
-.rules-panel li {
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
 footer {
   margin-top: 40px;
   font-size: 12px;

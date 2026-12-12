@@ -24,7 +24,6 @@ import {
 import SoundSettings from "./SoundSettings";
 
 function App() {
-  const [showRules, setShowRules] = useState(false);
   const [screen, setScreen] = useState("menu");
   const [mode, setMode] = useState("create");
   const [profile, setProfile] = useState(null);
@@ -293,12 +292,6 @@ function App() {
         >
           MAIN DISPLAY
         </button>
-        <button
-          className="rules-button"
-          onClick={() => setShowRules(!showRules)}
-        >
-          {showRules ? "CLOSE RULES" : "HOW TO PLAY"}
-        </button>
         <footer className="tmdb-credits">
           <span className="credits-label">CREDITS</span>
 
@@ -319,20 +312,6 @@ function App() {
           </p>
         </footer>
       </div>
-
-      {showRules && (
-        <section className="rules-panel">
-          <h2>HOW TO PLAY</h2>
-          <ol>
-            <li>Every player starts with 20 coins.</li>
-            <li>A movie is revealed each round.</li>
-            <li>Pretend you have seen the movie.</li>
-            <li>Give coins to suspicious players.</li>
-            <li>The truth is revealed after each round.</li>
-            <li>The player with the most coins loses!</li>
-          </ol>
-        </section>
-      )}
 
       <footer>
         A multiplayer movie bluffing party game
