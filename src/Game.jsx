@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import GameSymbols from "./GameSymbols";
 import { getMovieById } from "./movieService";
 import CoinPanel from "./CoinPanel";
@@ -14,6 +14,7 @@ import {
     processCoinRequests,
     leaveGame,
     finishAbandonedGame,
+    toggleSecretMusic,
 } from "./roomService";
 
 function Game({ room, session, onReturnHome }) {
@@ -29,6 +30,12 @@ function Game({ room, session, onReturnHome }) {
     const [currentTime, setCurrentTime] = useState(() => Date.now());
     const [phaseError, setPhaseError] = useState("");
     const [isSkipping, setIsSkipping] = useState(false);
+    const secretTapTimes = useRef([]);
+    const secretMusicBusy = useRef(false);
+
+    useEffect(() => {
+        secretTapTimes.current = [];
+    }, [game.phase, game.currentRound]);
 
     const hasAnswered =
         game.readyPlayers?.[session.playerId] === true;
@@ -274,6 +281,44 @@ function Game({ room, session, onReturnHome }) {
         }
     };
 
+    // Secret music triple tap
+    const handleSecretMusicTap = async () => {
+        if (
+            !isHost ||
+            game.phase !== "freeDiscussion" ||
+            secondsLeft <= 0 ||
+            serverTimeOffset === null ||
+            secretMusicBusy.current
+        ) return;
+
+        const now = Date.now();
+
+        secretTapTimes.current =
+            secretTapTimes.current.filter(
+                (time) => now - time <= 2000
+            );
+
+        secretTapTimes.current.push(now);
+
+        if (secretTapTimes.current.length < 3) {
+            return;
+        }
+
+        secretTapTimes.current = [];
+        secretMusicBusy.current = true;
+
+        try {
+            await toggleSecretMusic(
+                session.roomCode,
+                game.currentRound,
+                serverTimeOffset
+            );
+        } catch (error) {
+            console.error("Secret music error:", error);
+        } finally {
+            secretMusicBusy.current = false;
+        }
+    };
 
     // Skip free discussion
     const handleSkipDiscussion = async () => {
@@ -588,7 +633,20 @@ function Game({ room, session, onReturnHome }) {
                             TRUST NO ONE.
                         </h1>
 
-                        <p className="discussion-label">
+                        <p
+                            className="discussion-label"
+                            onClick={
+                                isHost ? handleSecretMusicTap : undefined
+                            }
+                            style={
+                                isHost
+                                    ? {
+                                        userSelect: "none",
+                                        touchAction: "manipulation",
+                                    }
+                                    : undefined
+                            }
+                        >
                             FREE DISCUSSION
                         </p>
 

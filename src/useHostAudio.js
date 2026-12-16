@@ -45,7 +45,11 @@ export default function useHostAudio(
     room?.status === "lobby"
       ? "lobby"
       : game?.phase === "freeDiscussion"
-        ? "discussion"
+        ? (
+          game.secretMusic
+            ? "sandstorm"
+            : "discussion"
+        )
         : game?.phase === "finalResults"
           ? "results"
           : null;
@@ -175,7 +179,7 @@ export default function useHostAudio(
         0,
         Math.ceil(
           (game.phaseEndsAt - (Date.now() + offset))
-            / 1000
+          / 1000
         )
       );
 

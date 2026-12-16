@@ -852,3 +852,226 @@
     padding: 0;
     font-size: 16px;
 }
+
+/* FIX LONG MOVIE TITLE OVERFLOW */
+
+@media (orientation: landscape) {
+  .display-game {
+    grid-template-columns: 35% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    padding: 1vh 0;
+  }
+
+  .display-stage {
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .display-stage h1 {
+    font-size: clamp(20px, 4vh, 56px);
+    line-height: 1.1;
+    margin: 0 0 0.5vh;
+    overflow-wrap: anywhere;
+  }
+
+  .display-stage h2 {
+    font-size: 3vh;
+    margin: 0.8vh 0;
+    line-height: 1.1;
+  }
+
+  .display-stage p {
+    font-size: 1.8vh;
+    margin: 0.5vh 0;
+  }
+
+  .display-speaker-avatar {
+    font-size: 6vh;
+    line-height: 1.1;
+  }
+
+  .display-stage .display-speaker-name {
+    font-size: 3vh;
+    margin: 0.5vh 0;
+  }
+
+  .display-timer {
+    font-size: 9vh;
+    line-height: 1;
+    margin: 0.5vh 0;
+    flex-shrink: 0;
+  }
+
+  .display-movie {
+    min-height: 0;
+    max-height: 100%;
+  }
+
+  .display-movie img {
+    max-height: 38vh;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
+
+/* TWO-STAGE FINAL RESULTS */
+
+/* PAGE 1: LOSER REVEAL */
+
+.display-final-results .display-result-loser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  gap: 1vh;
+}
+
+.display-result-loser .loser-panel {
+  box-sizing: border-box;
+  width: 70%;
+  max-width: 1000px;
+  padding: 3vh 3vw;
+}
+
+.display-result-loser .loser-panel > div {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5vw;
+}
+
+.display-final-results
+.display-result-loser .loser-label {
+  font-size: 3vh;
+}
+
+.display-final-results
+.display-result-loser .loser-avatar {
+  font-size: 16vh;
+  line-height: 1.1;
+}
+
+.display-final-results
+.display-result-loser .loser-panel h2 {
+  font-size: 6vh;
+  margin: 1vh 0;
+  overflow-wrap: anywhere;
+}
+
+.display-final-results
+.display-result-loser .loser-coins {
+  font-size: 7vh;
+}
+
+.display-final-results
+.display-result-loser .loser-message {
+  font-size: 2.5vh;
+}
+
+
+/* PAGE 2: RANKING AND AWARDS */
+
+.display-final-results .display-result-ranking {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr) minmax(0, 1fr);
+
+  grid-template-rows:
+    auto auto auto 1fr auto;
+
+  column-gap: 3vw;
+  row-gap: 0.5vh;
+
+  align-items: start;
+}
+
+.display-result-ranking .final-title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.display-result-ranking .truth-subtitle {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.display-final-results
+.display-result-ranking .ranking-label {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.display-final-results
+.display-result-ranking .awards-label {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.display-final-results
+.display-result-ranking .final-ranking {
+  grid-column: 1;
+  grid-row: 4;
+  min-width: 0;
+}
+
+.display-final-results
+.display-result-ranking .award-list {
+  grid-column: 2;
+  grid-row: 4;
+  min-width: 0;
+}
+
+.display-result-ranking .secret-message {
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+
+.display-final-results
+.display-result-ranking .ranking-player {
+  padding: 1vh 1vw;
+}
+
+.display-final-results
+.display-result-ranking .award-card {
+  padding: 1vh 1vw;
+}
+
+.display-result-ranking .award-details {
+  min-width: 0;
+}
+
+.display-result-ranking .award-details strong,
+.display-result-ranking .ranking-details strong {
+  overflow-wrap: anywhere;
+}
+
+.display-final-results .display-result-loser {
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+}
+
+.display-result-loser .loser-panel {
+  margin: 0;
+}
+
+.display-result-loser .loser-label,
+.display-result-loser .loser-message {
+  margin: 1vh 0;
+}
+
+.display-result-loser .final-title {
+  margin: 0;
+}
+
+.display-result-loser .truth-subtitle {
+  margin: 0;
+}

@@ -428,6 +428,7 @@ export async function advanceGamePhase(
       return {
         ...nextGame,
         phase: "freeDiscussion",
+        secretMusic: false,
         phaseStartedAt: now,
         phaseEndsAt:
           now + (room.discussionDuration ?? DISCUSSION_DURATION),
@@ -441,6 +442,7 @@ export async function advanceGamePhase(
       return {
         ...game,
         phase: "truthReveal",
+        secretMusic: false,
         phaseStartedAt: now,
         phaseEndsAt: now,
       };
@@ -710,6 +712,7 @@ export async function proceedToNextRound(
       // Finish the final round
       if (isFinalRound) {
         room.game.phase = "finalResults";
+        room.game.resultDisplayPage = "loser";
 
         return room;
       }
@@ -997,4 +1000,65 @@ export function registerMainDisplay(roomCode) {
       remove(displayRef).catch(console.error);
     }
   };
+}
+
+// SECRET MUSIC
+export async function toggleSecretMusic(
+  roomCode,
+  expectedRound,
+  serverTimeOffset = 0
+) {
+  const user = await getCurrentUser();
+
+  const roomRef = ref(db, `rooms/${roomCode}`);
+  const snapshot = await get(roomRef);
+  const room = snapshot.val();
+
+  if (
+    !room ||
+    room.hostId !== user.uid ||
+    room.status !== "playing"
+  ) return;
+
+  const gameRef = ref(
+    db,
+    `rooms/${roomCode}/game`
+  );
+
+  await runTransaction(gameRef, (game) => {
+    if (
+      !game ||
+      game.phase !== "freeDiscussion" ||
+      game.currentRound !== expectedRound ||
+      Date.now() + serverTimeOffset >= game.phaseEndsAt
+    ) return;
+
+    return {
+      ...game,
+      secretMusic: !game.secretMusic,
+    };
+  });
+}
+
+// FINAL RESULTS DISPLAY CONTROL
+export async function showFinalRanking(roomCode) {
+  const user = await getCurrentUser();
+
+  const roomRef = ref(db, `rooms/${roomCode}`);
+
+  await get(roomRef);
+
+  await runTransaction(roomRef, (room) => {
+    if (
+      !room ||
+      room.hostId !== user.uid ||
+      room.game?.phase !== "finalResults"
+    ) {
+      return;
+    }
+
+    room.game.resultDisplayPage = "ranking";
+
+    return room;
+  }, { applyLocally: false });
 }

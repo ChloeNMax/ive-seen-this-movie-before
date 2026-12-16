@@ -110,7 +110,11 @@ function MainDisplay({
         : room.status === "lobby"
             ? "lobby"
             : game?.phase === "freeDiscussion"
-                ? "discussion"
+                ? (
+                    game.secretMusic
+                        ? "sandstorm"
+                        : "discussion"
+                )
                 : game?.phase === "finalResults"
                     ? "results"
                     : null;

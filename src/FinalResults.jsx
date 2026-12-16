@@ -1,3 +1,5 @@
+import { showFinalRanking } from "./roomService";
+
 function FinalResults({
     room,
     session,
@@ -84,11 +86,38 @@ function FinalResults({
         },
     ];
 
+    const displayPage =
+        room.game?.resultDisplayPage || "loser";
+
+    const showLoser =
+        !isDisplay || displayPage === "loser";
+
+    const showRanking =
+        !isDisplay || displayPage === "ranking";
+
+    const isHost =
+        session?.playerId === room.hostId;
+
+    const handleShowRanking = async () => {
+        try {
+            await showFinalRanking(session.roomCode);
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+
     return (
-        <section className="final-results">
+        <section
+            className={`final-results ${isDisplay
+                ? `display-result-${displayPage}`
+                : ""
+                }`}
+        >
 
             <h1 className="final-title">
-                GAME OVER.
+                {isDisplay && displayPage === "ranking"
+                    ? "FINAL RESULTS"
+                    : "GAME OVER."}
             </h1>
 
             <p className="truth-subtitle">
@@ -97,137 +126,154 @@ function FinalResults({
                     : "GAME ENDED EARLY"}
             </p>
 
-            <div className="loser-panel">
+            {showLoser && (
+                <div className="loser-panel">
 
-                <p className="loser-label">
-                    {allTied ? "DRAW" : "THE LOSER"}
-                </p>
+                    <p className="loser-label">
+                        {allTied ? "DRAW" : "THE LOSER"}
+                    </p>
 
-                {allTied ? (
-                    <>
-                        <div className="loser-avatar">🤝</div>
-                        <h2>EVERYONE TIED!</h2>
-                    </>
-                ) : (
-                    losers.map((player) => (
-                        <div key={player.uid}>
-                            <div className="loser-avatar">
-                                {player.avatar}
+                    {allTied ? (
+                        <>
+                            <div className="loser-avatar">🤝</div>
+                            <h2>EVERYONE TIED!</h2>
+                        </>
+                    ) : (
+                        losers.map((player) => (
+                            <div key={player.uid}>
+                                <div className="loser-avatar">
+                                    {player.avatar}
+                                </div>
+
+                                <h2>{player.nickname}</h2>
+
+                                <strong className="loser-coins">
+                                    {player.coins} 🪙
+                                </strong>
                             </div>
+                        ))
+                    )}
 
-                            <h2>{player.nickname}</h2>
+                    <p className="loser-message">
+                        {allTied
+                            ? "Nobody loses this time."
+                            : "You've been caught!"}
+                    </p>
 
-                            <strong className="loser-coins">
-                                {player.coins} 🪙
-                            </strong>
-                        </div>
-                    ))
-                )}
+                </div>
+            )}
 
-                <p className="loser-message">
-                    {allTied
-                        ? "Nobody loses this time."
-                        : "You've been caught!"}
-                </p>
+            {showRanking && (
+                <>
+                    <h2 className="truth-results-label ranking-label">
+                        FINAL RANKING
+                    </h2>
 
-            </div>
+                    <div className="final-ranking">
 
-            <h2 className="truth-results-label">
-                FINAL RANKING
-            </h2>
+                        {results.map((player) => (
+                            <div
+                                className={`ranking-player ${!allTied && player.coins === maxCoins
+                                    ? "last-place"
+                                    : ""
+                                    }`}
+                                key={player.uid}
+                            >
 
-            <div className="final-ranking">
+                                <span className="ranking-position">
+                                    #{results.findIndex(
+                                        (p) => p.coins === player.coins
+                                    ) + 1}
+                                </span>
 
-                {results.map((player) => (
-                    <div
-                        className={`ranking-player ${!allTied && player.coins === maxCoins
-                            ? "last-place"
-                            : ""
-                            }`}
-                        key={player.uid}
-                    >
+                                <div className="player-avatar">
+                                    {player.avatar}
+                                </div>
 
-                        <span className="ranking-position">
-                            #{results.findIndex(
-                                (p) => p.coins === player.coins
-                            ) + 1}
-                        </span>
+                                <div className="ranking-details">
 
-                        <div className="player-avatar">
-                            {player.avatar}
-                        </div>
+                                    <strong>
+                                        {player.nickname}
+                                        {player.left === true && (
+                                            <span className="you-tag"> LEFT</span>
+                                        )}
+                                        {!isDisplay && player.uid === session?.playerId && (
+                                            <span className="you-tag">
+                                                {" "}YOU
+                                            </span>
+                                        )}
+                                    </strong>
 
-                        <div className="ranking-details">
-
-                            <strong>
-                                {player.nickname}
-                                {player.left === true && (
-                                    <span className="you-tag"> LEFT</span>
-                                )}
-                                {!isDisplay && player.uid === session?.playerId && (
-                                    <span className="you-tag">
-                                        {" "}YOU
+                                    <span className="ranking-stats">
+                                        Given: {player.sent}
+                                        {" · "}
+                                        Received: {player.received}
                                     </span>
-                                )}
-                            </strong>
 
-                            <span className="ranking-stats">
-                                Given: {player.sent}
-                                {" · "}
-                                Received: {player.received}
-                            </span>
+                                </div>
 
-                        </div>
+                                <strong className="truth-coins">
+                                    {player.coins} 🪙
+                                </strong>
 
-                        <strong className="truth-coins">
-                            {player.coins} 🪙
-                        </strong>
+                            </div>
+                        ))}
 
                     </div>
-                ))}
 
-            </div>
+                    <h2 className="truth-results-label awards-label">
+                        SPECIAL AWARDS
+                    </h2>
 
-            <h2 className="truth-results-label">
-                SPECIAL AWARDS
-            </h2>
+                    <div className="award-list">
 
-            <div className="award-list">
+                        {awards
+                            .filter((award) => award.players.length > 0)
+                            .map((award) => (
+                                <div
+                                    className="award-card"
+                                    key={award.title}
+                                >
 
-                {awards
-                    .filter((award) => award.players.length > 0)
-                    .map((award) => (
-                        <div
-                            className="award-card"
-                            key={award.title}
-                        >
+                                    <div className="award-icon">
+                                        {award.icon}
+                                    </div>
 
-                            <div className="award-icon">
-                                {award.icon}
-                            </div>
+                                    <div className="award-details">
 
-                            <div className="award-details">
+                                        <h3>{award.title}</h3>
 
-                                <h3>{award.title}</h3>
+                                        <p>{award.description}</p>
 
-                                <p>{award.description}</p>
+                                        {award.players.map((player) => (
+                                            <strong key={player.uid}>
+                                                {player.avatar} {player.nickname}
+                                            </strong>
+                                        ))}
 
-                                {award.players.map((player) => (
-                                    <strong key={player.uid}>
-                                        {player.avatar} {player.nickname}
-                                    </strong>
-                                ))}
+                                    </div>
 
-                            </div>
+                                </div>
+                            ))}
 
-                        </div>
-                    ))}
+                    </div>
 
-            </div>
+                    <p className="secret-message">
+                        THANKS FOR PLAYING!
+                    </p>
+                </>
+            )}
 
-            <p className="secret-message">
-                THANKS FOR PLAYING!
-            </p>
+            {!isDisplay &&
+                isHost &&
+                displayPage === "loser" && (
+                    <button
+                        className="next-round-button"
+                        onClick={handleShowRanking}
+                    >
+                        SHOW FINAL RANKING
+                    </button>
+                )}
 
             {!isDisplay && (
                 <button

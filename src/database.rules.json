@@ -51,11 +51,18 @@
                     "currentRound": {
                         ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= root.child('rooms').child($roomCode).child('rounds').val() && newData.val() % 1 == 0"
                     },
+                    "resultDisplayPage": {
+                        ".validate": "newData.isString() && (newData.val() == 'loser' || newData.val() == 'ranking')"
+                    },
                     "currentMovieId": {
                         ".validate": "newData.isNumber()"
                     },
                     "phase": {
                         ".validate": "newData.val() == 'movieReveal' || newData.val() == 'openingStatement' || newData.val() == 'freeDiscussion' || newData.val() == 'truthReveal' || newData.val() == 'finalResults'"
+                    },
+                    "secretMusic": {
+                        ".write": "auth != null && root.child('rooms').child($roomCode).child('hostId').val() == auth.uid",
+                        ".validate": "newData.isBoolean()"
                     },
                     "speakingOrder": {
                         "$index": {
