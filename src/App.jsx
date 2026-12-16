@@ -321,6 +321,13 @@ function App() {
       <footer>
         A multiplayer movie bluffing party game
       </footer>
+      <div className="menu-qr-code">
+        <img
+          src={`${import.meta.env.BASE_URL}qr-code.webp`}
+          alt="Scan to join the game"
+        />
+        <span>SCAN TO PLAY</span>
+      </div>
     </main>
   );
 }

@@ -2058,3 +2058,33 @@ footer {
   border-color: #f43d85;
   color: #f43d85;
 }
+.menu-qr-code {
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.menu-qr-code img {
+  width: clamp(140px, 14vw, 240px);
+  height: auto;
+  border: 3px solid #ff4081;
+  border-radius: 8px;
+}
+
+.menu-qr-code span {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 899px) {
+  .menu-qr-code {
+    display: none;
+  }
+}
