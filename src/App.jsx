@@ -145,7 +145,8 @@ function App() {
           settings.rounds,
           settings.difficulty,
           settings.openingTime,
-          settings.discussionTime
+          settings.discussionTime,
+          settings.movieCategory
         );
       } else {
         result = await joinRoom(

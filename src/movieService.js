@@ -1,4 +1,5 @@
 import movies from "./data/movies.json";
+import frenchMovies from "./data/frenchMovies.json";
 
 // Shuffle an array using Fisher-Yates
 function shuffle(array) {
@@ -52,7 +53,11 @@ const mixedDistribution = {
 };
 
 // Select movies for the entire game
-export function selectMovies(rounds, difficulty) {
+export function selectMovies(
+  rounds,
+  difficulty,
+  movieCategory = "international"
+) {
   const totalRounds = Number(rounds);
 
   if (
@@ -61,6 +66,17 @@ export function selectMovies(rounds, difficulty) {
     totalRounds > 10
   ) {
     throw new Error("Invalid number of rounds.");
+  }
+  if (movieCategory === "french") {
+    const pool = frenchMovies.filter(
+      (movie) => movie.poster
+    );
+
+    if (pool.length < totalRounds) {
+      throw new Error("Not enough French movies.");
+    }
+
+    return shuffle(pool).slice(0, totalRounds);
   }
 
   if (
@@ -91,15 +107,30 @@ export function selectMovies(rounds, difficulty) {
 
 // Find a movie by its unique ID
 export function getMovieById(movieId) {
-  return movies.find(
+  return [...movies, ...frenchMovies].find(
     (movie) => movie.id === movieId
   ) || null;
 }
 export function selectNextMovie(
   rounds,
   difficulty,
-  usedMovieIds = []
+  usedMovieIds = [],
+  movieCategory = "international"
 ) {
+  if (movieCategory === "french") {
+    const pool = frenchMovies.filter(
+      (movie) =>
+        movie.poster &&
+        !usedMovieIds.includes(movie.id)
+    );
+
+    if (pool.length === 0) {
+      throw new Error("No available French movies.");
+    }
+
+    return shuffle(pool)[0];
+  }
+
   const availableMovies = movies.filter(
     (movie) =>
       movie.poster &&

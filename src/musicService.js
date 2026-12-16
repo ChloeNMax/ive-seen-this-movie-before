@@ -5,6 +5,7 @@ const tracks = {
   lobby: "lobby.mp3",
   discussion: "discussion.mp3",
   results: "results.mp3",
+  sandstorm: "sandstorm.mp3",
 };
 
 let currentAudio = null;

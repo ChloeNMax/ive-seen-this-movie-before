@@ -1,6 +1,7 @@
 import { useState } from "react";
 import GameSymbols from "./GameSymbols";
 import movies from "./data/movies.json";
+import frenchMovies from "./data/frenchMovies.json";
 
 function GameSetup({
   mode,
@@ -12,6 +13,8 @@ function GameSetup({
   const [rounds, setRounds] = useState(10);
   const [roomCode, setRoomCode] = useState("");
   const [difficulty, setDifficulty] = useState("mixed");
+  const [movieCategory, setMovieCategory] =
+    useState("international");
   const [openingTime, setOpeningTime] = useState(15);
   const [discussionTime, setDiscussionTime] = useState(120);
 
@@ -38,7 +41,10 @@ function GameSetup({
     onSubmit({
       rounds,
       roomCode,
-      difficulty,
+      movieCategory,
+      difficulty: movieCategory === "french"
+        ? "mixed"
+        : difficulty,
       openingTime,
       discussionTime,
     });
@@ -62,6 +68,34 @@ function GameSetup({
           {isHost ? (
             <>
               <label className="profile-label">
+                MOVIE CATEGORY
+              </label>
+
+              <div className="difficulty-options">
+                <button
+                  type="button"
+                  className={`difficulty-option normal ${movieCategory === "international" ? "selected" : ""
+                    }`}
+                  onClick={() => setMovieCategory("international")}
+                >
+                  <strong>INTERNATIONAL</strong>
+                  <span>{movieCount("mixed")} Movies</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`difficulty-option mixed ${movieCategory === "french" ? "selected" : ""
+                    }`}
+                  onClick={() => setMovieCategory("french")}
+                >
+                  <strong>FRENCH CINEMA</strong>
+                  <span>
+                    {frenchMovies.filter((movie) => movie.poster).length}
+                    {" Movies"}
+                  </span>
+                </button>
+              </div>
+              <label className="profile-label">
                 NUMBER OF ROUNDS
               </label>
 
@@ -81,24 +115,28 @@ function GameSetup({
                   </button>
                 ))}
               </div>
-              <label className="profile-label">
-                MOVIE DIFFICULTY
-              </label>
+              {movieCategory === "international" && (
+                <>
+                  <label className="profile-label">
+                    MOVIE DIFFICULTY
+                  </label>
 
-              <div className="difficulty-options">
-                {difficulties.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`difficulty-option ${item.id} ${difficulty === item.id ? "selected" : ""
-                      }`}
-                    onClick={() => setDifficulty(item.id)}
-                  >
-                    <strong>{item.label}</strong>
-                    <span>{movieCount(item.id)} Movies</span>
-                  </button>
-                ))}
-              </div>
+                  <div className="difficulty-options">
+                    {difficulties.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className={`difficulty-option ${item.id} ${difficulty === item.id ? "selected" : ""
+                          }`}
+                        onClick={() => setDifficulty(item.id)}
+                      >
+                        <strong>{item.label}</strong>
+                        <span>{movieCount(item.id)} Movies</span>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
               <label className="profile-label">
                 OPENING STATEMENT TIME
               </label>

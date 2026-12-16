@@ -215,7 +215,10 @@ function Lobby({
           <span>🎬 {room.rounds} Rounds</span>
           <span>👥 {players.length} Players</span>
           <span className={`lobby-difficulty ${room.difficulty || "mixed"}`}>
-            {(room.difficulty || "mixed").toUpperCase()}
+            {room.movieCategory === "french"
+              ? "FRENCH CINEMA"
+              : `${(room.difficulty || "mixed").toUpperCase()}`
+            }
           </span>
         </div>
 

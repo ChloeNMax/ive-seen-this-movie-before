@@ -48,8 +48,12 @@ export async function createRoom(
   rounds,
   difficulty = "mixed",
   openingTime = 15,
-  discussionTime = 120
+  discussionTime = 120,
+  movieCategory = "international"
 ) {
+  if (!["international", "french"].includes(movieCategory)) {
+    throw new Error("Invalid movie category.");
+  }
   if (
     !Number.isInteger(openingTime) ||
     openingTime < 5 ||
@@ -75,7 +79,10 @@ export async function createRoom(
       await set(roomRef, {
         hostId: user.uid,
         rounds: Number(rounds),
-        difficulty: difficulty,
+        difficulty: movieCategory === "french"
+          ? "mixed"
+          : difficulty,
+        movieCategory: movieCategory,
         openingDuration: openingTime * 1000,
         discussionDuration: discussionTime * 1000,
         status: "lobby",
@@ -182,7 +189,8 @@ export async function startGame(roomCode) {
   const firstMovie = selectNextMovie(
     room.rounds,
     room.difficulty || "mixed",
-    []
+    [],
+    room.movieCategory || "international"
   );
 
   await update(roomRef, {
@@ -675,7 +683,8 @@ export async function proceedToNextRound(
     : selectNextMovie(
       currentRoom.rounds,
       currentRoom.difficulty,
-      usedMovieIds
+      usedMovieIds,
+      currentRoom.movieCategory || "international"
     );
 
   if (!isFinalRound && !nextMovie) {

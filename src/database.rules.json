@@ -101,6 +101,9 @@
                 "createdAt": {
                     ".validate": "newData.isNumber()"
                 },
+                "movieCategory": {
+                    ".validate": "newData.isString() && (newData.val() == 'international' || newData.val() == 'french') && (!data.exists() || newData.val() == data.val())"
+                },
                 "tutorial": {
                     ".write": "auth != null && root.child('rooms').child($roomCode).child('hostId').val() == auth.uid && root.child('rooms').child($roomCode).child('status').val() == 'lobby'",
                     ".validate": "newData.hasChildren(['active', 'page'])",
