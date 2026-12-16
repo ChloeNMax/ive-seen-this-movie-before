@@ -1,16 +1,45 @@
-# React + Vite
+# 🎬 I'VE SEEN THIS MOVIE BEFORE!!
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Everyone claims they've seen the movie. But who's lying?**
 
-Currently, two official plugins are available:
+A multiplayer party game combining movie trivia, bluffing, and social deduction. Convince your friends that you've seen the movie — even if you haven't!
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🎮 How to Play
 
-## React Compiler
+- Each player starts with 20 coins.
+- A random movie is revealed each round.
+- Everyone must pretend they've seen the movie.
+- Give your one-line review and join the discussion.
+- Give coins to players you suspect are bluffing.
+- The truth is revealed at the end of each round.
+- The player with the most coins at the end loses!
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+- Real-time multiplayer
+- International and French cinema modes
+- 200 movies to discover
+- Multiple difficulty levels
+- Customizable rounds and discussion timers
+- Shared main display for TVs
+- Original background music and sound effects
+- Final rankings and special awards
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🍿 Play Now
+
+No downloads or installations required. Just grab your phone, create a room, and invite your friends!
+
+[Play I'VE SEEN THIS MOVIE BEFORE!!](https://chloenmax.github.io/ive-seen-this-movie-before/)
+
+## 🛠️ Built With
+
+- React
+- Vite
+- Firebase Realtime Database
+- TMDB API
+- GitHub Pages
+- Strudel
+
+---
+
+**Lights. Camera. Deception.**
