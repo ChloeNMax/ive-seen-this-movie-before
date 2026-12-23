@@ -2058,6 +2058,7 @@ footer {
   border-color: #f43d85;
   color: #f43d85;
 }
+
 .menu-qr-code {
   position: fixed;
   right: 28px;
@@ -2087,4 +2088,69 @@ footer {
   .menu-qr-code {
     display: none;
   }
+}
+
+.score-breakdown {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.round-coin-change.positive {
+  color: #21b6a4;
+}
+
+.round-coin-change.negative {
+  color: #ff4081;
+}
+
+.game-score-total {
+  display: block;
+  margin-top: 5px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* MIXED CINEMA */
+
+.cinema-mixed-option {
+  grid-column: 1 / -1;
+}
+
+/* RELEASE DECADES */
+
+.decade-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.decade-option {
+  min-height: 44px;
+  background: #24242c;
+  color: #aaaaaa;
+  border: 2px solid #35353d;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: 0.15s ease;
+  cursor: pointer;
+}
+
+.decade-option:hover {
+  border-color: #369f91;
+}
+
+.decade-option.selected {
+  background: #203b37;
+  color: #69d4c3;
+  border-color: #369f91;
+}
+
+.all-decades {
+  grid-column: 1 / -1;
 }

@@ -109,7 +109,17 @@
                     ".validate": "newData.isNumber()"
                 },
                 "movieCategory": {
-                    ".validate": "newData.isString() && (newData.val() == 'international' || newData.val() == 'french') && (!data.exists() || newData.val() == data.val())"
+                    ".validate": "newData.isString() && (newData.val() == 'international' || newData.val() == 'french' || newData.val() == 'mixed') && (!data.exists() || newData.val() == data.val())"
+                },
+                "selectedDecades": {
+                    "$index": {
+                        ".validate": "newData.isNumber() && newData.val() >= 1940 && newData.val() <= 2020 && newData.val() % 10 == 0"
+                    }
+                },
+                "moviePoolIds": {
+                    "$index": {
+                        ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() % 1 == 0"
+                    }
                 },
                 "tutorial": {
                     ".write": "auth != null && root.child('rooms').child($roomCode).child('hostId').val() == auth.uid && root.child('rooms').child($roomCode).child('status').val() == 'lobby'",
@@ -150,6 +160,25 @@
                         },
                         "$other": {
                             ".validate": false
+                        }
+                    }
+                },
+                "roundScores": {
+                    "$round": {
+                        "$uid": {
+                            ".validate": "newData.hasChildren(['correctCoins', 'wrongCoins', 'score'])",
+                            "correctCoins": {
+                                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10 && newData.val() % 1 == 0"
+                            },
+                            "wrongCoins": {
+                                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10 && newData.val() % 1 == 0"
+                            },
+                            "score": {
+                                ".validate": "newData.isNumber() && newData.val() == newData.parent().child('correctCoins').val() - newData.parent().child('wrongCoins').val() * 2"
+                            },
+                            "$other": {
+                                ".validate": false
+                            }
                         }
                     }
                 },

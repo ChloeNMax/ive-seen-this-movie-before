@@ -217,8 +217,17 @@ function Lobby({
           <span className={`lobby-difficulty ${room.difficulty || "mixed"}`}>
             {room.movieCategory === "french"
               ? "FRENCH CINEMA"
-              : `${(room.difficulty || "mixed").toUpperCase()}`
+              : room.movieCategory === "mixed"
+                ? "MIXED CINEMA"
+                : (room.difficulty || "mixed").toUpperCase()
             }
+          </span>
+          <span>
+            📅 {room.selectedDecades
+              ? Object.values(room.selectedDecades)
+                .map((decade) => `${decade}s`)
+                .join(", ")
+              : "ALL YEARS"}
           </span>
         </div>
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
     getRoundAnswers,
     proceedToNextRound,
+    calculateRoundScores,
 } from "./roomService";
 
 function TruthReveal({ room, session, movie }) {
@@ -54,43 +55,30 @@ function TruthReveal({ room, session, movie }) {
         retryCount,
     ]);
 
-    // Get coin transfer history for this round
-    const transfers = Object.values(
-        room.coinTransfers?.[game.currentRound] || {}
-    );
+    // Calculate round scores
+    const roundScores = answers
+        ? calculateRoundScores(
+            room,
+            game.currentRound,
+            answers
+        )
+        : {};
 
-    // Calculate each player's round results
     const results = Object.entries(
         room.players || {}
-    ).map(([uid, player]) => {
-        const sent = transfers
-            .filter((transfer) => transfer.from === uid)
-            .reduce(
-                (total, transfer) => total + transfer.amount,
-                0
-            );
+    ).map(([uid, player]) => ({
+        uid,
+        ...player,
+        watched: answers?.[uid] ?? null,
+        roundScore: roundScores[uid]?.score ?? 0,
+        correctCoins: roundScores[uid]?.correctCoins ?? 0,
+        wrongCoins: roundScores[uid]?.wrongCoins ?? 0,
+    }));
 
-        const received = transfers
-            .filter((transfer) => transfer.to === uid)
-            .reduce(
-                (total, transfer) => total + transfer.amount,
-                0
-            );
-
-        return {
-            uid,
-            ...player,
-            watched: answers?.[uid] ?? null,
-            sent,
-            received,
-            netCoins: received - sent,
-        };
-    });
-
-    // Sort by current coin balance
+    // Sort by round score
     results.sort(
         (a, b) =>
-            b.coins - a.coins ||
+            b.roundScore - a.roundScore ||
             a.nickname.localeCompare(b.nickname)
     );
 
@@ -257,15 +245,19 @@ function TruthReveal({ room, session, movie }) {
                             </strong>
 
                             <span
-                                className={`round-coin-change ${item.netCoins > 0
-                                    ? "positive"
-                                    : item.netCoins < 0
-                                        ? "negative"
-                                        : "neutral"
+                                className={`round-coin-change ${item.roundScore > 0
+                                        ? "positive"
+                                        : item.roundScore < 0
+                                            ? "negative"
+                                            : "neutral"
                                     }`}
                             >
-                                {item.netCoins > 0 ? "+" : ""}
-                                {item.netCoins} this round
+                                {item.roundScore > 0 ? "+" : ""}
+                                {item.roundScore} PTS
+                            </span>
+
+                            <span className="score-breakdown">
+                                +{item.correctCoins} / -{item.wrongCoins * 2}
                             </span>
 
                         </div>

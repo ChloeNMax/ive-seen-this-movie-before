@@ -19,8 +19,8 @@ function Tutorial({
       label: "STARTING COINS",
       title: "EVERY COIN COUNTS.",
       description:
-        "Every player starts with 20 coins. Your goal is to finish the game with as few coins as possible.",
-      highlight: "20 COINS",
+        "Every player starts with 20 coins and 0 points. Use your coins wisely to catch the players who are bluffing.",
+      highlight: "20 COINS / 0 POINTS",
       color: "gold",
     },
     {
@@ -37,7 +37,7 @@ function Tutorial({
       label: "OPENING STATEMENT",
       title: "ACT LIKE YOU KNOW.",
       description:
-        "Take turns describing the movie. Even if you haven't seen it, try to convince everyone that you have.",
+        "Take turns describing the movie in ONE sentence. Even if you haven't seen it, try to convince everyone that you have.",
       highlight: `${openingDuration / 1000} SECONDS PER PLAYER`,
       color: "pink",
     },
@@ -55,8 +55,8 @@ function Tutorial({
       label: "RESULTS",
       title: "THE TRUTH IS OUT.",
       description:
-        "Everyone's real answers are revealed at the end of each round. The player with the most coins at the end of the game loses!",
-      highlight: "MOST COINS = LOSER",
+        "Earn 1 point per coin given to someone who hasn't seen the movie. Lose 2 points per coin given to someone who has. If nobody has seen the movie, no points are awarded or deducted.",
+      highlight: "LOWEST SCORE = LOSER",
       color: "gold",
     },
   ];
@@ -73,9 +73,8 @@ function Tutorial({
 
   return (
     <section
-      className={`tutorial ${
-        isDisplay ? "tutorial-display" : ""
-      }`}
+      className={`tutorial ${isDisplay ? "tutorial-display" : ""
+        }`}
     >
       <div className="tutorial-header">
         <span>TUTORIAL</span>
@@ -89,9 +88,8 @@ function Tutorial({
         <div
           className="tutorial-progress-fill"
           style={{
-            width: `${
-              ((currentPage + 1) / pages.length) * 100
-            }%`,
+            width: `${((currentPage + 1) / pages.length) * 100
+              }%`,
           }}
         />
       </div>

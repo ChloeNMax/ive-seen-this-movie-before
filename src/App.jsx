@@ -146,6 +146,8 @@ function App() {
           settings.difficulty,
           settings.openingTime,
           settings.discussionTime,
+          settings.movieCategory,
+          settings.selectedDecades,
           settings.movieCategory
         );
       } else {

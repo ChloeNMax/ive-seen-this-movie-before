@@ -498,5 +498,505 @@
     "difficulty": "mixed",
     "poster": "https://image.tmdb.org/t/p/w500/nSwQKCsDdj2S56mG7Yz2YGfrLT6.jpg",
     "tmdbId": 915935
+  },
+  {
+    "id": 1051,
+    "title": "Le Sens de la fête",
+    "year": 2017,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt5699154",
+    "tmdbId": 432068,
+    "poster": "https://image.tmdb.org/t/p/w500/6XVnhuZIZHWytsiu0GBK9nfzX9F.jpg"
+  },
+  {
+    "id": 1052,
+    "title": "Le Grand Bain",
+    "year": 2018,
+    "difficulty": "mixed",
+    "genre": "Drame, Comédie",
+    "imdbId": "tt7476116",
+    "tmdbId": 484482,
+    "poster": "https://image.tmdb.org/t/p/w500/tk781pgEMqRZpu0QNhxO7NGMJ6s.jpg"
+  },
+  {
+    "id": 1053,
+    "title": "Le Chant du loup",
+    "year": 2019,
+    "difficulty": "mixed",
+    "genre": "Thriller, Action, Aventure",
+    "imdbId": "tt7458762",
+    "tmdbId": 484468,
+    "poster": "https://image.tmdb.org/t/p/w500/hy2rqt5TezQUnca8k1HZalQzqHs.jpg"
+  },
+  {
+    "id": 1054,
+    "title": "Les Misérables",
+    "year": 2019,
+    "difficulty": "mixed",
+    "genre": "Crime, Drame, Thriller",
+    "imdbId": "tt10199590",
+    "tmdbId": 586863,
+    "poster": "https://image.tmdb.org/t/p/w500/sOy9Sa9Noro1VjZjdTTh7U3XmcU.jpg"
+  },
+  {
+    "id": 1055,
+    "title": "Portrait de la jeune fille en feu",
+    "year": 2019,
+    "difficulty": "mixed",
+    "genre": "Drame, Romance",
+    "imdbId": "tt8613070",
+    "tmdbId": 531428,
+    "poster": "https://image.tmdb.org/t/p/w500/lH2hSK6F1FZmS3ao384kZCMsbCl.jpg"
+  },
+  {
+    "id": 1056,
+    "title": "Au revoir là-haut",
+    "year": 2017,
+    "difficulty": "mixed",
+    "genre": "Drame, Crime, Guerre",
+    "imdbId": "tt5258850",
+    "tmdbId": 430424,
+    "poster": "https://image.tmdb.org/t/p/w500/3xTImsBYSIqLZfWCHfqWj9IC365.jpg"
+  },
+  {
+    "id": 1057,
+    "title": "La Belle Époque",
+    "year": 2019,
+    "difficulty": "mixed",
+    "genre": "Comédie, Drame",
+    "imdbId": "tt9172422",
+    "tmdbId": 595975,
+    "poster": "https://image.tmdb.org/t/p/w500/3M3kgXQYFPjQUzgNUptiu3EU4ge.jpg"
+  },
+  {
+    "id": 1058,
+    "title": "Radin !",
+    "year": 2016,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt5253294",
+    "tmdbId": 382511,
+    "poster": "https://image.tmdb.org/t/p/w500/axdQyS20MtoBnXLpzJhn3g6etqZ.jpg"
+  },
+  {
+    "id": 1059,
+    "title": "Alibi.com",
+    "year": 2017,
+    "difficulty": "mixed",
+    "genre": "Comédie, Familial",
+    "imdbId": "tt5657028",
+    "tmdbId": 398929,
+    "poster": "https://image.tmdb.org/t/p/w500/xN6pPLlCDDXYhRhLm9KPPJKdOAh.jpg"
+  },
+  {
+    "id": 1060,
+    "title": "Alibi.com 2",
+    "year": 2023,
+    "difficulty": "mixed",
+    "genre": "Comédie, Familial",
+    "imdbId": "tt20424172",
+    "tmdbId": 967585,
+    "poster": "https://image.tmdb.org/t/p/w500/u2IgcRl1q5iDoag5xBYR4q51gJW.jpg"
+  },
+  {
+    "id": 1061,
+    "title": "Épouse-moi mon pote",
+    "year": 2017,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt6021478",
+    "tmdbId": 432613,
+    "poster": "https://image.tmdb.org/t/p/w500/gRMs1FweDTh5Jnq5Ogm3BqjqHHT.jpg"
+  },
+  {
+    "id": 1062,
+    "title": "Nicky Larson et le parfum de Cupidon",
+    "year": 2019,
+    "difficulty": "mixed",
+    "genre": "Action, Comédie, Aventure",
+    "imdbId": "tt8523334",
+    "tmdbId": 469274,
+    "poster": "https://image.tmdb.org/t/p/w500/gVKfVxoHE34nUUoehs0shNzpEVe.jpg"
+  },
+  {
+    "id": 1063,
+    "title": "Super-héros malgré lui",
+    "year": 2022,
+    "difficulty": "mixed",
+    "genre": "Comédie, Action",
+    "imdbId": "tt13774454",
+    "tmdbId": 746333,
+    "poster": "https://image.tmdb.org/t/p/w500/4nuElmKU1F53qGq0MskGgyRH8Q2.jpg"
+  },
+  {
+    "id": 1064,
+    "title": "Babysitting 2",
+    "year": 2015,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt4400058",
+    "tmdbId": 331836,
+    "poster": "https://image.tmdb.org/t/p/w500/aZ7JWKenzR28H4bCgFJwdCuHovW.jpg"
+  },
+  {
+    "id": 1065,
+    "title": "Qu'est-ce qu'on a encore fait au Bon Dieu ?",
+    "year": 2019,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt6556670",
+    "tmdbId": 505436,
+    "poster": "https://image.tmdb.org/t/p/w500/uT9FhaKYzR8XQg0etoPiqQxaMj8.jpg"
+  },
+  {
+    "id": 1066,
+    "title": "Les Tuche 2 : Le Rêve américain",
+    "year": 2016,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt4926538",
+    "tmdbId": 369776,
+    "poster": "https://image.tmdb.org/t/p/w500/lQKTIBaI8BrsWY7CPcB8jgvW4vE.jpg"
+  },
+  {
+    "id": 1067,
+    "title": "Les Tuche 3",
+    "year": 2018,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt7066382",
+    "tmdbId": 424619,
+    "poster": "https://image.tmdb.org/t/p/w500/9IcXXWC1aenAY0LrDowsBFMRTrp.jpg"
+  },
+  {
+    "id": 1068,
+    "title": "Les Profs",
+    "year": 2013,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt2276778",
+    "tmdbId": 182219,
+    "poster": "https://image.tmdb.org/t/p/w500/59Bi4wtdoxXV9eaPat7em2ahISI.jpg"
+  },
+  {
+    "id": 1069,
+    "title": "Les Kaïra",
+    "year": 2012,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt2282849",
+    "tmdbId": 123229,
+    "poster": "https://image.tmdb.org/t/p/w500/cUW7NUzXJbvsZyM0LAAo5ftgov6.jpg"
+  },
+  {
+    "id": 1070,
+    "title": "Polisse",
+    "year": 2011,
+    "difficulty": "mixed",
+    "genre": "Drame, Crime",
+    "imdbId": "tt1661420",
+    "tmdbId": 71157,
+    "poster": "https://image.tmdb.org/t/p/w500/jt5iH1ffawf3NXX0YVgfSexQH8H.jpg"
+  },
+  {
+    "id": 1071,
+    "title": "De rouille et d'os",
+    "year": 2012,
+    "difficulty": "mixed",
+    "genre": "Drame, Romance",
+    "imdbId": "tt2053425",
+    "tmdbId": 97365,
+    "poster": "https://image.tmdb.org/t/p/w500/oLNJXJiuowxQ8C2TzbTB5bWXz0d.jpg"
+  },
+  {
+    "id": 1072,
+    "title": "La Chance de ma vie",
+    "year": 2011,
+    "difficulty": "mixed",
+    "genre": "Comédie, Romance",
+    "imdbId": "tt1667100",
+    "tmdbId": 53010,
+    "poster": "https://image.tmdb.org/t/p/w500/19D673Z1ZlRUWsbqaHBtbzeaBI6.jpg"
+  },
+  {
+    "id": 1073,
+    "title": "Potiche",
+    "year": 2010,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt1521848",
+    "tmdbId": 51447,
+    "poster": "https://image.tmdb.org/t/p/w500/o0GymlAocv4nB44f1ywh9Z34RT7.jpg"
+  },
+  {
+    "id": 1074,
+    "title": "Le Nom des gens",
+    "year": 2010,
+    "difficulty": "mixed",
+    "genre": "Drame, Comédie, Romance",
+    "imdbId": "tt1646974",
+    "tmdbId": 50848,
+    "poster": "https://image.tmdb.org/t/p/w500/e0QQs3oUe06ob4J9jFhxDCCQILb.jpg"
+  },
+  {
+    "id": 1075,
+    "title": "Ne le dis à personne",
+    "year": 2006,
+    "difficulty": "mixed",
+    "genre": "Drame, Thriller, Crime, Mystère",
+    "imdbId": "tt0362225",
+    "tmdbId": 10795,
+    "poster": "https://image.tmdb.org/t/p/w500/dNb8PDR4DyhUJqzCBjt7RmQHov9.jpg"
+  },
+  {
+    "id": 1076,
+    "title": "Je vais bien, ne t'en fais pas",
+    "year": 2006,
+    "difficulty": "mixed",
+    "genre": "Drame",
+    "imdbId": "tt0485241",
+    "tmdbId": 1254,
+    "poster": "https://image.tmdb.org/t/p/w500/ffk3hWeY5CGEdEEab2qAaueYCPv.jpg"
+  },
+  {
+    "id": 1077,
+    "title": "Les Poupées russes",
+    "year": 2005,
+    "difficulty": "mixed",
+    "genre": "Comédie, Drame, Romance",
+    "imdbId": "tt0409184",
+    "tmdbId": 1826,
+    "poster": "https://image.tmdb.org/t/p/w500/6TsIJvLTlqVZPzpsx6asbz5jkfl.jpg"
+  },
+  {
+    "id": 1078,
+    "title": "Casse-tête chinois",
+    "year": 2013,
+    "difficulty": "mixed",
+    "genre": "Comédie, Drame, Romance",
+    "imdbId": "tt1937118",
+    "tmdbId": 206408,
+    "poster": "https://image.tmdb.org/t/p/w500/Nsde38XSWQXfwZ7sLPlAOGLvCS.jpg"
+  },
+  {
+    "id": 1079,
+    "title": "Hors de prix",
+    "year": 2006,
+    "difficulty": "mixed",
+    "genre": "Drame, Comédie, Romance",
+    "imdbId": "tt0482088",
+    "tmdbId": 6691,
+    "poster": "https://image.tmdb.org/t/p/w500/57WjWlcDYjCNQO2If8JLHdO9m4T.jpg"
+  },
+  {
+    "id": 1080,
+    "title": "Ensemble, c'est tout",
+    "year": 2007,
+    "difficulty": "mixed",
+    "genre": "Romance, Drame",
+    "imdbId": "tt0792965",
+    "tmdbId": 2882,
+    "poster": "https://image.tmdb.org/t/p/w500/weNPahv2l6vsdNWt9wHr6ZfPpBj.jpg"
+  },
+  {
+    "id": 1081,
+    "title": "Le Pari",
+    "year": 1997,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt0119863",
+    "tmdbId": 44706,
+    "poster": "https://image.tmdb.org/t/p/w500/guTwU8fAQVQ2cLUDLeBph5iQGIB.jpg"
+  },
+  {
+    "id": 1082,
+    "title": "Les Fugitifs",
+    "year": 1986,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt0091093",
+    "tmdbId": 30163,
+    "poster": "https://image.tmdb.org/t/p/w500/dmrVlsTFOW6RRUpEANVpiOytHFK.jpg"
+  },
+  {
+    "id": 1083,
+    "title": "Les Compères",
+    "year": 1983,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt0085354",
+    "tmdbId": 10484,
+    "poster": "https://image.tmdb.org/t/p/w500/t3qHHVYEPDpqQ6WXBaMvu76Su5d.jpg"
+  },
+  {
+    "id": 1084,
+    "title": "Tais-toi !",
+    "year": 2003,
+    "difficulty": "mixed",
+    "genre": "Comédie, Crime",
+    "imdbId": "tt0310203",
+    "tmdbId": 7229,
+    "poster": "https://image.tmdb.org/t/p/w500/4EQz0xv3SUuHabuhAcfXZorMWgv.jpg"
+  },
+  {
+    "id": 1085,
+    "title": "La Doublure",
+    "year": 2006,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt0449851",
+    "tmdbId": 21427,
+    "poster": "https://image.tmdb.org/t/p/w500/8pl9iJqG6Fw11jdgtM37skcBkX1.jpg"
+  },
+  {
+    "id": 1086,
+    "title": "Les Rivières pourpres",
+    "year": 2000,
+    "difficulty": "mixed",
+    "genre": "Crime, Mystère, Thriller",
+    "imdbId": "tt0228786",
+    "tmdbId": 60670,
+    "poster": "https://image.tmdb.org/t/p/w500/l9SQFzGWvTuP3WszpY8HeDYoNqd.jpg"
+  },
+  {
+    "id": 1087,
+    "title": "Astérix et Obélix contre César",
+    "year": 1999,
+    "difficulty": "mixed",
+    "genre": "Familial, Aventure, Comédie, Fantastique",
+    "imdbId": "tt0133385",
+    "tmdbId": 9564,
+    "poster": "https://image.tmdb.org/t/p/w500/2xFo4wO4zAGb3KcyvBsC2igLLdF.jpg"
+  },
+  {
+    "id": 1088,
+    "title": "Astérix aux Jeux olympiques",
+    "year": 2008,
+    "difficulty": "mixed",
+    "genre": "Fantastique, Aventure, Comédie, Familial",
+    "imdbId": "tt0463872",
+    "tmdbId": 2395,
+    "poster": "https://image.tmdb.org/t/p/w500/qCy6c8UVEoUeA0cEn6Dkufd3mI9.jpg"
+  },
+  {
+    "id": 1089,
+    "title": "Astérix : Le Domaine des dieux",
+    "year": 2014,
+    "difficulty": "mixed",
+    "genre": "Animation, Comédie, Aventure, Familial",
+    "imdbId": "tt3759416",
+    "tmdbId": 170522,
+    "poster": "https://image.tmdb.org/t/p/w500/lhB8cU7sHMy4ibKHVn67YcP4dI.jpg"
+  },
+  {
+    "id": 1090,
+    "title": "Astérix : Le Secret de la potion magique",
+    "year": 2018,
+    "difficulty": "mixed",
+    "genre": "Familial, Animation, Comédie, Aventure",
+    "imdbId": "tt8001346",
+    "tmdbId": 527729,
+    "poster": "https://image.tmdb.org/t/p/w500/bMYpBVc0bS0ykEXSjRXIat6ooJf.jpg"
+  },
+  {
+    "id": 1091,
+    "title": "Astérix et Obélix : L'Empire du Milieu",
+    "year": 2023,
+    "difficulty": "mixed",
+    "genre": "Familial, Comédie, Aventure, Fantastique",
+    "imdbId": "tt11210390",
+    "tmdbId": 643215,
+    "poster": "https://image.tmdb.org/t/p/w500/hZvqv0iRg5S3Aqw3HjXw7gShG6g.jpg"
+  },
+  {
+    "id": 1092,
+    "title": "Les Trois Mousquetaires : Milady",
+    "year": 2023,
+    "difficulty": "mixed",
+    "genre": "Aventure, Action, Drame",
+    "imdbId": "tt12672620",
+    "tmdbId": 845111,
+    "poster": "https://image.tmdb.org/t/p/w500/oxPdfTJLfCZauJiUdhHe5lA4bhD.jpg"
+  },
+  {
+    "id": 1093,
+    "title": "Le Règne animal",
+    "year": 2023,
+    "difficulty": "mixed",
+    "genre": "Aventure, Drame, Science-Fiction",
+    "imdbId": "tt16606592",
+    "tmdbId": 943134,
+    "poster": "https://image.tmdb.org/t/p/w500/1gO4SWCdMW0ptIRLQ455Ia5emC.jpg"
+  },
+  {
+    "id": 1094,
+    "title": "Maison de retraite",
+    "year": 2022,
+    "difficulty": "mixed",
+    "genre": "Comédie",
+    "imdbId": "tt12847680",
+    "tmdbId": 736500,
+    "poster": "https://image.tmdb.org/t/p/w500/lLrCA0MaLFZS518fkaeMUavJOGG.jpg"
+  },
+  {
+    "id": 1095,
+    "title": "En corps",
+    "year": 2022,
+    "difficulty": "mixed",
+    "genre": "Comédie, Drame, Familial",
+    "imdbId": "tt13531468",
+    "tmdbId": 771077,
+    "poster": "https://image.tmdb.org/t/p/w500/9lbVcQfSfcMewo03UM7knSvN31T.jpg"
+  },
+  {
+    "id": 1096,
+    "title": "Chien de la casse",
+    "year": 2023,
+    "difficulty": "mixed",
+    "genre": "Drame, Romance, Comédie",
+    "imdbId": "tt18550220",
+    "tmdbId": 957608,
+    "poster": "https://image.tmdb.org/t/p/w500/5IRx2sRjbwI1QNv3fafjUBRPgKR.jpg"
+  },
+  {
+    "id": 1097,
+    "title": "L'Amour ouf",
+    "year": 2024,
+    "difficulty": "mixed",
+    "genre": "Romance, Crime, Drame",
+    "imdbId": "tt27490099",
+    "tmdbId": 959604,
+    "poster": "https://image.tmdb.org/t/p/w500/6akNNv4KyrguZUiG4uemfV6toVq.jpg"
+  },
+  {
+    "id": 1098,
+    "title": "Monsieur Aznavour",
+    "year": 2024,
+    "difficulty": "mixed",
+    "genre": "Histoire, Musique, Drame",
+    "imdbId": "tt26743414",
+    "tmdbId": 1002155,
+    "poster": "https://image.tmdb.org/t/p/w500/23FkaTaAosaTcTgyuJdTf7TvcJu.jpg"
+  },
+  {
+    "id": 1099,
+    "title": "En fanfare",
+    "year": 2024,
+    "difficulty": "mixed",
+    "genre": "Comédie, Drame, Musique",
+    "imdbId": "tt30327451",
+    "tmdbId": 1000866,
+    "poster": "https://image.tmdb.org/t/p/w500/knB9YhFbWjAjHwD3a3W9fhfoOuW.jpg"
+  },
+  {
+    "id": 1100,
+    "title": "Le Deuxième Acte",
+    "year": 2024,
+    "difficulty": "mixed",
+    "genre": "Comédie, Drame",
+    "imdbId": "tt30784256",
+    "tmdbId": 1161108,
+    "poster": "https://image.tmdb.org/t/p/w500/xDjc1spoT79ncIteIeM1EFoh3lm.jpg"
   }
 ]

@@ -2078,5 +2078,1401 @@
     "difficulty": "hard",
     "poster": "https://image.tmdb.org/t/p/w500/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg",
     "tmdbId": 4935
+  },
+  {
+    "id": 151,
+    "title": "Avatar: The Way of Water",
+    "year": 2022,
+    "difficulty": "easy",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "imdbId": "tt1630029",
+    "tmdbId": 76600,
+    "poster": "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"
+  },
+  {
+    "id": 152,
+    "title": "Inside Out 2",
+    "year": 2024,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Adventure",
+      "Comedy",
+      "Family"
+    ],
+    "imdbId": "tt22022452",
+    "tmdbId": 1022789,
+    "poster": "https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg"
+  },
+  {
+    "id": 153,
+    "title": "Frozen II",
+    "year": 2019,
+    "difficulty": "easy",
+    "genre": [
+      "Family",
+      "Animation",
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "imdbId": "tt4520988",
+    "tmdbId": 330457,
+    "poster": "https://image.tmdb.org/t/p/w500/mINJaa34MtknCYl5AjtNJzWj8cD.jpg"
+  },
+  {
+    "id": 154,
+    "title": "Lilo & Stitch",
+    "year": 2002,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Family",
+      "Comedy",
+      "Science Fiction"
+    ],
+    "imdbId": "tt0275847",
+    "tmdbId": 11544,
+    "poster": "https://image.tmdb.org/t/p/w500/cFuLvQJPoZpuruAtN3rVnMmLIH8.jpg"
+  },
+  {
+    "id": 155,
+    "title": "Shrek 2",
+    "year": 2004,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Family",
+      "Fantasy",
+      "Romance"
+    ],
+    "imdbId": "tt0298148",
+    "tmdbId": 809,
+    "poster": "https://image.tmdb.org/t/p/w500/2yYP0PQjG8zVqturh1BAqu2Tixl.jpg"
+  },
+  {
+    "id": 156,
+    "title": "The Mask",
+    "year": 1994,
+    "difficulty": "easy",
+    "genre": [
+      "Comedy",
+      "Fantasy",
+      "Crime",
+      "Romance"
+    ],
+    "imdbId": "tt0110475",
+    "tmdbId": 854,
+    "poster": "https://image.tmdb.org/t/p/w500/jPC2eYub74zwf2tPGVtzSlBW6Oy.jpg"
+  },
+  {
+    "id": 157,
+    "title": "Toy Story 3",
+    "year": 2010,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Family",
+      "Comedy"
+    ],
+    "imdbId": "tt0435761",
+    "tmdbId": 10193,
+    "poster": "https://image.tmdb.org/t/p/w500/AbbXspMOwdvwWZgVN0nabZq03Ec.jpg"
+  },
+  {
+    "id": 158,
+    "title": "The Princess Diaries",
+    "year": 2001,
+    "difficulty": "easy",
+    "genre": [
+      "Comedy",
+      "Family",
+      "Romance"
+    ],
+    "imdbId": "tt0247638",
+    "tmdbId": 9880,
+    "poster": "https://image.tmdb.org/t/p/w500/7axhsbEzFan6HQQ1aMOy7w3CFRx.jpg"
+  },
+  {
+    "id": 159,
+    "title": "Monsters University",
+    "year": 2013,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Family",
+      "Comedy",
+      "Fantasy"
+    ],
+    "imdbId": "tt1453405",
+    "tmdbId": 62211,
+    "poster": "https://image.tmdb.org/t/p/w500/y7thwJ7z5Bplv6vwl6RI0yteaDD.jpg"
+  },
+  {
+    "id": 160,
+    "title": "Incredibles 2",
+    "year": 2018,
+    "difficulty": "easy",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Family"
+    ],
+    "imdbId": "tt3606756",
+    "tmdbId": 260513,
+    "poster": "https://image.tmdb.org/t/p/w500/9lFKBtaVIhP7E2Pk0IY1CwTKTMZ.jpg"
+  },
+  {
+    "id": 161,
+    "title": "Minions",
+    "year": 2015,
+    "difficulty": "easy",
+    "genre": [
+      "Family",
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "imdbId": "tt2293640",
+    "tmdbId": 211672,
+    "poster": "https://image.tmdb.org/t/p/w500/dr02BdCNAUPVU07aOodwPYv6HCf.jpg"
+  },
+  {
+    "id": 162,
+    "title": "Minions: The Rise of Gru",
+    "year": 2022,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Crime",
+      "Science Fiction",
+      "Family"
+    ],
+    "imdbId": "tt5113044",
+    "tmdbId": 438148,
+    "poster": "https://image.tmdb.org/t/p/w500/4dBDk1LPdvdhcZdjQBmdXwiVKUA.jpg"
+  },
+  {
+    "id": 163,
+    "title": "Despicable Me 4",
+    "year": 2024,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Action",
+      "Science Fiction",
+      "Family"
+    ],
+    "imdbId": "tt7510222",
+    "tmdbId": 519182,
+    "poster": "https://image.tmdb.org/t/p/w500/wWba3TaojhK7NdycRhoQpsG0FaH.jpg"
+  },
+  {
+    "id": 164,
+    "title": "Sing",
+    "year": 2016,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Family",
+      "Music"
+    ],
+    "imdbId": "tt3470600",
+    "tmdbId": 335797,
+    "poster": "https://image.tmdb.org/t/p/w500/rwopfpHqPCYBSgBuZwkaXXqHp14.jpg"
+  },
+  {
+    "id": 165,
+    "title": "The Secret Life of Pets",
+    "year": 2016,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Family",
+      "Adventure"
+    ],
+    "imdbId": "tt2709768",
+    "tmdbId": 328111,
+    "poster": "https://image.tmdb.org/t/p/w500/g3Hms6AE174doeGR1gz5zX5sVsv.jpg"
+  },
+  {
+    "id": 166,
+    "title": "The Lego Movie",
+    "year": 2014,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Family",
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "imdbId": "tt1490017",
+    "tmdbId": 137106,
+    "poster": "https://image.tmdb.org/t/p/w500/lbctonEnewCYZ4FYoTZhs8cidAl.jpg"
+  },
+  {
+    "id": 167,
+    "title": "Puss in Boots: The Last Wish",
+    "year": 2022,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Adventure",
+      "Fantasy",
+      "Comedy",
+      "Family"
+    ],
+    "imdbId": "tt3915174",
+    "tmdbId": 315162,
+    "poster": "https://image.tmdb.org/t/p/w500/kuf6dutpsT0vSVehic3EZIqkOBt.jpg"
+  },
+  {
+    "id": 168,
+    "title": "Encanto",
+    "year": 2021,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "imdbId": "tt2953050",
+    "tmdbId": 568124,
+    "poster": "https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg"
+  },
+  {
+    "id": 169,
+    "title": "Soul",
+    "year": 2020,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Drama",
+      "Family",
+      "Music",
+      "Fantasy"
+    ],
+    "imdbId": "tt2948372",
+    "tmdbId": 508442,
+    "poster": "https://image.tmdb.org/t/p/w500/hm58Jw4Lw8OIeECIq5qyPYhAeRJ.jpg"
+  },
+  {
+    "id": 170,
+    "title": "Luca",
+    "year": 2021,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Family",
+      "Fantasy",
+      "Drama",
+      "Comedy"
+    ],
+    "imdbId": "tt12801262",
+    "tmdbId": 508943,
+    "poster": "https://image.tmdb.org/t/p/w500/9x4i9uKGXt8IiiIF5Ey0DIoY738.jpg"
+  },
+  {
+    "id": 171,
+    "title": "Turning Red",
+    "year": 2022,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Family",
+      "Comedy",
+      "Fantasy"
+    ],
+    "imdbId": "tt8097030",
+    "tmdbId": 508947,
+    "poster": "https://image.tmdb.org/t/p/w500/qsdjk9oAKSQMWs0Vt5Pyfh6O4GZ.jpg"
+  },
+  {
+    "id": 172,
+    "title": "Elemental",
+    "year": 2023,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Comedy",
+      "Family",
+      "Romance"
+    ],
+    "imdbId": "tt15789038",
+    "tmdbId": 976573,
+    "poster": "https://image.tmdb.org/t/p/w500/4Y1WNkd88JXmGfhtWR7dmDAo1T2.jpg"
+  },
+  {
+    "id": 173,
+    "title": "Sonic the Hedgehog",
+    "year": 2020,
+    "difficulty": "easy",
+    "genre": [
+      "Action",
+      "Science Fiction",
+      "Comedy",
+      "Family"
+    ],
+    "imdbId": "tt3794354",
+    "tmdbId": 454626,
+    "poster": "https://image.tmdb.org/t/p/w500/aQvJ5WPzZgYVDrxLX4R6cLJCEaQ.jpg"
+  },
+  {
+    "id": 174,
+    "title": "Pokémon Detective Pikachu",
+    "year": 2019,
+    "difficulty": "easy",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "imdbId": "tt5884052",
+    "tmdbId": 447404,
+    "poster": "https://image.tmdb.org/t/p/w500/uhWvnFgg3BNlcUz0Re1HfQqIcCD.jpg"
+  },
+  {
+    "id": 175,
+    "title": "Jumanji: Welcome to the Jungle",
+    "year": 2017,
+    "difficulty": "easy",
+    "genre": [
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "imdbId": "tt2283362",
+    "tmdbId": 353486,
+    "poster": "https://image.tmdb.org/t/p/w500/pSgXKPU5h6U89ipF7HBYajvYt7j.jpg"
+  },
+  {
+    "id": 176,
+    "title": "Spider-Man: No Way Home",
+    "year": 2021,
+    "difficulty": "easy",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "imdbId": "tt10872600",
+    "tmdbId": 634649,
+    "poster": "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg"
+  },
+  {
+    "id": 177,
+    "title": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "imdbId": "tt4633694",
+    "tmdbId": 324857,
+    "poster": "https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg"
+  },
+  {
+    "id": 178,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "difficulty": "easy",
+    "genre": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "imdbId": "tt9362722",
+    "tmdbId": 569094,
+    "poster": "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg"
+  },
+  {
+    "id": 179,
+    "title": "Black Panther",
+    "year": 2018,
+    "difficulty": "easy",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "imdbId": "tt1825683",
+    "tmdbId": 284054,
+    "poster": "https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg"
+  },
+  {
+    "id": 180,
+    "title": "Guardians of the Galaxy",
+    "year": 2014,
+    "difficulty": "easy",
+    "genre": [
+      "Action",
+      "Science Fiction",
+      "Adventure"
+    ],
+    "imdbId": "tt2015381",
+    "tmdbId": 118340,
+    "poster": "https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg"
+  },
+  {
+    "id": 181,
+    "title": "Doctor Strange",
+    "year": 2016,
+    "difficulty": "easy",
+    "genre": [
+      "Fantasy",
+      "Adventure",
+      "Action"
+    ],
+    "imdbId": "tt1211837",
+    "tmdbId": 284052,
+    "poster": "https://image.tmdb.org/t/p/w500/xf8PbyQcR5ucXErmZNzdKR0s8ya.jpg"
+  },
+  {
+    "id": 182,
+    "title": "Avengers: Infinity War",
+    "year": 2018,
+    "difficulty": "easy",
+    "genre": [
+      "Adventure",
+      "Action",
+      "Science Fiction"
+    ],
+    "imdbId": "tt4154756",
+    "tmdbId": 299536,
+    "poster": "https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg"
+  },
+  {
+    "id": 183,
+    "title": "Jurassic World",
+    "year": 2015,
+    "difficulty": "easy",
+    "genre": [
+      "Adventure",
+      "Science Fiction",
+      "Thriller",
+      "Action"
+    ],
+    "imdbId": "tt0369610",
+    "tmdbId": 135397,
+    "poster": "https://image.tmdb.org/t/p/w500/bkXjL03yWPmiuFqxWEp4zSYVZBY.jpg"
+  },
+  {
+    "id": 184,
+    "title": "The Batman",
+    "year": 2022,
+    "difficulty": "easy",
+    "genre": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "imdbId": "tt1877830",
+    "tmdbId": 414906,
+    "poster": "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg"
+  },
+  {
+    "id": 185,
+    "title": "The Greatest Showman",
+    "year": 2017,
+    "difficulty": "easy",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt1485796",
+    "tmdbId": 316029,
+    "poster": "https://image.tmdb.org/t/p/w500/b9CeobiihCx1uG1tpw8hXmpi7nm.jpg"
+  },
+  {
+    "id": 186,
+    "title": "Paddington",
+    "year": 2014,
+    "difficulty": "easy",
+    "genre": [
+      "Comedy",
+      "Adventure",
+      "Family"
+    ],
+    "imdbId": "tt1109624",
+    "tmdbId": 116149,
+    "poster": "https://image.tmdb.org/t/p/w500/wpchRGhRhvhtU083PfX2yixXtiw.jpg"
+  },
+  {
+    "id": 187,
+    "title": "Paddington 2",
+    "year": 2017,
+    "difficulty": "easy",
+    "genre": [
+      "Adventure",
+      "Comedy",
+      "Family"
+    ],
+    "imdbId": "tt4468740",
+    "tmdbId": 346648,
+    "poster": "https://image.tmdb.org/t/p/w500/1OJ9vkD5xPt3skC6KguyXAgagRZ.jpg"
+  },
+  {
+    "id": 188,
+    "title": "A Minecraft Movie",
+    "year": 2025,
+    "difficulty": "easy",
+    "genre": [
+      "Family",
+      "Fantasy",
+      "Comedy",
+      "Adventure"
+    ],
+    "imdbId": "tt3566834",
+    "tmdbId": 950387,
+    "poster": "https://image.tmdb.org/t/p/w500/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg"
+  },
+  {
+    "id": 189,
+    "title": "Wicked",
+    "year": 2024,
+    "difficulty": "easy",
+    "genre": [
+      "Drama",
+      "Romance",
+      "Fantasy"
+    ],
+    "imdbId": "tt1262426",
+    "tmdbId": 402431,
+    "poster": "https://image.tmdb.org/t/p/w500/xDGbZ0JJ3mYaGKy4Nzd9Kph6M9L.jpg"
+  },
+  {
+    "id": 190,
+    "title": "KPop Demon Hunters",
+    "year": 2025,
+    "difficulty": "easy",
+    "genre": [
+      "Fantasy",
+      "Music",
+      "Comedy",
+      "Animation"
+    ],
+    "imdbId": "tt14205554",
+    "tmdbId": 803796,
+    "poster": "https://image.tmdb.org/t/p/w500/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg"
+  },
+  {
+    "id": 191,
+    "title": "The Sixth Sense",
+    "year": 1999,
+    "difficulty": "normal",
+    "genre": [
+      "Mystery",
+      "Thriller",
+      "Drama"
+    ],
+    "imdbId": "tt0167404",
+    "tmdbId": 745,
+    "poster": "https://image.tmdb.org/t/p/w500/vOyfUXNFSnaTk7Vk5AjpsKTUWsu.jpg"
+  },
+  {
+    "id": 192,
+    "title": "Independence Day",
+    "year": 1996,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "imdbId": "tt0116629",
+    "tmdbId": 602,
+    "poster": "https://image.tmdb.org/t/p/w500/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg"
+  },
+  {
+    "id": 193,
+    "title": "Armageddon",
+    "year": 1998,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Science Fiction",
+      "Adventure"
+    ],
+    "imdbId": "tt0120591",
+    "tmdbId": 95,
+    "poster": "https://image.tmdb.org/t/p/w500/eTM3qtGhDU8cvjpoa6KEt5E2auU.jpg"
+  },
+  {
+    "id": 194,
+    "title": "Speed",
+    "year": 1994,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Thriller"
+    ],
+    "imdbId": "tt0111257",
+    "tmdbId": 1637,
+    "poster": "https://image.tmdb.org/t/p/w500/82PkCE4R95KhHICUDF7G4Ly2z3l.jpg"
+  },
+  {
+    "id": 195,
+    "title": "The Bodyguard",
+    "year": 1992,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "imdbId": "tt0103855",
+    "tmdbId": 619,
+    "poster": "https://image.tmdb.org/t/p/w500/ihWF0uY1xnKqw9YK7ZHNLUZOhcO.jpg"
+  },
+  {
+    "id": 196,
+    "title": "Mrs. Doubtfire",
+    "year": 1993,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "imdbId": "tt0107614",
+    "tmdbId": 788,
+    "poster": "https://image.tmdb.org/t/p/w500/ualFkVe5zYDphGuJv37byW2Suim.jpg"
+  },
+  {
+    "id": 197,
+    "title": "Pretty Woman",
+    "year": 1990,
+    "difficulty": "normal",
+    "genre": [
+      "Romance",
+      "Comedy"
+    ],
+    "imdbId": "tt0100405",
+    "tmdbId": 114,
+    "poster": "https://image.tmdb.org/t/p/w500/oVKX1Pt1q7jXTkTk51mu2S0sAB0.jpg"
+  },
+  {
+    "id": 198,
+    "title": "Groundhog Day",
+    "year": 1993,
+    "difficulty": "normal",
+    "genre": [
+      "Romance",
+      "Fantasy",
+      "Comedy"
+    ],
+    "imdbId": "tt0107048",
+    "tmdbId": 137,
+    "poster": "https://image.tmdb.org/t/p/w500/gCgt1WARPZaXnq523ySQEUKinCs.jpg"
+  },
+  {
+    "id": 199,
+    "title": "Sister Act",
+    "year": 1992,
+    "difficulty": "normal",
+    "genre": [
+      "Music",
+      "Comedy"
+    ],
+    "imdbId": "tt0105417",
+    "tmdbId": 2005,
+    "poster": "https://image.tmdb.org/t/p/w500/xZvVSZ0RTxIjblLV87vs7ADM12m.jpg"
+  },
+  {
+    "id": 200,
+    "title": "The Parent Trap",
+    "year": 1998,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Family",
+      "Romance"
+    ],
+    "imdbId": "tt0120783",
+    "tmdbId": 9820,
+    "poster": "https://image.tmdb.org/t/p/w500/p4dGmi8u9W0HHyVXcgWPoiFfKTF.jpg"
+  },
+  {
+    "id": 201,
+    "title": "A Star Is Born",
+    "year": 2018,
+    "difficulty": "normal",
+    "genre": [
+      "Music",
+      "Drama",
+      "Romance"
+    ],
+    "imdbId": "tt1517451",
+    "tmdbId": 332562,
+    "poster": "https://image.tmdb.org/t/p/w500/wrFpXMNBRj2PBiN4Z5kix51XaIZ.jpg"
+  },
+  {
+    "id": 202,
+    "title": "Mamma Mia!",
+    "year": 2008,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Romance"
+    ],
+    "imdbId": "tt0795421",
+    "tmdbId": 11631,
+    "poster": "https://image.tmdb.org/t/p/w500/xYLiCWmAMHJubx5jNZ7HuXKjAbV.jpg"
+  },
+  {
+    "id": 203,
+    "title": "Crazy Rich Asians",
+    "year": 2018,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Romance"
+    ],
+    "imdbId": "tt3104988",
+    "tmdbId": 455207,
+    "poster": "https://image.tmdb.org/t/p/w500/1XxL4LJ5WHdrcYcihEZUCgNCpAW.jpg"
+  },
+  {
+    "id": 204,
+    "title": "The Proposal",
+    "year": 2009,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Romance",
+      "Drama"
+    ],
+    "imdbId": "tt1041829",
+    "tmdbId": 18240,
+    "poster": "https://image.tmdb.org/t/p/w500/6stnAm1wSek8ZrislwK4xGTyCnt.jpg"
+  },
+  {
+    "id": 205,
+    "title": "The Intern",
+    "year": 2015,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy"
+    ],
+    "imdbId": "tt2361509",
+    "tmdbId": 257211,
+    "poster": "https://image.tmdb.org/t/p/w500/rdWkIocdGPEPn9no4wKwQ9LmlY.jpg"
+  },
+  {
+    "id": 206,
+    "title": "Crazy, Stupid, Love.",
+    "year": 2011,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "imdbId": "tt1570728",
+    "tmdbId": 50646,
+    "poster": "https://image.tmdb.org/t/p/w500/p4RafgAPk558muOjnBMHhMArjS2.jpg"
+  },
+  {
+    "id": 207,
+    "title": "The Fault in Our Stars",
+    "year": 2014,
+    "difficulty": "normal",
+    "genre": [
+      "Romance",
+      "Drama"
+    ],
+    "imdbId": "tt2582846",
+    "tmdbId": 222935,
+    "poster": "https://image.tmdb.org/t/p/w500/kcVuktIlrn9SAN1uBmPDnocTQmF.jpg"
+  },
+  {
+    "id": 208,
+    "title": "The Blind Side",
+    "year": 2009,
+    "difficulty": "normal",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt0878804",
+    "tmdbId": 22881,
+    "poster": "https://image.tmdb.org/t/p/w500/PhpAdRopu0sOWf0BY7vVtxrRD3.jpg"
+  },
+  {
+    "id": 209,
+    "title": "The Perks of Being a Wallflower",
+    "year": 2012,
+    "difficulty": "normal",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt1659337",
+    "tmdbId": 84892,
+    "poster": "https://image.tmdb.org/t/p/w500/aKCvdFFF5n80P2VdS7d8YBwbCjh.jpg"
+  },
+  {
+    "id": 210,
+    "title": "The Da Vinci Code",
+    "year": 2006,
+    "difficulty": "normal",
+    "genre": [
+      "Thriller",
+      "Mystery"
+    ],
+    "imdbId": "tt0382625",
+    "tmdbId": 591,
+    "poster": "https://image.tmdb.org/t/p/w500/9ejKfNk0LBhSI9AahH4f9NJNZNM.jpg"
+  },
+  {
+    "id": 211,
+    "title": "Ocean's Eleven",
+    "year": 2001,
+    "difficulty": "normal",
+    "genre": [
+      "Thriller",
+      "Crime"
+    ],
+    "imdbId": "tt0240772",
+    "tmdbId": 161,
+    "poster": "https://image.tmdb.org/t/p/w500/hQQCdZrsHtZyR6NbKH2YyCqd2fR.jpg"
+  },
+  {
+    "id": 212,
+    "title": "The Bourne Identity",
+    "year": 2002,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Mystery",
+      "Thriller"
+    ],
+    "imdbId": "tt0258463",
+    "tmdbId": 2501,
+    "poster": "https://image.tmdb.org/t/p/w500/aP8swke3gmowbkfZ6lmNidu0y9p.jpg"
+  },
+  {
+    "id": 213,
+    "title": "Taken",
+    "year": 2008,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Thriller"
+    ],
+    "imdbId": "tt0936501",
+    "tmdbId": 8681,
+    "poster": "https://image.tmdb.org/t/p/w500/ognkaUSNgJe1a2pjB4UNdzEo5jT.jpg"
+  },
+  {
+    "id": 214,
+    "title": "Casino Royale",
+    "year": 2006,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "imdbId": "tt0381061",
+    "tmdbId": 36557,
+    "poster": "https://image.tmdb.org/t/p/w500/lMrxYKKhd4lqRzwUHAy5gcx9PSO.jpg"
+  },
+  {
+    "id": 215,
+    "title": "Skyfall",
+    "year": 2012,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Adventure",
+      "Thriller"
+    ],
+    "imdbId": "tt1074638",
+    "tmdbId": 37724,
+    "poster": "https://image.tmdb.org/t/p/w500/d0IVecFQvsGdSbnMAHqiYsNYaJT.jpg"
+  },
+  {
+    "id": 216,
+    "title": "The Girl with the Dragon Tattoo",
+    "year": 2011,
+    "difficulty": "normal",
+    "genre": [
+      "Thriller",
+      "Crime",
+      "Mystery"
+    ],
+    "imdbId": "tt1568346",
+    "tmdbId": 65754,
+    "poster": "https://image.tmdb.org/t/p/w500/8bokS83zGdhaXgN9tjidUKmAftW.jpg"
+  },
+  {
+    "id": 217,
+    "title": "Knives Out",
+    "year": 2019,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Crime",
+      "Mystery"
+    ],
+    "imdbId": "tt8946378",
+    "tmdbId": 546554,
+    "poster": "https://image.tmdb.org/t/p/w500/pThyQovXQrw2m0s9x82twj48Jq4.jpg"
+  },
+  {
+    "id": 218,
+    "title": "Glass Onion: A Knives Out Mystery",
+    "year": 2022,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Crime",
+      "Mystery"
+    ],
+    "imdbId": "tt11564570",
+    "tmdbId": 661374,
+    "poster": "https://image.tmdb.org/t/p/w500/vDGr1YdrlfbU9wxTOdpf3zChmv9.jpg"
+  },
+  {
+    "id": 219,
+    "title": "Tenet",
+    "year": 2020,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Thriller",
+      "Science Fiction"
+    ],
+    "imdbId": "tt6723592",
+    "tmdbId": 577922,
+    "poster": "https://image.tmdb.org/t/p/w500/k68nPLbIST6NP96JmTxmZijEvCA.jpg"
+  },
+  {
+    "id": 220,
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "difficulty": "normal",
+    "genre": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "imdbId": "tt15239678",
+    "tmdbId": 693134,
+    "poster": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg"
+  },
+  {
+    "id": 221,
+    "title": "No Time to Die",
+    "year": 2021,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Thriller",
+      "Adventure"
+    ],
+    "imdbId": "tt2382320",
+    "tmdbId": 370172,
+    "poster": "https://image.tmdb.org/t/p/w500/iUgygt3fscRoKWCV1d0C7FbM9TP.jpg"
+  },
+  {
+    "id": 222,
+    "title": "Godzilla Minus One",
+    "year": 2023,
+    "difficulty": "normal",
+    "genre": [
+      "Science Fiction",
+      "Horror",
+      "Action"
+    ],
+    "imdbId": "tt23289160",
+    "tmdbId": 940721,
+    "poster": "https://image.tmdb.org/t/p/w500/2E2WTX0TJEflAged6kzErwqX1kt.jpg"
+  },
+  {
+    "id": 223,
+    "title": "Godzilla vs. Kong",
+    "year": 2021,
+    "difficulty": "normal",
+    "genre": [
+      "Action",
+      "Science Fiction",
+      "Adventure"
+    ],
+    "imdbId": "tt5034838",
+    "tmdbId": 399566,
+    "poster": "https://image.tmdb.org/t/p/w500/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg"
+  },
+  {
+    "id": 224,
+    "title": "A Quiet Place",
+    "year": 2018,
+    "difficulty": "normal",
+    "genre": [
+      "Horror",
+      "Drama",
+      "Science Fiction"
+    ],
+    "imdbId": "tt6644200",
+    "tmdbId": 447332,
+    "poster": "https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg"
+  },
+  {
+    "id": 225,
+    "title": "Bird Box",
+    "year": 2018,
+    "difficulty": "normal",
+    "genre": [
+      "Horror",
+      "Thriller",
+      "Drama"
+    ],
+    "imdbId": "tt2737304",
+    "tmdbId": 405774,
+    "poster": "https://image.tmdb.org/t/p/w500/rGfGfgL2pEPCfhIvqHXieXFn7gp.jpg"
+  },
+  {
+    "id": 226,
+    "title": "Get Out",
+    "year": 2017,
+    "difficulty": "normal",
+    "genre": [
+      "Mystery",
+      "Thriller",
+      "Horror"
+    ],
+    "imdbId": "tt5052448",
+    "tmdbId": 419430,
+    "poster": "https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg"
+  },
+  {
+    "id": 227,
+    "title": "The Substance",
+    "year": 2024,
+    "difficulty": "normal",
+    "genre": [
+      "Horror",
+      "Science Fiction"
+    ],
+    "imdbId": "tt17526714",
+    "tmdbId": 933260,
+    "poster": "https://image.tmdb.org/t/p/w500/lqoMzCcZYEFK729d6qzt349fB4o.jpg"
+  },
+  {
+    "id": 228,
+    "title": "Elvis",
+    "year": 2022,
+    "difficulty": "normal",
+    "genre": [
+      "Music",
+      "History",
+      "Drama"
+    ],
+    "imdbId": "tt3704428",
+    "tmdbId": 614934,
+    "poster": "https://image.tmdb.org/t/p/w500/qBOKWqAFbveZ4ryjJJwbie6tXkQ.jpg"
+  },
+  {
+    "id": 229,
+    "title": "Bohemian Rhapsody",
+    "year": 2018,
+    "difficulty": "normal",
+    "genre": [
+      "Music",
+      "Drama"
+    ],
+    "imdbId": "tt1727824",
+    "tmdbId": 424694,
+    "poster": "https://image.tmdb.org/t/p/w500/lHu1wtNaczFPGFDTrjCSzeLPTKN.jpg"
+  },
+  {
+    "id": 230,
+    "title": "Wonka",
+    "year": 2023,
+    "difficulty": "normal",
+    "genre": [
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "imdbId": "tt6166392",
+    "tmdbId": 787699,
+    "poster": "https://image.tmdb.org/t/p/w500/qhb1qOilapbapxWQn9jtRCMwXJF.jpg"
+  },
+  {
+    "id": 231,
+    "title": "The Silence of the Lambs",
+    "year": 1991,
+    "difficulty": "hard",
+    "genre": [
+      "Crime",
+      "Thriller",
+      "Drama"
+    ],
+    "imdbId": "tt0102926",
+    "tmdbId": 274,
+    "poster": "https://image.tmdb.org/t/p/w500/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg"
+  },
+  {
+    "id": 232,
+    "title": "Schindler's List",
+    "year": 1993,
+    "difficulty": "hard",
+    "genre": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "imdbId": "tt0108052",
+    "tmdbId": 424,
+    "poster": "https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg"
+  },
+  {
+    "id": 233,
+    "title": "The Usual Suspects",
+    "year": 1995,
+    "difficulty": "hard",
+    "genre": [
+      "Drama",
+      "Crime",
+      "Thriller"
+    ],
+    "imdbId": "tt0114814",
+    "tmdbId": 629,
+    "poster": "https://image.tmdb.org/t/p/w500/99X2SgyFunJFXGAYnDv3sb9pnUD.jpg"
+  },
+  {
+    "id": 234,
+    "title": "American History X",
+    "year": 1998,
+    "difficulty": "hard",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt0120586",
+    "tmdbId": 73,
+    "poster": "https://image.tmdb.org/t/p/w500/x2drgoXYZ8484lqyDj7L1CEVR4T.jpg"
+  },
+  {
+    "id": 235,
+    "title": "The Big Lebowski",
+    "year": 1998,
+    "difficulty": "hard",
+    "genre": [
+      "Comedy",
+      "Crime"
+    ],
+    "imdbId": "tt0118715",
+    "tmdbId": 115,
+    "poster": "https://image.tmdb.org/t/p/w500/3bv6WAp6BSxxYvB5ozKFUYuRA8C.jpg"
+  },
+  {
+    "id": 236,
+    "title": "American Beauty",
+    "year": 1999,
+    "difficulty": "hard",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt0169547",
+    "tmdbId": 14,
+    "poster": "https://image.tmdb.org/t/p/w500/wby9315QzVKdW9BonAefg8jGTTb.jpg"
+  },
+  {
+    "id": 237,
+    "title": "Requiem for a Dream",
+    "year": 2000,
+    "difficulty": "hard",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt0180093",
+    "tmdbId": 641,
+    "poster": "https://image.tmdb.org/t/p/w500/a1BrBoErndBAYEZZEJaotIJ6CE1.jpg"
+  },
+  {
+    "id": 238,
+    "title": "Donnie Darko",
+    "year": 2001,
+    "difficulty": "hard",
+    "genre": [
+      "Fantasy",
+      "Drama",
+      "Mystery"
+    ],
+    "imdbId": "tt0246578",
+    "tmdbId": 141,
+    "poster": "https://image.tmdb.org/t/p/w500/j2AtZFsflxiluaNtajMTI0Avm8C.jpg"
+  },
+  {
+    "id": 239,
+    "title": "Mulholland Drive",
+    "year": 2001,
+    "difficulty": "hard",
+    "genre": [
+      "Thriller",
+      "Drama",
+      "Mystery"
+    ],
+    "imdbId": "tt0166924",
+    "tmdbId": 1018,
+    "poster": "https://image.tmdb.org/t/p/w500/x7A59t6ySylr1L7aubOQEA480vM.jpg"
+  },
+  {
+    "id": 240,
+    "title": "City of God",
+    "year": 2002,
+    "difficulty": "hard",
+    "genre": [
+      "Drama",
+      "Crime"
+    ],
+    "imdbId": "tt0317248",
+    "tmdbId": 598,
+    "poster": "https://image.tmdb.org/t/p/w500/k7eYdWvhYQyRQoU2TB2A2Xu2TfD.jpg"
+  },
+  {
+    "id": 241,
+    "title": "Memories of Murder",
+    "year": 2003,
+    "difficulty": "hard",
+    "genre": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "imdbId": "tt0353969",
+    "tmdbId": 11423,
+    "poster": "https://image.tmdb.org/t/p/w500/jcgUjx1QcupGzjntTVlnQ15lHqy.jpg"
+  },
+  {
+    "id": 242,
+    "title": "The Lives of Others",
+    "year": 2006,
+    "difficulty": "hard",
+    "genre": [
+      "Drama",
+      "Thriller"
+    ],
+    "imdbId": "tt0405094",
+    "tmdbId": 582,
+    "poster": "https://image.tmdb.org/t/p/w500/cVUDMnskSc01rdbyH0tLATTJUdP.jpg"
+  },
+  {
+    "id": 243,
+    "title": "Pan's Labyrinth",
+    "year": 2006,
+    "difficulty": "hard",
+    "genre": [
+      "Fantasy",
+      "Drama",
+      "War"
+    ],
+    "imdbId": "tt0457430",
+    "tmdbId": 1417,
+    "poster": "https://image.tmdb.org/t/p/w500/khBQ6nN5FLfg9XgPXIZDkABJjqo.jpg"
+  },
+  {
+    "id": 244,
+    "title": "Children of Men",
+    "year": 2006,
+    "difficulty": "hard",
+    "genre": [
+      "Science Fiction",
+      "Thriller",
+      "Action"
+    ],
+    "imdbId": "tt0206634",
+    "tmdbId": 9693,
+    "poster": "https://image.tmdb.org/t/p/w500/k9IAS4TehZFcKi4HVByxZNPfqex.jpg"
+  },
+  {
+    "id": 245,
+    "title": "There Will Be Blood",
+    "year": 2007,
+    "difficulty": "hard",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt0469494",
+    "tmdbId": 7345,
+    "poster": "https://image.tmdb.org/t/p/w500/fa0RDkAlCec0STeMNAhPaF89q6U.jpg"
+  },
+  {
+    "id": 246,
+    "title": "The Father",
+    "year": 2020,
+    "difficulty": "hard",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt10272386",
+    "tmdbId": 600354,
+    "poster": "https://image.tmdb.org/t/p/w500/pr3bEQ517uMb5loLvjFQi8uLAsp.jpg"
+  },
+  {
+    "id": 247,
+    "title": "The Whale",
+    "year": 2022,
+    "difficulty": "hard",
+    "genre": [
+      "Drama"
+    ],
+    "imdbId": "tt13833688",
+    "tmdbId": 785084,
+    "poster": "https://image.tmdb.org/t/p/w500/jQ0gylJMxWSL490sy0RrPj1Lj7e.jpg"
+  },
+  {
+    "id": 248,
+    "title": "The Zone of Interest",
+    "year": 2023,
+    "difficulty": "hard",
+    "genre": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "imdbId": "tt7160372",
+    "tmdbId": 467244,
+    "poster": "https://image.tmdb.org/t/p/w500/hUu9zyZmDd8VZegKi1iK1Vk0RYS.jpg"
+  },
+  {
+    "id": 249,
+    "title": "Past Lives",
+    "year": 2023,
+    "difficulty": "hard",
+    "genre": [
+      "Drama",
+      "Romance"
+    ],
+    "imdbId": "tt13238346",
+    "tmdbId": 666277,
+    "poster": "https://image.tmdb.org/t/p/w500/k3waqVXSnvCZWfJYNtdamTgTtTA.jpg"
+  },
+  {
+    "id": 250,
+    "title": "The Holdovers",
+    "year": 2023,
+    "difficulty": "hard",
+    "genre": [
+      "Drama",
+      "Comedy"
+    ],
+    "imdbId": "tt14849194",
+    "tmdbId": 840430,
+    "poster": "https://image.tmdb.org/t/p/w500/VHSzNBTwxV8vh7wylo7O9CLdac.jpg"
   }
 ]

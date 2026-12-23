@@ -12,7 +12,10 @@ import {
   onDisconnect,
 } from "firebase/database";
 import { auth, db } from "./firebase";
-import { selectNextMovie } from "./movieService";
+import {
+  selectNextMovie,
+  buildRoomMoviePool,
+} from "./movieService";
 
 
 // Anonymous Authentication
@@ -49,11 +52,22 @@ export async function createRoom(
   difficulty = "mixed",
   openingTime = 15,
   discussionTime = 120,
-  movieCategory = "international"
+  movieCategory = "international",
+  selectedDecades = []
 ) {
-  if (!["international", "french"].includes(movieCategory)) {
+  if (
+    !["international", "french", "mixed"]
+      .includes(movieCategory)
+  ) {
     throw new Error("Invalid movie category.");
   }
+
+  const moviePoolIds = buildRoomMoviePool(
+    rounds,
+    difficulty,
+    movieCategory,
+    selectedDecades
+  );
   if (
     !Number.isInteger(openingTime) ||
     openingTime < 5 ||
@@ -79,10 +93,12 @@ export async function createRoom(
       await set(roomRef, {
         hostId: user.uid,
         rounds: Number(rounds),
-        difficulty: movieCategory === "french"
-          ? "mixed"
-          : difficulty,
+        difficulty: movieCategory === "international"
+          ? difficulty
+          : "mixed",
         movieCategory: movieCategory,
+        selectedDecades,
+        moviePoolIds,
         openingDuration: openingTime * 1000,
         discussionDuration: discussionTime * 1000,
         status: "lobby",
@@ -190,7 +206,8 @@ export async function startGame(roomCode) {
     room.rounds,
     room.difficulty || "mixed",
     [],
-    room.movieCategory || "international"
+    room.movieCategory || "international",
+    room.moviePoolIds || null
   );
 
   await update(roomRef, {
@@ -646,6 +663,52 @@ export async function getRoundAnswers(
   return Object.fromEntries(entries);
 }
 
+export function calculateRoundScores(room, round, answers) {
+  const playerIds =
+    room.game.speakingOrder ||
+    Object.keys(room.players || {});
+
+  const scores = {};
+
+  for (const uid of playerIds) {
+    scores[uid] = {
+      correctCoins: 0,
+      wrongCoins: 0,
+      score: 0,
+    };
+  }
+
+  const everyoneUnseen =
+    playerIds.length > 0 &&
+    playerIds.every((uid) => answers[uid] === false);
+
+  // Nobody has seen the movie.
+  // No bonuses or penalties.
+  if (everyoneUnseen) {
+    return scores;
+  }
+
+  const transfers = Object.values(
+    room.coinTransfers?.[round] || {}
+  );
+
+  for (const transfer of transfers) {
+    const { from, to, amount } = transfer;
+
+    if (!scores[from]) continue;
+
+    if (answers[to] === false) {
+      scores[from].correctCoins += amount;
+      scores[from].score += amount;
+    } else if (answers[to] === true) {
+      scores[from].wrongCoins += amount;
+      scores[from].score -= amount * 2;
+    }
+  }
+
+  return scores;
+}
+
 // NEXT ROUND SYSTEM
 
 export async function proceedToNextRound(
@@ -674,6 +737,12 @@ export async function proceedToNextRound(
     return;
   }
 
+  const answers = await getRoundAnswers(
+    roomCode,
+    expectedRound,
+    Object.keys(currentRoom.players || {})
+  );
+
   const isFinalRound =
     expectedRound >= currentRoom.rounds;
 
@@ -686,7 +755,8 @@ export async function proceedToNextRound(
       currentRoom.rounds,
       currentRoom.difficulty,
       usedMovieIds,
-      currentRoom.movieCategory || "international"
+      currentRoom.movieCategory || "international",
+      currentRoom.moviePoolIds || null
     );
 
   if (!isFinalRound && !nextMovie) {
@@ -708,6 +778,16 @@ export async function proceedToNextRound(
 
       // Remove any remaining coin requests
       delete room.coinRequests;
+
+      // Save the current round's scores
+      room.roundScores ??= {};
+
+      room.roundScores[expectedRound] =
+        calculateRoundScores(
+          room,
+          expectedRound,
+          answers
+        );
 
       // Finish the final round
       if (isFinalRound) {
@@ -1061,4 +1141,24 @@ export async function showFinalRanking(roomCode) {
 
     return room;
   }, { applyLocally: false });
+}
+
+export function getPlayerScoreTotals(room, playerId) {
+  const totals = {
+    score: 0,
+    correctCoins: 0,
+    wrongCoins: 0,
+  };
+
+  for (const round of Object.values(room.roundScores || {})) {
+    const result = round?.[playerId];
+
+    if (!result) continue;
+
+    totals.score += result.score ?? 0;
+    totals.correctCoins += result.correctCoins ?? 0;
+    totals.wrongCoins += result.wrongCoins ?? 0;
+  }
+
+  return totals;
 }

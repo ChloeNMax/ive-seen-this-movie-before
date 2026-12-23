@@ -1,4 +1,7 @@
-import { showFinalRanking } from "./roomService";
+import {
+    showFinalRanking,
+    getPlayerScoreTotals,
+} from "./roomService";
 
 function FinalResults({
     room,
@@ -8,7 +11,7 @@ function FinalResults({
 }) {
     const transfers = Object.values(
         room.coinTransfers || {}
-    ).flatMap((round) => Object.values(round));
+    ).flatMap((round) => Object.values(round || {}));
 
     const results = Object.entries(
         room.players || {}
@@ -21,28 +24,31 @@ function FinalResults({
             .filter((item) => item.to === uid)
             .reduce((sum, item) => sum + item.amount, 0);
 
+        const totals = getPlayerScoreTotals(room, uid);
+
         return {
             uid,
             ...player,
             sent,
             received,
+            ...totals,
         };
     });
 
     results.sort(
         (a, b) =>
-            a.coins - b.coins ||
+            b.score - a.score ||
             a.nickname.localeCompare(b.nickname)
     );
 
     if (!results.length) return null;
 
-    const maxCoins = Math.max(
-        ...results.map((p) => p.coins)
+    const maxScore = Math.max(
+        ...results.map((p) => p.score)
     );
 
-    const minCoins = Math.min(
-        ...results.map((p) => p.coins)
+    const minScore = Math.min(
+        ...results.map((p) => p.score)
     );
 
     const maxReceived = Math.max(
@@ -53,20 +59,20 @@ function FinalResults({
         ...results.map((p) => p.sent)
     );
 
-    const allTied = maxCoins === minCoins;
+    const allTied = maxScore === minScore;
 
     const losers = allTied
         ? []
-        : results.filter((p) => p.coins === maxCoins);
+        : results.filter((p) => p.score === minScore);
 
     const awards = [
         {
             title: "THE SURVIVOR",
             icon: "🏆",
-            description: "Fewest coins remaining",
+            description: "Highest final score",
             players: allTied
                 ? []
-                : results.filter((p) => p.coins === minCoins),
+                : results.filter((p) => p.score === maxScore),
         },
         {
             title: "MOST SUSPICIOUS",
@@ -148,7 +154,8 @@ function FinalResults({
                                 <h2>{player.nickname}</h2>
 
                                 <strong className="loser-coins">
-                                    {player.coins} 🪙
+                                    {player.score > 0 ? "+" : ""}
+                                    {player.score} PTS
                                 </strong>
                             </div>
                         ))
@@ -173,7 +180,7 @@ function FinalResults({
 
                         {results.map((player) => (
                             <div
-                                className={`ranking-player ${!allTied && player.coins === maxCoins
+                                className={`ranking-player ${!allTied && player.score === minScore
                                     ? "last-place"
                                     : ""
                                     }`}
@@ -182,7 +189,7 @@ function FinalResults({
 
                                 <span className="ranking-position">
                                     #{results.findIndex(
-                                        (p) => p.coins === player.coins
+                                        (p) => p.score === player.score
                                     ) + 1}
                                 </span>
 
@@ -205,17 +212,19 @@ function FinalResults({
                                     </strong>
 
                                     <span className="ranking-stats">
-                                        Given: {player.sent}
+                                        Correct: +{player.correctCoins}
                                         {" · "}
-                                        Received: {player.received}
+                                        Wrong: -{player.wrongCoins * 2}
+                                        {" · "}
+                                        {player.coins} 🪙
                                     </span>
 
                                 </div>
 
                                 <strong className="truth-coins">
-                                    {player.coins} 🪙
+                                    {player.score > 0 ? "+" : ""}
+                                    {player.score} PTS
                                 </strong>
-
                             </div>
                         ))}
 

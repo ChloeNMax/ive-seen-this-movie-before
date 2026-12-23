@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { getRoundAnswers } from "./roomService";
+import {
+  getRoundAnswers,
+  calculateRoundScores,
+} from "./roomService";
 
 function DisplayTruthReveal({ room, roomCode, movie }) {
   const [answers, setAnswers] = useState(null);
@@ -37,28 +40,20 @@ function DisplayTruthReveal({ room, roomCode, movie }) {
     };
   }, [roomCode, round, room.players, retry]);
 
-  const transfers = Object.values(
-    room.coinTransfers?.[round] || {}
-  );
+  const roundScores = answers
+    ? calculateRoundScores(room, round, answers)
+    : {};
 
   const results = Object.entries(
     room.players || {}
-  ).map(([uid, player]) => {
-    const sent = transfers
-      .filter((item) => item.from === uid)
-      .reduce((sum, item) => sum + item.amount, 0);
-
-    const received = transfers
-      .filter((item) => item.to === uid)
-      .reduce((sum, item) => sum + item.amount, 0);
-
-    return {
-      uid,
-      ...player,
-      watched: answers?.[uid] ?? null,
-      netCoins: received - sent,
-    };
-  });
+  ).map(([uid, player]) => ({
+    uid,
+    ...player,
+    watched: answers?.[uid] ?? null,
+    roundScore: roundScores[uid]?.score ?? 0,
+    correctCoins: roundScores[uid]?.correctCoins ?? 0,
+    wrongCoins: roundScores[uid]?.wrongCoins ?? 0,
+  }));
 
   const groups = [
     {
@@ -165,13 +160,12 @@ function DisplayTruthReveal({ room, roomCode, movie }) {
                       </div>
 
                       <span
-                        className={`round-coin-change ${
-                          player.netCoins > 0
-                            ? "positive"
-                            : player.netCoins < 0
-                              ? "negative"
-                              : "neutral"
-                        }`}
+                        className={`round-coin-change ${player.netCoins > 0
+                          ? "positive"
+                          : player.netCoins < 0
+                            ? "negative"
+                            : "neutral"
+                          }`}
                       >
                         {player.netCoins > 0 ? "+" : ""}
                         {player.netCoins} this round

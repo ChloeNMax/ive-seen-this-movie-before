@@ -15,12 +15,15 @@ import {
     leaveGame,
     finishAbandonedGame,
     toggleSecretMusic,
+    getPlayerScoreTotals,
 } from "./roomService";
 
 function Game({ room, session, onReturnHome }) {
     const game = room.game;
     const movie = getMovieById(game.currentMovieId);
     const player = room.players?.[session.playerId];
+    const totalScore =
+        getPlayerScoreTotals(room, session.playerId).score;
 
     const isHost = room.hostId === session.playerId;
 
@@ -377,6 +380,11 @@ function Game({ room, session, onReturnHome }) {
 
                     <span className="game-coins">
                         {player?.coins ?? 0} 🪙
+
+                        <span className="game-score-total">
+                            {totalScore > 0 ? "+" : ""}
+                            {totalScore} PTS
+                        </span>
                     </span>
                 </div>
 

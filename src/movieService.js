@@ -52,6 +52,90 @@ const mixedDistribution = {
   10: [4, 4, 2],
 };
 
+// Filter movies by selected decades
+function filterByDecades(movieList, decades = []) {
+  return movieList.filter((movie) => {
+    if (!movie.poster) return false;
+
+    if (decades.length === 0) return true;
+
+    const movieDecade =
+      Math.floor(Number(movie.year) / 10) * 10;
+
+    return decades.includes(movieDecade);
+  });
+}
+
+// Build the available movie pool for a room
+export function buildRoomMoviePool(
+  rounds,
+  difficulty = "mixed",
+  movieCategory = "international",
+  decades = []
+) {
+  const totalRounds = Number(rounds);
+
+  const internationalPool =
+    filterByDecades(movies, decades);
+
+  const frenchPool =
+    filterByDecades(frenchMovies, decades);
+
+  let pool;
+
+  if (movieCategory === "mixed") {
+    const count = Math.min(
+      25,
+      internationalPool.length,
+      frenchPool.length
+    );
+
+    pool = shuffle([
+      ...shuffle(internationalPool).slice(0, count),
+      ...shuffle(frenchPool).slice(0, count),
+    ]);
+
+  } else if (movieCategory === "french") {
+    pool = frenchPool;
+
+  } else {
+    pool = internationalPool.filter(
+      (movie) =>
+        difficulty === "mixed" ||
+        movie.difficulty === difficulty
+    );
+
+    if (difficulty === "mixed") {
+      const distribution = mixedDistribution[totalRounds];
+      const levels = ["easy", "normal", "hard"];
+
+      if (!distribution) {
+        throw new Error("Invalid number of rounds.");
+      }
+
+      levels.forEach((level, index) => {
+        const available = pool.filter(
+          (movie) => movie.difficulty === level
+        ).length;
+
+        if (available < distribution[index]) {
+          throw new Error(
+            `Not enough ${level} movies for the selected years.`
+          );
+        }
+      });
+    }
+  }
+
+  if (pool.length < totalRounds) {
+    throw new Error(
+      "Not enough movies for the selected settings."
+    );
+  }
+
+  return shuffle(pool).map((movie) => movie.id);
+}
+
 // Select movies for the entire game
 export function selectMovies(
   rounds,
@@ -115,34 +199,55 @@ export function selectNextMovie(
   rounds,
   difficulty,
   usedMovieIds = [],
-  movieCategory = "international"
+  movieCategory = "international",
+  moviePoolIds = null
 ) {
-  if (movieCategory === "french") {
-    const pool = frenchMovies.filter(
-      (movie) =>
-        movie.poster &&
-        !usedMovieIds.includes(movie.id)
+  const isAvailable = (movie) =>
+    movie.poster &&
+    !usedMovieIds.includes(movie.id) &&
+    (
+      moviePoolIds === null ||
+      moviePoolIds.includes(movie.id)
     );
 
-    if (pool.length === 0) {
-      throw new Error("No available French movies.");
-    }
+  const internationalPool =
+    movies.filter(isAvailable);
 
-    return shuffle(pool)[0];
-  }
-
-  const availableMovies = movies.filter(
-    (movie) =>
-      movie.poster &&
-      !usedMovieIds.includes(movie.id)
-  );
+  const frenchPool =
+    frenchMovies.filter(isAvailable);
 
   let pool;
 
-  if (difficulty !== "mixed") {
-    pool = availableMovies.filter(
+  if (movieCategory === "mixed") {
+    const frenchIds = new Set(
+      frenchMovies.map((movie) => movie.id)
+    );
+
+    const frenchUsed = usedMovieIds.filter(
+      (id) => frenchIds.has(id)
+    ).length;
+
+    const internationalUsed =
+      usedMovieIds.length - frenchUsed;
+
+    if (frenchUsed < internationalUsed) {
+      pool = frenchPool;
+    } else if (internationalUsed < frenchUsed) {
+      pool = internationalPool;
+    } else {
+      pool = Math.random() < 0.5
+        ? internationalPool
+        : frenchPool;
+    }
+
+  } else if (movieCategory === "french") {
+    pool = frenchPool;
+
+  } else if (difficulty !== "mixed") {
+    pool = internationalPool.filter(
       (movie) => movie.difficulty === difficulty
     );
+
   } else {
     const [easy, normal, hard] =
       mixedDistribution[rounds];
@@ -174,7 +279,7 @@ export function selectNextMovie(
     const selectedDifficulty =
       shuffle(difficultyPool)[0];
 
-    pool = availableMovies.filter(
+    pool = internationalPool.filter(
       (movie) =>
         movie.difficulty === selectedDifficulty
     );

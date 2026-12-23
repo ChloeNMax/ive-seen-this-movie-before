@@ -15,6 +15,8 @@ function GameSetup({
   const [difficulty, setDifficulty] = useState("mixed");
   const [movieCategory, setMovieCategory] =
     useState("international");
+  const [selectedDecades, setSelectedDecades] =
+    useState([]);
   const [openingTime, setOpeningTime] = useState(15);
   const [discussionTime, setDiscussionTime] = useState(120);
 
@@ -26,12 +28,39 @@ function GameSetup({
     { id: "mixed", label: "MIXED" },
   ];
 
+  const decades = [
+    1940, 1950, 1960, 1970, 1980,
+    1990, 2000, 2010, 2020,
+  ];
+
+  const matchesDecade = (movie) =>
+    selectedDecades.length === 0 ||
+    selectedDecades.includes(
+      Math.floor(Number(movie.year) / 10) * 10
+    );
+
   const movieCount = (level) =>
     movies.filter(
       (movie) =>
         movie.poster &&
+        matchesDecade(movie) &&
         (level === "mixed" || movie.difficulty === level)
     ).length;
+
+  const frenchMovieCount = frenchMovies.filter(
+    (movie) => movie.poster && matchesDecade(movie)
+  ).length;
+
+  const mixedMovieCount =
+    Math.min(25, movieCount("mixed"), frenchMovieCount) * 2;
+
+  const toggleDecade = (decade) => {
+    setSelectedDecades((previous) =>
+      previous.includes(decade)
+        ? previous.filter((item) => item !== decade)
+        : [...previous, decade].sort((a, b) => a - b)
+    );
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -42,9 +71,10 @@ function GameSetup({
       rounds,
       roomCode,
       movieCategory,
-      difficulty: movieCategory === "french"
-        ? "mixed"
-        : difficulty,
+      selectedDecades,
+      difficulty: movieCategory === "international"
+        ? difficulty
+        : "mixed",
       openingTime,
       discussionTime,
     });
@@ -89,11 +119,43 @@ function GameSetup({
                   onClick={() => setMovieCategory("french")}
                 >
                   <strong>FRENCH CINEMA</strong>
-                  <span>
-                    {frenchMovies.filter((movie) => movie.poster).length}
-                    {" Movies"}
-                  </span>
+                  <span>{frenchMovieCount} Movies</span>
                 </button>
+                <button
+                  type="button"
+                  className={`difficulty-option easy cinema-mixed-option ${movieCategory === "mixed" ? "selected" : ""
+                    }`}
+                  onClick={() => setMovieCategory("mixed")}
+                >
+                  <strong>MIXED CINEMA</strong>
+                  <span>{mixedMovieCount} Movies · 50/50</span>
+                </button>
+              </div>
+              <label className="profile-label">
+                RELEASE DECADES
+              </label>
+
+              <div className="decade-options">
+                <button
+                  type="button"
+                  className={`decade-option all-decades ${selectedDecades.length === 0 ? "selected" : ""
+                    }`}
+                  onClick={() => setSelectedDecades([])}
+                >
+                  ALL YEARS
+                </button>
+
+                {decades.map((decade) => (
+                  <button
+                    key={decade}
+                    type="button"
+                    className={`decade-option ${selectedDecades.includes(decade) ? "selected" : ""
+                      }`}
+                    onClick={() => toggleDecade(decade)}
+                  >
+                    {decade}s
+                  </button>
+                ))}
               </div>
               <label className="profile-label">
                 NUMBER OF ROUNDS
