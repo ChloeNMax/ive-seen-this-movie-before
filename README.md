@@ -43,3 +43,10 @@ No downloads or installations required. Just grab your phone, create a room, and
 ---
 
 **Lights. Camera. Deception.**
+
+---
+
+## Patch note
+12/23/26
+- Korean languages added
+- category mix function added
