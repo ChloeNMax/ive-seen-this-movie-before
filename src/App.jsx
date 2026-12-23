@@ -1,3 +1,4 @@
+import { localizeError } from "./uiErrors";
 import { useEffect, useState } from "react";
 import "./App.css";
 import Profile from "./profile";
@@ -22,8 +23,10 @@ import {
   setSoundMuted,
 } from "./soundService";
 import SoundSettings from "./SoundSettings";
+import { useLanguage } from "./LanguageContext";
 
 function App() {
+  const { language, setLanguage, t } = useLanguage();
   const [screen, setScreen] = useState("menu");
   const [mode, setMode] = useState("create");
   const [profile, setProfile] = useState(null);
@@ -148,7 +151,7 @@ function App() {
           settings.discussionTime,
           settings.movieCategory,
           settings.selectedDecades,
-          settings.movieCategory
+          settings.mixedCategories
         );
       } else {
         result = await joinRoom(
@@ -164,7 +167,7 @@ function App() {
       setScreen("lobby");
 
     } catch (error) {
-      alert(error.message);
+      alert(localizeError(error.message, t));
     } finally {
       setIsLoading(false);
     }
@@ -207,7 +210,7 @@ function App() {
         <div className="game-container">
           <GameSymbols />
           <p className="secret-message">
-            CONNECTING...
+            {t("CONNECTING...", "연결 중...")}
           </p>
         </div>
       </main>
@@ -272,35 +275,37 @@ function App() {
       <GameSymbols />
 
       <h1 className="game-title">
-        I'VE SEEN THIS
-        <span className="movie-title">MOVIE</span>
-        BEFORE!!
+        {t("I'VE SEEN THIS", "난 이")}
+        <span className="movie-title">
+          {t("MOVIE", "영화를")}
+        </span>
+        {t("BEFORE!!", "봤어요!!")}
       </h1>
 
-      <p className="tagline">WATCH. LIE. SURVIVE.</p>
+      <p className="tagline">{t("WATCH. LIE. SURVIVE.", "보고, 속이고, 살아남아라.")}</p>
 
       <div className="menu-buttons">
         <button
           className="create-button"
           onClick={() => openProfile("create")}
         >
-          CREATE GAME
+          {t("CREATE GAME", "방 만들기")}
         </button>
 
         <button
           className="join-button"
           onClick={() => openProfile("join")}
         >
-          JOIN GAME
+          {t("JOIN GAME", "게임 참가")}
         </button>
         <button
           className="main-display-button"
           onClick={() => setScreen("display")}
         >
-          MAIN DISPLAY
+          {t("MAIN DISPLAY", "공용 화면")}
         </button>
         <footer className="tmdb-credits">
-          <span className="credits-label">CREDITS</span>
+          <span className="credits-label">{t("CREDITS", "출처")}</span>
 
           <a
             href="https://www.themoviedb.org/"
@@ -314,23 +319,40 @@ function App() {
           </a>
 
           <p>
-            This product uses the TMDB API but is not
-            endorsed or certified by TMDB.
+            {t("This product uses the TMDB API but is not endorsed or certified by TMDB.", "이 제품은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다.")}
           </p>
         </footer>
       </div>
 
       <footer>
-        A multiplayer movie bluffing party game
+        {t("A multiplayer movie bluffing party game", "거짓말쟁이를 찾아라!")}
       </footer>
       <div className="menu-qr-code">
         <img
           src={`${import.meta.env.BASE_URL}qr-code.webp`}
-          alt="Scan to join the game"
+          alt={t("Scan to join the game", "QR 코드를 스캔하여 게임에 참가하세요")}
         />
-        <span>SCAN TO PLAY</span>
+        <span>{t("SCAN TO PLAY", "스캔하여 참가하기")}</span>
+      </div>
+      <div className="language-selector">
+        <button
+          className={language === "en" ? "active" : ""}
+          onClick={() => setLanguage("en")}
+          aria-pressed={language === "en"}
+        >
+          EN
+        </button>
+
+        <button
+          className={language === "ko" ? "active" : ""}
+          onClick={() => setLanguage("ko")}
+          aria-pressed={language === "ko"}
+        >
+          KO
+        </button>
       </div>
     </main>
+
   );
 }
 

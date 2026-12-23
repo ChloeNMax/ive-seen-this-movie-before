@@ -1,3 +1,5 @@
+import { localizeError } from "./uiErrors";
+import { useLanguage } from "./LanguageContext";
 import { useEffect, useState, useRef } from "react";
 import GameSymbols from "./GameSymbols";
 import { getMovieById } from "./movieService";
@@ -19,6 +21,7 @@ import {
 } from "./roomService";
 
 function Game({ room, session, onReturnHome }) {
+    const { t } = useLanguage();
     const game = room.game;
     const movie = getMovieById(game.currentMovieId);
     const player = room.players?.[session.playerId];
@@ -264,7 +267,7 @@ function Game({ room, session, onReturnHome }) {
                 watched
             );
         } catch (error) {
-            alert(error.message);
+            alert(localizeError(error.message, t));
         } finally {
             setIsSubmitting(false);
         }
@@ -278,7 +281,7 @@ function Game({ room, session, onReturnHome }) {
             setIsFinishing(true);
             await finishSpeaking(session.roomCode);
         } catch (error) {
-            alert(error.message);
+            alert(localizeError(error.message, t));
         } finally {
             setIsFinishing(false);
         }
@@ -333,7 +336,7 @@ function Game({ room, session, onReturnHome }) {
         ) return;
 
         if (!window.confirm(
-            "End discussion and reveal the truth?"
+            t("End discussion and reveal the truth?", "토론을 끝내고 진실을 공개하시겠습니까?")
         )) return;
 
         try {
@@ -351,7 +354,7 @@ function Game({ room, session, onReturnHome }) {
                 true
             );
         } catch (error) {
-            alert(error.message);
+            alert(localizeError(error.message, t));
         } finally {
             setIsSkipping(false);
         }
@@ -360,7 +363,7 @@ function Game({ room, session, onReturnHome }) {
     if (!movie) {
         return (
             <main className="profile-page">
-                <h2>Movie not found.</h2>
+                <h2>{t("Movie not found.", "영화를 찾을 수 없습니다.")}</h2>
             </main>
         );
     }
@@ -373,7 +376,7 @@ function Game({ room, session, onReturnHome }) {
 
                 <div className="game-header">
                     <span className="round-counter">
-                        ROUND {String(game.currentRound).padStart(2, "0")}
+                        {t("ROUND", "라운드")} {String(game.currentRound).padStart(2, "0")}
                         {" / "}
                         {room.rounds}
                     </span>
@@ -383,14 +386,14 @@ function Game({ room, session, onReturnHome }) {
 
                         <span className="game-score-total">
                             {totalScore > 0 ? "+" : ""}
-                            {totalScore} PTS
+                            {totalScore}{t(" PTS", "점")}
                         </span>
                     </span>
                 </div>
 
                 {phaseError && (
                     <p className="phase-error">
-                        {phaseError}
+                        {localizeError(phaseError, t)}
                     </p>
                 )}
                 {isHost && game.phase === "freeDiscussion" && (
@@ -402,8 +405,8 @@ function Game({ room, session, onReturnHome }) {
                         }
                     >
                         {isSkipping
-                            ? "SKIPPING..."
-                            : "⏭ SKIP DISCUSSION"}
+                            ? t("SKIPPING...", "건너뛰는 중...")
+                            : t("⏭ SKIP DISCUSSION", "⏭ 토론 종료")}
                     </button>
                 )}
                 {/* MOVIE REVEAL */}
@@ -411,17 +414,17 @@ function Game({ room, session, onReturnHome }) {
                 {game.phase === "movieReveal" && (
                     <>
                         <p className="challenge-label">
-                            YOUR NEXT CHALLENGE
+                            {t("YOUR NEXT CHALLENGE", "이번 라운드의 영화")}
                         </p>
 
                         <img
                             className="movie-poster"
                             src={movie.poster}
-                            alt={`${movie.title} poster`}
+                            alt={t(`${movie.englishTitle || movie.title} poster`, `${movie.title} 포스터`)}
                         />
 
                         <h1 className="current-movie-title">
-                            {movie.title}
+                            {t(movie.englishTitle || movie.title, movie.title)}
                         </h1>
 
                         <p className="movie-year">
@@ -433,7 +436,7 @@ function Game({ room, session, onReturnHome }) {
                             {!hasAnswered ? (
                                 <>
                                     <h2>
-                                        HAVE YOU SEEN THIS MOVIE BEFORE?
+                                        {t("HAVE YOU SEEN THIS MOVIE BEFORE?", "이 영화를 본 적 있나요?")}
                                     </h2>
 
                                     <div className="watch-buttons">
@@ -444,7 +447,7 @@ function Game({ room, session, onReturnHome }) {
                                                 handleWatchAnswer(true)
                                             }
                                         >
-                                            I HAVE.
+                                            {t("I HAVE.", "봤어요.")}
                                         </button>
 
                                         <button
@@ -454,25 +457,24 @@ function Game({ room, session, onReturnHome }) {
                                                 handleWatchAnswer(false)
                                             }
                                         >
-                                            I HAVEN'T.
+                                            {t("I HAVEN'T.", "안 봤어요.")}
                                         </button>
                                     </div>
 
                                     <p className="secret-message">
-                                        Your answer will remain secret.
-                                        For now.
+                                        {t("Your answer will remain secret. For now.", "아직은 당신의 답변이 비밀입니다.")}
                                     </p>
                                 </>
                             ) : (
                                 <div className="answer-locked">
                                     <span className="lock-icon">🔒</span>
 
-                                    <h2>ANSWER LOCKED</h2>
+                                    <h2>{t("ANSWER LOCKED", "답변 완료")}</h2>
 
                                     <p>
                                         {allReady
-                                            ? "All players are ready!"
-                                            : "Waiting for other players..."}
+                                            ? t("All players are ready!", "모든 플레이어가 준비되었습니다!")
+                                            : t("Waiting for other players...", "다른 플레이어를 기다리는 중...")}
                                     </p>
                                 </div>
                             )}
@@ -480,7 +482,7 @@ function Game({ room, session, onReturnHome }) {
                             <div className="ready-section">
                                 <p className="ready-counter">
                                     {readyCount} / {totalPlayers}
-                                    {" PLAYERS READY"}
+                                    {t(" PLAYERS READY", "명 준비 완료")}
                                 </p>
 
                                 <div className="ready-progress">
@@ -513,8 +515,8 @@ function Game({ room, session, onReturnHome }) {
                                                     }
                                                 >
                                                     {game.readyPlayers?.[uid]
-                                                        ? "READY"
-                                                        : "WAITING"}
+                                                        ? t("READY", "준비 완료")
+                                                        : t("WAITING", "대기 중")}
                                                 </span>
                                             </div>
                                         )
@@ -533,19 +535,19 @@ function Game({ room, session, onReturnHome }) {
                         <div className="compact-movie">
                             <img
                                 src={movie.poster}
-                                alt={`${movie.title} poster`}
+                                alt={t(`${movie.englishTitle || movie.title} poster`, `${movie.title} 포스터`)}
                             />
 
                             <div>
-                                <h2>{movie.title}</h2>
+                                <h2>{t(movie.englishTitle || movie.title, movie.title)}</h2>
                                 <p>{movie.year}</p>
-                                <span>OPENING STATEMENT</span>
+                                <span>{t("OPENING STATEMENT", "한줄평")}</span>
                             </div>
                         </div>
 
                         <div className="speaker-panel">
                             <p className="speaker-label">
-                                NOW SPEAKING
+                                {t("NOW SPEAKING", "발언 중")}
                             </p>
 
                             <div className="speaker-avatar">
@@ -556,8 +558,8 @@ function Game({ room, session, onReturnHome }) {
 
                             <p className="speaker-instruction">
                                 {isMyTurn
-                                    ? "CONVINCE US."
-                                    : "LISTEN CAREFULLY."}
+                                    ? t("CONVINCE US.", "모두를 설득하세요.")
+                                    : t("LISTEN CAREFULLY.", "잘 들어보세요.")}
                             </p>
 
                             <div
@@ -586,7 +588,7 @@ function Game({ room, session, onReturnHome }) {
                                     }
                                     onClick={handleFinishSpeaking}
                                 >
-                                    I'M DONE
+                                    {t("I'M DONE", "발언 완료")}
                                 </button>
                             )}
                         </div>
@@ -619,7 +621,7 @@ function Game({ room, session, onReturnHome }) {
                                         <strong>{item?.nickname}</strong>
 
                                         <span className="speaking-status">
-                                            {status}
+                                            {t(status, ({ FINISHED: "완료", SPEAKING: "발언 중", WAITING: "대기 중" })[status])}
                                         </span>
                                     </div>
                                 );
@@ -638,7 +640,7 @@ function Game({ room, session, onReturnHome }) {
                 {game.phase === "freeDiscussion" && (
                     <>
                         <h1 className="discussion-title">
-                            TRUST NO ONE.
+                            {t("TRUST NO ONE.", "아무도 믿지 마세요.")}
                         </h1>
 
                         <p
@@ -655,7 +657,7 @@ function Game({ room, session, onReturnHome }) {
                                     : undefined
                             }
                         >
-                            FREE DISCUSSION
+                            {t("FREE DISCUSSION", "자유 토론")}
                         </p>
 
                         <div
@@ -677,13 +679,13 @@ function Game({ room, session, onReturnHome }) {
                         <div className="compact-movie">
                             <img
                                 src={movie.poster}
-                                alt={`${movie.title} poster`}
+                                alt={t(`${movie.englishTitle || movie.title} poster`, `${movie.title} 포스터`)}
                             />
 
                             <div>
-                                <h2>{movie.title}</h2>
+                                <h2>{t(movie.englishTitle || movie.title, movie.title)}</h2>
                                 <p>{movie.year}</p>
-                                <span>WHO IS LYING?</span>
+                                <span>{t("WHO IS LYING?", "누가 거짓말하고 있을까요?")}</span>
                             </div>
                         </div>
 
@@ -722,8 +724,8 @@ function Game({ room, session, onReturnHome }) {
                         onClick={async () => {
                             const confirmed = window.confirm(
                                 isHost
-                                    ? "End the game for everyone?"
-                                    : "Are you sure you want to leave the game?"
+                                    ? t("End the game for everyone?", "모든 참가자의 게임을 종료하시겠습니까?")
+                                    : t("Are you sure you want to leave the game?", "정말 게임에서 나가시겠습니까?")
                             );
 
                             if (!confirmed) return;
@@ -732,11 +734,11 @@ function Game({ room, session, onReturnHome }) {
                                 await leaveGame(session.roomCode);
                                 onReturnHome();
                             } catch (error) {
-                                alert(error.message);
+                                alert(localizeError(error.message, t));
                             }
                         }}
                     >
-                        {isHost ? "END GAME" : "LEAVE GAME"}
+                        {isHost ? t("END GAME", "게임 종료") : t("LEAVE GAME", "게임 나가기")}
                     </button>
                 )}
             </div>

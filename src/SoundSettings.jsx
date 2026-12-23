@@ -1,8 +1,10 @@
+import { useLanguage } from "./LanguageContext";
 import { useState, useEffect } from "react";
 import { setMusicVolume } from "./musicService";
 import { setSoundVolume } from "./soundService";
 
 function SoundSettings({ soundEnabled, onToggle }) {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
   const [musicVolume, setBgmVolume] = useState(() =>
@@ -37,7 +39,7 @@ function SoundSettings({ soundEnabled, onToggle }) {
       <button
         className="sound-settings-toggle"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Sound settings"
+        aria-label={t("Sound settings", "사운드 설정")}
       >
         {soundEnabled ? "🔊" : "🔇"}
       </button>
@@ -45,17 +47,17 @@ function SoundSettings({ soundEnabled, onToggle }) {
       {isOpen && (
         <div className="sound-settings-panel">
 
-          <h3>SOUND SETTINGS</h3>
+          <h3>{t("SOUND SETTINGS", "사운드 설정")}</h3>
 
           <button
             className="sound-power-button"
             onClick={onToggle}
           >
-            {soundEnabled ? "SOUND ON" : "SOUND OFF"}
+            {soundEnabled ? t("SOUND ON", "소리 켜짐") : t("SOUND OFF", "소리 꺼짐")}
           </button>
 
           <label>
-            BGM
+            {t("BGM", "배경 음악")}
             <span>
               {Math.round(musicVolume * 100)}%
             </span>
@@ -73,7 +75,7 @@ function SoundSettings({ soundEnabled, onToggle }) {
           />
 
           <label>
-            SOUND EFFECTS
+            {t("SOUND EFFECTS", "효과음")}
             <span>
               {Math.round(effectVolume * 100)}%
             </span>
@@ -94,7 +96,7 @@ function SoundSettings({ soundEnabled, onToggle }) {
             className="sound-settings-close"
             onClick={() => setIsOpen(false)}
           >
-            CLOSE
+            {t("CLOSE", "닫기")}
           </button>
 
         </div>

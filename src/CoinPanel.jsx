@@ -1,3 +1,5 @@
+import { localizeError } from "./uiErrors";
+import { useLanguage } from "./LanguageContext";
 import { useState } from "react";
 import {
     requestCoinTransfer,
@@ -5,6 +7,7 @@ import {
 } from "./roomService";
 
 function CoinPanel({ room, session, secondsLeft }) {
+    const { t } = useLanguage();
     const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState("");
 
@@ -62,20 +65,20 @@ function CoinPanel({ room, session, secondsLeft }) {
         <section className="coin-panel">
 
             <h2 className="coin-panel-title">
-                WHO IS LYING?
+                {t("WHO IS LYING?", "누가 거짓말하고 있을까요?")}
             </h2>
 
             <div className="coin-summary">
 
                 <div className="coin-summary-card">
-                    <span>YOUR COINS</span>
+                    <span>{t("YOUR COINS", "내 코인")}</span>
                     <strong className="coin-balance">
                         {myCoins} 🪙
                     </strong>
                 </div>
 
                 <div className="coin-summary-card">
-                    <span>ROUND LIMIT LEFT</span>
+                    <span>{t("ROUND LIMIT LEFT", "남은 부여 한도")}</span>
                     <strong
                         className={
                             remainingLimit === 0
@@ -127,7 +130,7 @@ function CoinPanel({ room, session, secondsLeft }) {
                                 disabled={!canSend}
                                 onClick={() => handleSendCoin(uid)}
                             >
-                                SUS! +1
+                                {t("SUS! +1", "의심! +1")}
                             </button>
 
                         </div>
@@ -137,28 +140,28 @@ function CoinPanel({ room, session, secondsLeft }) {
 
             {pendingCount > 0 && (
                 <p className="coin-pending">
-                    Processing {pendingCount} coin(s)...
+                    {t(`Processing ${pendingCount} coin(s)...`, `코인 ${pendingCount}개 처리 중...`)}
                 </p>
             )}
 
             {remainingLimit === 0 && (
                 <p className="coin-warning">
-                    ROUND COIN LIMIT REACHED
+                    {t("ROUND COIN LIMIT REACHED", "라운드 코인 한도에 도달했습니다")}
                 </p>
             )}
 
             {myCoins === 0 && (
                 <p className="coin-warning">
-                    YOU HAVE NO COINS LEFT
+                    {t("YOU HAVE NO COINS LEFT", "남은 코인이 없습니다")}
                 </p>
             )}
 
             {error && (
-                <p className="phase-error">{error}</p>
+                <p className="phase-error">{localizeError(error, t)}</p>
             )}
 
             <p className="secret-message">
-                Give coins to players you suspect.
+                {t("Give coins to players you suspect.", "의심되는 플레이어에게 코인을 주세요.")}
             </p>
 
         </section>

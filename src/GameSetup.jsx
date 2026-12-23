@@ -2,6 +2,11 @@ import { useState } from "react";
 import GameSymbols from "./GameSymbols";
 import movies from "./data/movies.json";
 import frenchMovies from "./data/frenchMovies.json";
+import koreanMovies from "./data/koreanMovies.json";
+import { getMixedMovieCount } from "./movieService";
+import { useLanguage } from "./LanguageContext";
+
+
 
 function GameSetup({
   mode,
@@ -10,11 +15,14 @@ function GameSetup({
   onSubmit,
   isLoading,
 }) {
+  const { t } = useLanguage();
   const [rounds, setRounds] = useState(10);
   const [roomCode, setRoomCode] = useState("");
   const [difficulty, setDifficulty] = useState("mixed");
   const [movieCategory, setMovieCategory] =
     useState("international");
+  const [mixedCategories, setMixedCategories] =
+    useState(["international", "french"]);
   const [selectedDecades, setSelectedDecades] =
     useState([]);
   const [openingTime, setOpeningTime] = useState(15);
@@ -51,8 +59,26 @@ function GameSetup({
     (movie) => movie.poster && matchesDecade(movie)
   ).length;
 
-  const mixedMovieCount =
-    Math.min(25, movieCount("mixed"), frenchMovieCount) * 2;
+  const koreanMovieCount = koreanMovies.filter(
+    (movie) => movie.poster && matchesDecade(movie)
+  ).length;
+
+  const mixedMovieCount = getMixedMovieCount(mixedCategories, selectedDecades);
+  const mixIsInvalid = movieCategory === "mixed" &&
+    (mixedCategories.length < 2 || mixedMovieCount < rounds);
+  const mixedOptions = [
+    { id: "international", label: t("GLOBAL", "글로벌"), count: movieCount("mixed") },
+    { id: "french", label: t("FRENCH", "프랑스"), count: frenchMovieCount },
+    { id: "korean", label: t("KOREAN", "한국"), count: koreanMovieCount },
+  ];
+
+  const toggleMixedCategory = (category) => {
+    setMixedCategories(previous =>
+      previous.includes(category)
+        ? previous.filter(item => item !== category)
+        : [...previous, category]
+    );
+  };
 
   const toggleDecade = (decade) => {
     setSelectedDecades((previous) =>
@@ -65,12 +91,13 @@ function GameSetup({
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!isHost && roomCode.length !== 4) return;
+    if ((!isHost && roomCode.length !== 4) || (isHost && mixIsInvalid)) return;
 
     onSubmit({
       rounds,
       roomCode,
       movieCategory,
+      mixedCategories,
       selectedDecades,
       difficulty: movieCategory === "international"
         ? difficulty
@@ -86,7 +113,7 @@ function GameSetup({
         <GameSymbols />
 
         <h1>
-          {isHost ? "GAME SETTINGS" : "JOIN GAME"}
+          {isHost ? t("GAME SETTINGS", "게임 설정") : t("JOIN GAME", "게임 참가")}
         </h1>
 
         <div className="setup-player">
@@ -98,7 +125,7 @@ function GameSetup({
           {isHost ? (
             <>
               <label className="profile-label">
-                MOVIE CATEGORY
+                {t("MOVIE CATEGORY", "영화 카테고리")}
               </label>
 
               <div className="difficulty-options">
@@ -108,8 +135,8 @@ function GameSetup({
                     }`}
                   onClick={() => setMovieCategory("international")}
                 >
-                  <strong>INTERNATIONAL</strong>
-                  <span>{movieCount("mixed")} Movies</span>
+                  <strong>{t("INTERNATIONAL", "글로벌")}</strong>
+                  <span>{movieCount("mixed")}{t(" Movies", "편")}</span>
                 </button>
 
                 <button
@@ -118,21 +145,61 @@ function GameSetup({
                     }`}
                   onClick={() => setMovieCategory("french")}
                 >
-                  <strong>FRENCH CINEMA</strong>
-                  <span>{frenchMovieCount} Movies</span>
+                  <strong>{t("FRENCH", "프랑스")}</strong>
+                  <span>{frenchMovieCount}{t(" Movies", "편")}</span>
                 </button>
                 <button
                   type="button"
-                  className={`difficulty-option easy cinema-mixed-option ${movieCategory === "mixed" ? "selected" : ""
+                  className={`difficulty-option hard ${movieCategory === "korean" ? "selected" : ""
+                    }`}
+                  onClick={() => setMovieCategory("korean")}
+                >
+                  <strong>{t("KOREAN CINEMA", "한국 영화")}</strong>
+                  <span>{koreanMovieCount}{t(" Movies", "편")}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className={`difficulty-option easy ${movieCategory === "mixed" ? "selected" : ""
                     }`}
                   onClick={() => setMovieCategory("mixed")}
                 >
-                  <strong>MIXED CINEMA</strong>
-                  <span>{mixedMovieCount} Movies · 50/50</span>
+                  <strong>{t("MIXED CINEMA", "혼합")}</strong>
+                  <span>{mixedMovieCount}{t(" Movies", "편")}</span>
                 </button>
               </div>
+              {movieCategory === "mixed" && (
+                <>
+                  <label className="profile-label">
+                    {t("SELECT 2 OR 3 CATEGORIES", "혼합할 카테고리 2~3개 선택")}
+                  </label>
+                  <div className="decade-options">
+                    {mixedOptions.map(option => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        className={`decade-option ${mixedCategories.includes(option.id) ? "selected" : ""}`}
+                        aria-pressed={mixedCategories.includes(option.id)}
+                        onClick={() => toggleMixedCategory(option.id)}
+                      >
+                        {option.label}
+                        <span style={{ display: "block", fontSize: "0.8em", fontWeight: "normal" }}>
+                          {option.count}{t(" Movies", "편")}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  {mixIsInvalid && (
+                    <p className="phase-error" role="status">
+                      {mixedCategories.length < 2
+                        ? t("Select at least 2 categories.", "카테고리를 2개 이상 선택하세요.")
+                        : t("Not enough movies for the selected categories and years.", "선택한 카테고리와 연대에 해당하는 영화가 부족합니다.")}
+                    </p>
+                  )}
+                </>
+              )}
               <label className="profile-label">
-                RELEASE DECADES
+                {t("RELEASE DECADES", "영화 개봉 연대")}
               </label>
 
               <div className="decade-options">
@@ -142,7 +209,7 @@ function GameSetup({
                     }`}
                   onClick={() => setSelectedDecades([])}
                 >
-                  ALL YEARS
+                  {t("ALL YEARS", "모든 연도")}
                 </button>
 
                 {decades.map((decade) => (
@@ -153,12 +220,12 @@ function GameSetup({
                       }`}
                     onClick={() => toggleDecade(decade)}
                   >
-                    {decade}s
+                    {decade}{t("s", "년대")}
                   </button>
                 ))}
               </div>
               <label className="profile-label">
-                NUMBER OF ROUNDS
+                {t("NUMBER OF ROUNDS", "라운드 수")}
               </label>
 
               <div className="round-options">
@@ -180,7 +247,7 @@ function GameSetup({
               {movieCategory === "international" && (
                 <>
                   <label className="profile-label">
-                    MOVIE DIFFICULTY
+                    {t("MOVIE DIFFICULTY", "영화 난이도")}
                   </label>
 
                   <div className="difficulty-options">
@@ -192,15 +259,20 @@ function GameSetup({
                           }`}
                         onClick={() => setDifficulty(item.id)}
                       >
-                        <strong>{item.label}</strong>
-                        <span>{movieCount(item.id)} Movies</span>
+                        <strong>{t(item.label, {
+                          easy: "쉬움",
+                          normal: "보통",
+                          hard: "어려움",
+                          mixed: "혼합",
+                        }[item.id])}</strong>
+                        <span>{movieCount(item.id)}{t(" Movies", "편")}</span>
                       </button>
                     ))}
                   </div>
                 </>
               )}
               <label className="profile-label">
-                OPENING STATEMENT TIME
+                {t("OPENING STATEMENT TIME", "한줄평 시간")}
               </label>
 
               <select
@@ -213,14 +285,14 @@ function GameSetup({
                 {[5, 10, 15, 20, 25, 30, 40, 50, 60].map(
                   (time) => (
                     <option key={time} value={time}>
-                      {time} seconds
+                      {time}{t(" seconds", "초")}
                     </option>
                   )
                 )}
               </select>
 
               <label className="profile-label">
-                FREE DISCUSSION TIME
+                {t("FREE DISCUSSION TIME", "자유 토론 시간")}
               </label>
 
               <select
@@ -235,24 +307,24 @@ function GameSetup({
                   (_, i) => 30 + i * 10
                 ).map((time) => (
                   <option key={time} value={time}>
-                    {Math.floor(time / 60)}m {time % 60}s
+                    {Math.floor(time / 60)}{t("m", "분")}{" "} {time % 60}{t("s", "초")}
                   </option>
                 ))}
               </select>
               <div className="setup-info">
-                <span>Starting Coins</span>
+                <span>{t("Starting Coins", "시작 코인")}</span>
                 <strong>20 🪙</strong>
               </div>
 
               <div className="setup-info">
-                <span>Total Rounds</span>
+                <span>{t("Total Rounds", "총 라운드")}</span>
                 <strong>{rounds}</strong>
               </div>
             </>
           ) : (
             <>
               <label className="profile-label">
-                ENTER ROOM CODE
+                {t("ENTER ROOM CODE", "방 코드 입력")}
               </label>
 
               <input
@@ -277,14 +349,15 @@ function GameSetup({
             type="submit"
             disabled={
               isLoading ||
-              (!isHost && roomCode.length !== 4)
+              (!isHost && roomCode.length !== 4) ||
+              (isHost && mixIsInvalid)
             }
           >
             {isLoading
-              ? "CONNECTING..."
+              ? t("CONNECTING...", "연결 중...")
               : isHost
-                ? "CREATE ROOM"
-                : "JOIN ROOM"}
+                ? t("CREATE ROOM", "방 만들기")
+                : t("JOIN ROOM", "방 참가하기")}
           </button>
         </form>
 
@@ -293,7 +366,7 @@ function GameSetup({
           onClick={onBack}
           disabled={isLoading}
         >
-          BACK
+          {t("BACK", "뒤로 가기")}
         </button>
       </div>
     </main>

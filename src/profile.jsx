@@ -1,5 +1,7 @@
 import { useState } from "react";
 import GameSymbols from "./GameSymbols";
+import { useLanguage } from "./LanguageContext";
+
 
 const avatars = [
   "🦊", "🐻", "🐱", "🐸",
@@ -8,6 +10,7 @@ const avatars = [
 ];
 
 function Profile({ mode, onBack, onContinue }) {
+  const { t } = useLanguage();
   const [nickname, setNickname] = useState("");
   const [avatar, setAvatar] = useState(avatars[0]);
 
@@ -28,10 +31,10 @@ function Profile({ mode, onBack, onContinue }) {
 
         <GameSymbols />
 
-        <h1>SELECT YOUR PLAYER</h1>
+        <h1>{t("SELECT YOUR PLAYER", "플레이어 선택")}</h1>
 
         <p className="profile-subtitle">
-          Choose your identity.
+          {t("Choose your identity.", "나만의 프로필을 설정하세요.")}
         </p>
 
         <div className="avatar-preview">
@@ -39,19 +42,19 @@ function Profile({ mode, onBack, onContinue }) {
         </div>
 
         <h2 className="nickname-preview">
-          {nickname || "YOUR NAME"}
+          {nickname || t("YOUR NAME", "플레이어 이름")}
         </h2>
 
         <form onSubmit={handleSubmit}>
 
           <label className="profile-label">
-            NICKNAME
+            {t("NICKNAME", "닉네임")}
           </label>
 
           <input
             className="nickname-input"
             type="text"
-            placeholder="Enter your nickname"
+            placeholder={t("Enter your nickname", "닉네임을 입력하세요")}
             value={nickname}
             maxLength={16}
             onChange={(event) =>
@@ -61,7 +64,7 @@ function Profile({ mode, onBack, onContinue }) {
           />
 
           <label className="profile-label">
-            CHOOSE YOUR AVATAR
+            {t("CHOOSE YOUR AVATAR", "아바타 선택")}
           </label>
 
           <div className="avatar-grid">
@@ -69,7 +72,7 @@ function Profile({ mode, onBack, onContinue }) {
               <button
                 key={item}
                 type="button"
-                aria-label={`Select avatar ${item}`}
+                aria-label={t(`Select avatar ${item}`, `아바타 ${item} 선택`)}
                 aria-pressed={avatar === item}
                 className={
                   avatar === item
@@ -89,8 +92,8 @@ function Profile({ mode, onBack, onContinue }) {
             disabled={!nickname.trim()}
           >
             {mode === "create"
-              ? "CREATE GAME"
-              : "CONTINUE"}
+              ? t("CREATE GAME", "방 만들기")
+              : t("CONTINUE", "계속하기")}
           </button>
 
         </form>
@@ -99,7 +102,7 @@ function Profile({ mode, onBack, onContinue }) {
           className="profile-back"
           onClick={onBack}
         >
-          BACK TO MAIN MENU
+          {t("BACK TO MAIN MENU", "메인 메뉴로 돌아가기")}
         </button>
 
       </div>

@@ -1,3 +1,5 @@
+import { localizeError } from "./uiErrors";
+import { useLanguage } from "./LanguageContext";
 import {
     showFinalRanking,
     getPlayerScoreTotals,
@@ -9,6 +11,7 @@ function FinalResults({
     onReturnHome,
     isDisplay = false,
 }) {
+    const { t } = useLanguage();
     const transfers = Object.values(
         room.coinTransfers || {}
     ).flatMap((round) => Object.values(round || {}));
@@ -67,25 +70,25 @@ function FinalResults({
 
     const awards = [
         {
-            title: "THE SURVIVOR",
+            title: t("THE SURVIVOR", "최후의 생존자"),
             icon: "🏆",
-            description: "Highest final score",
+            description: t("Highest final score", "가장 높은 최종 점수"),
             players: allTied
                 ? []
                 : results.filter((p) => p.score === maxScore),
         },
         {
-            title: "MOST SUSPICIOUS",
+            title: t("MOST SUSPICIOUS", "최고의 의심 대상"),
             icon: "👀",
-            description: "Most coins received",
+            description: t("Most coins received", "가장 많은 코인을 받은 플레이어"),
             players: maxReceived > 0
                 ? results.filter((p) => p.received === maxReceived)
                 : [],
         },
         {
-            title: "MOST AGGRESSIVE",
+            title: t("MOST AGGRESSIVE", "최고의 추리 공격수"),
             icon: "🎯",
-            description: "Most coins given",
+            description: t("Most coins given", "가장 많은 코인을 준 플레이어"),
             players: maxSent > 0
                 ? results.filter((p) => p.sent === maxSent)
                 : [],
@@ -108,7 +111,7 @@ function FinalResults({
         try {
             await showFinalRanking(session.roomCode);
         } catch (error) {
-            alert(error.message);
+            alert(localizeError(error.message, t));
         }
     };
 
@@ -122,27 +125,27 @@ function FinalResults({
 
             <h1 className="final-title">
                 {isDisplay && displayPage === "ranking"
-                    ? "FINAL RESULTS"
-                    : "GAME OVER."}
+                    ? t("FINAL RESULTS", "최종 결과")
+                    : t("GAME OVER.", "게임 종료.")}
             </h1>
 
             <p className="truth-subtitle">
                 {room.game.currentRound === room.rounds
-                    ? `${room.rounds} ROUNDS SCHEDULED`
-                    : "GAME ENDED EARLY"}
+                    ? t(`${room.rounds} ROUNDS SCHEDULED`, `총 ${room.rounds}라운드`)
+                    : t("GAME ENDED EARLY", "게임 조기 종료")}
             </p>
 
             {showLoser && (
                 <div className="loser-panel">
 
                     <p className="loser-label">
-                        {allTied ? "DRAW" : "THE LOSER"}
+                        {allTied ? t("DRAW", "무승부") : t("THE LOSER", "패배자")}
                     </p>
 
                     {allTied ? (
                         <>
                             <div className="loser-avatar">🤝</div>
-                            <h2>EVERYONE TIED!</h2>
+                            <h2>{t("EVERYONE TIED!", "모두 동점입니다!")}</h2>
                         </>
                     ) : (
                         losers.map((player) => (
@@ -155,7 +158,7 @@ function FinalResults({
 
                                 <strong className="loser-coins">
                                     {player.score > 0 ? "+" : ""}
-                                    {player.score} PTS
+                                    {player.score}{t(" PTS", "점")}
                                 </strong>
                             </div>
                         ))
@@ -163,8 +166,8 @@ function FinalResults({
 
                     <p className="loser-message">
                         {allTied
-                            ? "Nobody loses this time."
-                            : "You've been caught!"}
+                            ? t("Nobody loses this time.", "이번 게임에서는 패배자가 없습니다.")
+                            : t("You've been caught!", "당신의 거짓말이 들통났습니다!")}
                     </p>
 
                 </div>
@@ -173,7 +176,7 @@ function FinalResults({
             {showRanking && (
                 <>
                     <h2 className="truth-results-label ranking-label">
-                        FINAL RANKING
+                        {t("FINAL RANKING", "최종 순위")}
                     </h2>
 
                     <div className="final-ranking">
@@ -202,19 +205,19 @@ function FinalResults({
                                     <strong>
                                         {player.nickname}
                                         {player.left === true && (
-                                            <span className="you-tag"> LEFT</span>
+                                            <span className="you-tag"> {t("LEFT", "나감")}</span>
                                         )}
                                         {!isDisplay && player.uid === session?.playerId && (
                                             <span className="you-tag">
-                                                {" "}YOU
+                                                {" "}{t("YOU", "나")}
                                             </span>
                                         )}
                                     </strong>
 
                                     <span className="ranking-stats">
-                                        Correct: +{player.correctCoins}
+                                        {t("Correct: ", "적발: ")}+{player.correctCoins}
                                         {" · "}
-                                        Wrong: -{player.wrongCoins * 2}
+                                        {t("Wrong: ", "오답: ")}-{player.wrongCoins * 2}
                                         {" · "}
                                         {player.coins} 🪙
                                     </span>
@@ -223,7 +226,7 @@ function FinalResults({
 
                                 <strong className="truth-coins">
                                     {player.score > 0 ? "+" : ""}
-                                    {player.score} PTS
+                                    {player.score}{t(" PTS", "점")}
                                 </strong>
                             </div>
                         ))}
@@ -231,7 +234,7 @@ function FinalResults({
                     </div>
 
                     <h2 className="truth-results-label awards-label">
-                        SPECIAL AWARDS
+                        {t("SPECIAL AWARDS", "특별상")}
                     </h2>
 
                     <div className="award-list">
@@ -268,7 +271,7 @@ function FinalResults({
                     </div>
 
                     <p className="secret-message">
-                        THANKS FOR PLAYING!
+                        {t("THANKS FOR PLAYING!", "참가해 주셔서 감사합니다!")}
                     </p>
                 </>
             )}
@@ -280,7 +283,7 @@ function FinalResults({
                         className="next-round-button"
                         onClick={handleShowRanking}
                     >
-                        SHOW FINAL RANKING
+                        {t("SHOW FINAL RANKING", "최종 순위 보기")}
                     </button>
                 )}
 
@@ -289,7 +292,7 @@ function FinalResults({
                     className="next-round-button"
                     onClick={onReturnHome}
                 >
-                    BACK TO MAIN MENU
+                    {t("BACK TO MAIN MENU", "메인 메뉴로 돌아가기")}
                 </button>
             )}
 

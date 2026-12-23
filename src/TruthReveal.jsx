@@ -1,3 +1,5 @@
+import { localizeError } from "./uiErrors";
+import { useLanguage } from "./LanguageContext";
 import { useEffect, useState } from "react";
 import {
     getRoundAnswers,
@@ -6,6 +8,7 @@ import {
 } from "./roomService";
 
 function TruthReveal({ room, session, movie }) {
+    const { t } = useLanguage();
     const game = room.game;
 
     const [answers, setAnswers] = useState(null);
@@ -118,10 +121,10 @@ function TruthReveal({ room, session, movie }) {
         return (
             <section className="truth-reveal">
                 <h1 className="truth-title">
-                    NO MORE LIES.
+                    {t("NO MORE LIES.", "거짓말은 이제 끝.")}
                 </h1>
 
-                <p className="phase-error">{error}</p>
+                <p className="phase-error">{localizeError(error, t)}</p>
 
                 <button
                     className="next-round-button"
@@ -130,7 +133,7 @@ function TruthReveal({ room, session, movie }) {
                         setRetryCount((count) => count + 1);
                     }}
                 >
-                    RETRY
+                    {t("RETRY", "다시 시도")}
                 </button>
             </section>
         );
@@ -141,11 +144,11 @@ function TruthReveal({ room, session, movie }) {
         return (
             <section className="truth-reveal">
                 <h1 className="truth-title">
-                    NO MORE LIES.
+                    {t("NO MORE LIES.", "거짓말은 이제 끝.")}
                 </h1>
 
                 <p className="secret-message">
-                    Revealing the truth...
+                    {t("Revealing the truth...", "진실을 공개하는 중...")}
                 </p>
             </section>
         );
@@ -155,23 +158,23 @@ function TruthReveal({ room, session, movie }) {
         <section className="truth-reveal">
 
             <h1 className="truth-title">
-                NO MORE LIES.
+                {t("NO MORE LIES.", "거짓말은 이제 끝.")}
             </h1>
 
             <p className="truth-subtitle">
-                THE TRUTH IS OUT.
+                {t("THE TRUTH IS OUT.", "진실이 밝혀졌습니다.")}
             </p>
 
             <div className="compact-movie">
                 <img
                     src={movie.poster}
-                    alt={`${movie.title} poster`}
+                    alt={t(`${movie.englishTitle || movie.title} poster`, `${movie.title} 포스터`)}
                 />
 
                 <div>
-                    <h2>{movie.title}</h2>
+                    <h2>{t(movie.englishTitle || movie.title, movie.title)}</h2>
                     <p>{movie.year}</p>
-                    <span>ROUND COMPLETE</span>
+                    <span>{t("ROUND COMPLETE", "라운드 종료")}</span>
                 </div>
             </div>
 
@@ -179,24 +182,24 @@ function TruthReveal({ room, session, movie }) {
 
                 <div className="truth-stat watched">
                     <strong>{watchedCount}</strong>
-                    <span>WATCHED</span>
+                    <span>{t("WATCHED", "봤어요")}</span>
                 </div>
 
                 <div className="truth-stat not-watched">
                     <strong>{notWatchedCount}</strong>
-                    <span>NOT WATCHED</span>
+                    <span>{t("NOT WATCHED", "안 봤어요")}</span>
                 </div>
 
             </div>
 
             {unknownCount > 0 && (
                 <p className="secret-message">
-                    {unknownCount} answer(s) unavailable.
+                    {t(`${unknownCount} answer(s) unavailable.`, `${unknownCount}명의 답변을 확인할 수 없습니다.`)}
                 </p>
             )}
 
             <h2 className="truth-results-label">
-                ROUND RESULTS
+                {t("ROUND RESULTS", "라운드 결과")}
             </h2>
 
             <div className="truth-player-list">
@@ -223,17 +226,17 @@ function TruthReveal({ room, session, movie }) {
 
                                 {item.uid === session.playerId && (
                                     <span className="you-tag">
-                                        {" "}YOU
+                                        {" "}{t("YOU", "나")}
                                     </span>
                                 )}
                             </strong>
 
                             <span className="truth-watch-status">
                                 {item.watched === true
-                                    ? "✓ WATCHED"
+                                    ? t("✓ WATCHED", "✓ 봤어요")
                                     : item.watched === false
-                                        ? "✕ NOT WATCHED"
-                                        : "UNKNOWN"}
+                                        ? t("✕ NOT WATCHED", "✕ 안 봤어요")
+                                        : t("UNKNOWN", "미응답")}
                             </span>
 
                         </div>
@@ -253,7 +256,7 @@ function TruthReveal({ room, session, movie }) {
                                     }`}
                             >
                                 {item.roundScore > 0 ? "+" : ""}
-                                {item.roundScore} PTS
+                                {item.roundScore}{t(" PTS", "점")}
                             </span>
 
                             <span className="score-breakdown">
@@ -269,7 +272,7 @@ function TruthReveal({ room, session, movie }) {
 
             {proceedError && (
                 <p className="phase-error">
-                    {proceedError}
+                    {localizeError(proceedError, t)}
                 </p>
             )}
 
@@ -280,14 +283,14 @@ function TruthReveal({ room, session, movie }) {
                     onClick={handleNextRound}
                 >
                     {isProceeding
-                        ? "LOADING..."
+                        ? t("LOADING...", "로딩 중...")
                         : isFinalRound
-                            ? "FINAL RESULTS"
-                            : "NEXT ROUND"}
+                            ? t("FINAL RESULTS", "최종 결과")
+                            : t("NEXT ROUND", "다음 라운드")}
                 </button>
             ) : (
                 <p className="secret-message">
-                    Waiting for the host...
+                    {t("Waiting for the host...", "방장을 기다리는 중...")}
                 </p>
             )}
 

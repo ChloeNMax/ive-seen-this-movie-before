@@ -1,5 +1,6 @@
 import movies from "./data/movies.json";
 import frenchMovies from "./data/frenchMovies.json";
+import koreanMovies from "./data/koreanMovies.json";
 
 // Shuffle an array using Fisher-Yates
 function shuffle(array) {
@@ -66,12 +67,95 @@ function filterByDecades(movieList, decades = []) {
   });
 }
 
+// A movie can appear in multiple lists with different game IDs or titles.
+const categoryMovies = {
+  international: movies,
+  french: frenchMovies,
+  korean: koreanMovies,
+};
+const defaultMixedCategories = ["international", "french"];
+const mixedPoolLimit = 50;
+
+function movieIdentity(movie) {
+  if (movie.tmdbId) return `tmdb:${movie.tmdbId}`;
+  if (movie.imdbId) return `imdb:${movie.imdbId}`;
+  return `title:${String(movie.title).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")}:${movie.year}`;
+}
+
+function uniqueMovies(movieList) {
+  const seen = new Set();
+  return movieList.filter(movie => {
+    const key = movieIdentity(movie);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function normalizeMixedCategories(categories = defaultMixedCategories) {
+  if (!Array.isArray(categories)) return [...defaultMixedCategories];
+  return Object.keys(categoryMovies).filter(category => categories.includes(category));
+}
+
+function getMixedGroups(categories, decades) {
+  return normalizeMixedCategories(categories).map(category => ({
+    category,
+    movies: uniqueMovies(filterByDecades(categoryMovies[category], decades)),
+  }));
+}
+
+export function getMixedMovieCount(categories, decades = []) {
+  const groups = getMixedGroups(categories, decades);
+  if (groups.length < 2 || groups.some(group => group.movies.length === 0)) return 0;
+  return Math.min(mixedPoolLimit,
+    uniqueMovies(groups.flatMap(group => group.movies)).length);
+}
+
+// Draw from least-represented categories, without duplicating movie identities.
+function createMixedPool(categories, decades) {
+  const groups = getMixedGroups(categories, decades);
+  if (groups.length < 2 || groups.some(group => group.movies.length === 0)) return [];
+  const decks = groups.map(group => ({
+    movies: shuffle(group.movies),
+    count: 0,
+  }));
+  const result = [];
+  const seen = new Set();
+  while (result.length < mixedPoolLimit) {
+    for (const deck of decks) {
+      while (deck.movies.length && seen.has(movieIdentity(deck.movies[deck.movies.length - 1]))) {
+        deck.movies.pop();
+      }
+    }
+    const available = decks.filter(deck => deck.movies.length);
+    if (!available.length) break;
+    // Smallest available deck breaks ties, so a rare category is not starved by duplicates.
+    const selected = shuffle(available).sort((a, b) => a.count - b.count || a.movies.length - b.movies.length)[0];
+    const movie = selected.movies.pop();
+    seen.add(movieIdentity(movie));
+    result.push(movie);
+    selected.count++;
+  }
+  if (decks.some(deck => deck.count === 0)) return [];
+  return result;
+}
+
+// Derive the category selection from the already-stored moviePoolIds.
+// No new Firebase room fields or rule changes are required.
+export function getRoomMixedCategories(moviePoolIds) {
+  if (moviePoolIds == null) return [...defaultMixedCategories];
+  const ids = new Set(Object.values(moviePoolIds));
+  return Object.keys(categoryMovies).filter(category =>
+    categoryMovies[category].some(movie => ids.has(movie.id)));
+}
+
 // Build the available movie pool for a room
 export function buildRoomMoviePool(
   rounds,
   difficulty = "mixed",
   movieCategory = "international",
-  decades = []
+  decades = [],
+  mixedCategories = defaultMixedCategories
 ) {
   const totalRounds = Number(rounds);
 
@@ -81,19 +165,16 @@ export function buildRoomMoviePool(
   const frenchPool =
     filterByDecades(frenchMovies, decades);
 
+  const koreanPool =
+    filterByDecades(koreanMovies, decades);
+
   let pool;
 
   if (movieCategory === "mixed") {
-    const count = Math.min(
-      25,
-      internationalPool.length,
-      frenchPool.length
-    );
+    pool = createMixedPool(mixedCategories, decades);
 
-    pool = shuffle([
-      ...shuffle(internationalPool).slice(0, count),
-      ...shuffle(frenchPool).slice(0, count),
-    ]);
+  } else if (movieCategory === "korean") {
+    pool = koreanPool;
 
   } else if (movieCategory === "french") {
     pool = frenchPool;
@@ -127,6 +208,8 @@ export function buildRoomMoviePool(
     }
   }
 
+  pool = uniqueMovies(pool);
+
   if (pool.length < totalRounds) {
     throw new Error(
       "Not enough movies for the selected settings."
@@ -140,7 +223,8 @@ export function buildRoomMoviePool(
 export function selectMovies(
   rounds,
   difficulty,
-  movieCategory = "international"
+  movieCategory = "international",
+  mixedCategories = defaultMixedCategories
 ) {
   const totalRounds = Number(rounds);
 
@@ -151,6 +235,27 @@ export function selectMovies(
   ) {
     throw new Error("Invalid number of rounds.");
   }
+  if (movieCategory === "mixed") {
+    const poolIds = buildRoomMoviePool(totalRounds, difficulty, "mixed", [], mixedCategories);
+    const selectedIds = [];
+    const selected = [];
+    for (let i = 0; i < totalRounds; i++) {
+      const movie = selectNextMovie(totalRounds, difficulty, selectedIds, "mixed", poolIds);
+      selected.push(movie);
+      selectedIds.push(movie.id);
+    }
+    return selected;
+  }
+  if (movieCategory === "korean") {
+    const pool = koreanMovies.filter((movie) => movie.poster);
+
+    if (pool.length < totalRounds) {
+      throw new Error("Not enough movies for the selected settings.");
+    }
+
+    return shuffle(pool).slice(0, totalRounds);
+  }
+
   if (movieCategory === "french") {
     const pool = frenchMovies.filter(
       (movie) => movie.poster
@@ -191,7 +296,7 @@ export function selectMovies(
 
 // Find a movie by its unique ID
 export function getMovieById(movieId) {
-  return [...movies, ...frenchMovies].find(
+  return [...movies, ...frenchMovies, ...koreanMovies].find(
     (movie) => movie.id === movieId
   ) || null;
 }
@@ -202,13 +307,14 @@ export function selectNextMovie(
   movieCategory = "international",
   moviePoolIds = null
 ) {
+  const usedIds = Object.values(usedMovieIds || {});
+  const allowedIds = moviePoolIds == null ? null : new Set(Object.values(moviePoolIds));
+  const usedIdentities = new Set(usedIds.map(getMovieById).filter(Boolean).map(movieIdentity));
   const isAvailable = (movie) =>
     movie.poster &&
-    !usedMovieIds.includes(movie.id) &&
-    (
-      moviePoolIds === null ||
-      moviePoolIds.includes(movie.id)
-    );
+    !usedIds.includes(movie.id) &&
+    !usedIdentities.has(movieIdentity(movie)) &&
+    (allowedIds === null || allowedIds.has(movie.id));
 
   const internationalPool =
     movies.filter(isAvailable);
@@ -216,29 +322,23 @@ export function selectNextMovie(
   const frenchPool =
     frenchMovies.filter(isAvailable);
 
+  const koreanPool =
+    koreanMovies.filter(isAvailable);
+
   let pool;
 
   if (movieCategory === "mixed") {
-    const frenchIds = new Set(
-      frenchMovies.map((movie) => movie.id)
-    );
+    const categories = getRoomMixedCategories(moviePoolIds);
+    const availableGroups = categories.map(category => ({
+      movies: categoryMovies[category].filter(isAvailable),
+      used: usedIds.filter(id => categoryMovies[category].some(movie => movie.id === id)).length,
+    })).filter(group => group.movies.length > 0);
+    if (!availableGroups.length) throw new Error("No available movies.");
+    const selectedGroup = shuffle(availableGroups).sort((a, b) => a.used - b.used)[0];
+    pool = selectedGroup.movies;
 
-    const frenchUsed = usedMovieIds.filter(
-      (id) => frenchIds.has(id)
-    ).length;
-
-    const internationalUsed =
-      usedMovieIds.length - frenchUsed;
-
-    if (frenchUsed < internationalUsed) {
-      pool = frenchPool;
-    } else if (internationalUsed < frenchUsed) {
-      pool = internationalPool;
-    } else {
-      pool = Math.random() < 0.5
-        ? internationalPool
-        : frenchPool;
-    }
+  } else if (movieCategory === "korean") {
+    pool = koreanPool;
 
   } else if (movieCategory === "french") {
     pool = frenchPool;
@@ -258,7 +358,7 @@ export function selectNextMovie(
       hard,
     };
 
-    usedMovieIds.forEach((id) => {
+    usedIds.forEach((id) => {
       const movie = getMovieById(id);
 
       if (movie) {

@@ -1,3 +1,5 @@
+import { localizeError } from "./uiErrors";
+import { useLanguage } from "./LanguageContext";
 import FinalResults from "./FinalResults";
 import { useEffect, useState, useRef } from "react";
 import GameSymbols from "./GameSymbols";
@@ -28,6 +30,7 @@ function MainDisplay({
     soundEnabled,
     onToggleSound,
 }) {
+    const { t } = useLanguage();
     const [room, setRoom] = useState(null);
     const [error, setError] = useState("");
     const [offset, setOffset] = useState(0);
@@ -321,7 +324,7 @@ function MainDisplay({
             ) {
                 await document.documentElement.requestFullscreen();
             } else {
-                alert("Fullscreen is unavailable on this device.");
+                alert(t("Fullscreen is unavailable on this device.", "이 기기에서 전체 화면을 사용할 수 없습니다."));
             }
         } catch (error) {
             console.error(error);
@@ -333,13 +336,13 @@ function MainDisplay({
             <main className="main-display">
                 <GameSymbols />
 
-                <h1>{error || "CONNECTING..."}</h1>
+                <h1>{error ? localizeError(error, t) : t("CONNECTING...", "연결 중...")}</h1>
 
                 <button
                     className="leave-room-button"
                     onClick={onReturnHome}
                 >
-                    BACK TO MAIN MENU
+                    {t("BACK TO MAIN MENU", "메인 메뉴로 돌아가기")}
                 </button>
             </main>
         );
@@ -354,12 +357,12 @@ function MainDisplay({
 
                 <span className="display-round">
                     {game
-                        ? `ROUND ${game.currentRound} / ${room.rounds}`
-                        : `${room.rounds} ROUNDS`}
+                        ? t(`ROUND ${game.currentRound} / ${room.rounds}`, `라운드 ${game.currentRound} / ${room.rounds}`)
+                        : t(`${room.rounds} ROUNDS`, `총 ${room.rounds}라운드`)}
                 </span>
 
                 <span className="display-room">
-                    ROOM {roomCode}
+                    {t("ROOM", "방 코드")} {roomCode}
                 </span>
 
             </header>
@@ -380,20 +383,20 @@ function MainDisplay({
                     <section className="display-lobby">
 
                         <h1>
-                            I'VE SEEN THIS MOVIE BEFORE!!
+                            {t("I'VE SEEN THIS MOVIE BEFORE!!", "난 이 영화를 봤어요!!")}
                         </h1>
 
-                        <p>JOIN THE GAME</p>
+                        <p>{t("JOIN THE GAME", "게임에 참가하세요")}</p>
 
                         <div className="display-room-code">
                             {roomCode}
                         </div>
 
                         <h2>
-                            {players.length} PLAYERS JOINED
+                            {t(`${players.length} PLAYERS JOINED`, `${players.length}명 참가 완료`)}
                         </h2>
 
-                        <p>WAITING FOR HOST...</p>
+                        <p>{t("WAITING FOR HOST...", "방장을 기다리는 중...")}</p>
 
                     </section>
                 )}
@@ -410,14 +413,14 @@ function MainDisplay({
 
                             <img
                                 src={movie.poster}
-                                alt={`${movie.title} poster`}
+                                alt={t(`${movie.englishTitle || movie.title} poster`, `${movie.title} 포스터`)}
                             />
 
                         </div>
 
                         <div className="display-stage">
 
-                            <h1>{movie.title}</h1>
+                            <h1>{t(movie.englishTitle || movie.title, movie.title)}</h1>
 
                             <p className="display-year">
                                 {movie.year}
@@ -427,13 +430,13 @@ function MainDisplay({
 
                             {game.phase === "movieReveal" && (
                                 <>
-                                    <h2>HAVE YOU SEEN THIS MOVIE?</h2>
+                                    <h2>{t("HAVE YOU SEEN THIS MOVIE?", "이 영화를 본 적 있나요?")}</h2>
 
                                     <div className="display-ready-count">
                                         {readyCount} / {players.length}
                                     </div>
 
-                                    <p>PLAYERS READY</p>
+                                    <p>{t("PLAYERS READY", "플레이어 준비 완료")}</p>
                                 </>
                             )}
 
@@ -441,9 +444,9 @@ function MainDisplay({
 
                             {game.phase === "openingStatement" && (
                                 <>
-                                    <h2>OPENING STATEMENT</h2>
+                                    <h2>{t("OPENING STATEMENT", "한줄평")}</h2>
 
-                                    <p>NOW SPEAKING</p>
+                                    <p>{t("NOW SPEAKING", "발언 중")}</p>
 
                                     <div className="display-speaker-avatar">
                                         {currentSpeaker?.avatar}
@@ -463,15 +466,15 @@ function MainDisplay({
 
                             {game.phase === "freeDiscussion" && (
                                 <>
-                                    <h2>TRUST NO ONE.</h2>
+                                    <h2>{t("TRUST NO ONE.", "아무도 믿지 마세요.")}</h2>
 
-                                    <p>FREE DISCUSSION</p>
+                                    <p>{t("FREE DISCUSSION", "자유 토론")}</p>
 
                                     <div className="display-timer">
                                         {timer}
                                     </div>
 
-                                    <p>WHO IS LYING?</p>
+                                    <p>{t("WHO IS LYING?", "누가 거짓말하고 있을까요?")}</p>
                                 </>
                             )}
 
@@ -532,14 +535,14 @@ function MainDisplay({
                                         }
                                     >
                                         {game.readyPlayers?.[uid]
-                                            ? "READY"
-                                            : "WAITING"}
+                                            ? t("READY", "준비 완료")
+                                            : t("WAITING", "대기 중")}
                                     </span>
                                 )}
 
                                 {uid === room.hostId && (
                                     <span className="display-host-tag">
-                                        HOST
+                                        {t("HOST", "방장")}
                                     </span>
                                 )}
 
@@ -552,14 +555,14 @@ function MainDisplay({
             <footer className="display-footer">
 
                 <button onClick={onReturnHome}>
-                    DISCONNECT DISPLAY
+                    {t("DISCONNECT DISPLAY", "화면 연결 해제")}
                 </button>
                 <SoundSettings
                     soundEnabled={soundEnabled}
                     onToggle={onToggleSound}
                 />
                 <button onClick={toggleFullscreen}>
-                    FULLSCREEN
+                    {t("FULLSCREEN", "전체 화면")}
                 </button>
 
             </footer>

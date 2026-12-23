@@ -109,7 +109,7 @@
                     ".validate": "newData.isNumber()"
                 },
                 "movieCategory": {
-                    ".validate": "newData.isString() && (newData.val() == 'international' || newData.val() == 'french' || newData.val() == 'mixed') && (!data.exists() || newData.val() == data.val())"
+                    ".validate": "newData.isString() && (newData.val() == 'international' || newData.val() == 'french' || newData.val() == 'mixed' || newData.val() == 'korean') && (!data.exists() || newData.val() == data.val())"
                 },
                 "selectedDecades": {
                     "$index": {

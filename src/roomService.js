@@ -53,10 +53,11 @@ export async function createRoom(
   openingTime = 15,
   discussionTime = 120,
   movieCategory = "international",
-  selectedDecades = []
+  selectedDecades = [],
+  mixedCategories = ["international", "french"]
 ) {
   if (
-    !["international", "french", "mixed"]
+    !["international", "french", "mixed", "korean"]
       .includes(movieCategory)
   ) {
     throw new Error("Invalid movie category.");
@@ -66,7 +67,8 @@ export async function createRoom(
     rounds,
     difficulty,
     movieCategory,
-    selectedDecades
+    selectedDecades,
+    mixedCategories
   );
   if (
     !Number.isInteger(openingTime) ||
