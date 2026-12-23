@@ -18,7 +18,7 @@ A multiplayer party game combining movie trivia, bluffing, and social deduction.
 
 - Real-time multiplayer
 - International and French cinema modes
-- 200 movies to discover
+- 350 movies(global + french) to discover
 - Multiple difficulty levels
 - Customizable rounds and discussion timers
 - Shared main display for TVs
