@@ -18,7 +18,7 @@ A multiplayer party game combining movie trivia, bluffing, and social deduction.
 
 - Real-time multiplayer
 - International and French cinema modes
-- 350 movies(global + french) to discover
+- 450 movies(global + french + korean) to discover
 - Multiple difficulty levels
 - Customizable rounds and discussion timers
 - Shared main display for TVs
@@ -50,3 +50,4 @@ No downloads or installations required. Just grab your phone, create a room, and
 12/23/26
 - Korean languages added
 - category mix function added
+- Korean movie category added
